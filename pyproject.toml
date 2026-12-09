@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-langgraph = ["langgraph==1.2.25", "langchain-openai>=1.0"]
+langgraph = ["langgraph==1.2.25", "langchain>=1.5,<2", "langchain-openai>=1.0"]
 dev = ["pytest>=8.0"]
 
 [tool.setuptools.packages.find]
