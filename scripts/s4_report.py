@@ -93,6 +93,95 @@ def load_manifest(path: Path) -> list[Entry]:
     return out
 
 
+#: off-manifest 补充运行目录里**必须**存在的文件（缺一即报错退出）。
+EXTRA_RUN_REQUIRED_FILES: tuple[str, ...] = ("config.json", "summary.json", "items.jsonl")
+
+
+def _align_split(
+    split_raw: Any,
+    *,
+    eval_set: str,
+    track: str,
+    manifest_entries: Sequence[Entry],
+) -> str:
+    """把 extra run `config.json` 里的 split 对齐到 manifest 侧的**同一取值口径**。
+
+    manifest 的 `split` 字段可能是 `null`（`load_manifest` 里 `str(None)` → `"None"`），
+    而 run_baseline 写进 `config.json` 的是 `"all"`。两侧字符串必须一致才能配对，
+    因此这里按**同一 eval_set + track 下 manifest 实际用过的 split 取值**对齐，
+    不另发明规则。
+    """
+    raw = "None" if split_raw is None else str(split_raw)
+    candidates = sorted(
+        {e.split for e in manifest_entries if e.eval_set == eval_set and e.track == track}
+    )
+    if raw in candidates:
+        return raw
+    if len(candidates) == 1:
+        return candidates[0]
+    return raw
+
+
+def load_extra_run(path: Path, *, manifest_entries: Sequence[Entry]) -> Entry:
+    """从**单个 off-manifest run 目录**合成一个与 `load_manifest` 产出的 `Entry` 同构的条目。
+
+    字段来源：`config.json`（config_id / track / eval_set / split / seeds），
+    `summary.json`（自检 n_items），`items.jsonl`（必须存在）。
+    缺文件 → 抛异常（调用方据此非零退出），不静默跳过。
+    """
+    run_dir = Path(path).resolve()
+    missing = [n for n in EXTRA_RUN_REQUIRED_FILES if not (run_dir / n).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"extra run {run_dir} 缺少必需文件：{'、'.join(missing)}"
+        )
+    cfg = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    n_rows = sum(
+        1
+        for line in (run_dir / "items.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    )
+
+    eval_set = str(cfg["eval_set"])
+    track = str(cfg.get("track") or "A").strip().upper()
+    seeds = cfg.get("seeds") or []
+    if seeds:
+        seed = int(seeds[0])
+    else:
+        seed = int((cfg.get("sampling") or {}).get("seed") or 0)
+    split = _align_split(
+        cfg.get("split", "all"),
+        eval_set=eval_set,
+        track=track,
+        manifest_entries=manifest_entries,
+    )
+    entry = Entry(
+        config_id=str(cfg["config_id"]),
+        track=track,
+        eval_set=eval_set,
+        split=split,
+        seed=seed,
+        run_dir=run_dir,
+        role="main",
+        order_index=0,
+        variant="",
+    )
+    # 口径自检：unit 由 `Entry.task`/`Entry.unit` 决定（与 manifest 侧同一实现），
+    # 因此这里只需确认 config 里声明的 task 与 eval_set 推出的 task 一致。
+    declared_task = str(cfg.get("task") or "")
+    if declared_task and declared_task != entry.task:
+        raise ValueError(
+            f"extra run {run_dir} 的 task={declared_task} 与 eval_set={eval_set} 不一致"
+        )
+    n_items = int(summary.get("n_items") or 0)
+    if n_items and n_items != n_rows:
+        raise ValueError(
+            f"extra run {run_dir} 的 summary.json n_items={n_items} 与 items.jsonl 行数 {n_rows} 不一致"
+        )
+    return entry
+
+
 def _pick(
     entries: Sequence[Entry],
     *,
@@ -326,6 +415,18 @@ UNCOMPUTABLE_KNOWN: dict[str, str] = {
     "A1 vs B0": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
 }
 
+#: off-manifest 补充运行的披露（D9）。
+OFF_MANIFEST_STATEMENT = (
+    "下列 B0 运行属于 **off-manifest 补充运行**：**不在冻结矩阵 v1.1**"
+    "（`configs/experiment_matrix.yaml`）的计划内，**也没有进入** `runs/s4/manifest.json`，"
+    "目录位于 `runs/s4_extra/`。"
+    "补充的**唯一目的**是让 dev / p1dev 上的 B0 对照可算，从而解开 D1 里"
+    "「B1 vs B0 / B2 vs B0 / A1 vs B0」三项原本无法计算的预注册次比较；"
+    "**不新增任何计划比较，不改动任何已算出的统计量，也不改变任何主结论**。"
+    "**dev / p1dev 上的结论不是主结论**——主结论只取 locked（`eval_task1_testlike:locked`）"
+    "与官方 125（`task2_official_125`）上的结果。"
+)
+
 #: LG2 成本口径不可用的原因（另一 worker 正在修 ``src/lgbaseline/lg2.py``，本脚本不改该目录）。
 LG2_COST_DEFECT = (
     "LG2 的 item 级 budget 记账把**角色级累计 usage**重复累加（三角累加）→ "
@@ -503,6 +604,7 @@ def build_disclosures(
     uncomputable: Sequence[dict[str, Any]],
     unscored: Sequence[dict[str, Any]],
     effect_vs_noise: Sequence[dict[str, Any]],
+    extra_entries: Sequence[Entry] = (),
 ) -> dict[str, Any]:
     """把 8 条独立审计要求的披露汇总成一份结构化结果（供 summary.json 与 md 小节共用）。"""
     # D5：噪声底里 max_item_spread 达到 1.0（有条目跨 seed 完全翻转）必须显式标注。
@@ -603,7 +705,25 @@ def build_disclosures(
             ),
         },
         "lg2_contract_disclosure": lg2_contract_note,
+        "off_manifest_extra_runs": {
+            "n_extra_runs": len(extra_entries),
+            "runs": [
+                {
+                    "run_id": e.run_dir.name,
+                    "run_dir": str(e.run_dir),
+                    "config_id": e.config_id,
+                    "track": e.track,
+                    "eval_set": e.eval_set,
+                    "split": e.split,
+                    "seed": e.seed,
+                    "unit": e.unit,
+                }
+                for e in extra_entries
+            ],
+            "statement": OFF_MANIFEST_STATEMENT,
+        },
         "p1dev_clean29_missing": {
+
             "missing_measure": "clean-29（剔除 idx 2、8）",
             "affected_comparisons": [
                 f"{r['comparison']}@{r['eval_set']}" for r in comparisons
@@ -635,8 +755,15 @@ def _disclosure_sections(disclosures: dict[str, Any]) -> list[str]:
         "下列**预注册**次比较本次**无法计算**（`compare()` 返回 None，被静默丢弃），"
         "在此显式列出而非静默：",
     ]
-    for u in disclosures["uncomputable_comparisons"]:
-        d1.append(f"- **{u['comparison']}** — {u['reason']}")
+    if disclosures["uncomputable_comparisons"]:
+        for u in disclosures["uncomputable_comparisons"]:
+            d1.append(f"- **{u['comparison']}** — {u['reason']}")
+    else:
+        d1.append(
+            "- **本次没有不可计算的预注册次比较**：原「B1 vs B0 / B2 vs B0 / A1 vs B0」"
+            "因 B0 缺 dev/p1dev 运行而无法配对，现已由 **off-manifest 补充运行**补齐"
+            "（见 D9）；`compare()` 对全部计划比较均返回了结果。"
+        )
     blocks.append("\n\n".join(d1))
 
     # D2
@@ -702,6 +829,21 @@ def _disclosure_sections(disclosures: dict[str, Any]) -> list[str]:
 
     # D8
     blocks.append("### D8 口径声明\n\n" + disclosures["caliber_statement"])
+
+    # D9：off-manifest 补充运行
+    d9 = ["### D9 off-manifest 补充运行（不在冻结矩阵内）", disclosures["off_manifest_extra_runs"]["statement"]]
+    if disclosures["off_manifest_extra_runs"]["runs"]:
+        d9.append("")
+        d9.append("本次纳入的补充运行：")
+        for r in disclosures["off_manifest_extra_runs"]["runs"]:
+            d9.append(
+                f"- `{r['run_id']}`（{r['config_id']} @ {r['eval_set']}:{r['split']}，"
+                f"seed {r['seed']}，unit={r['unit']}）— `{r['run_dir']}`"
+            )
+    else:
+        d9.append("")
+        d9.append("- 本次未使用任何 off-manifest 补充运行。")
+    blocks.append("\n\n".join(d9))
     return blocks
 
 
@@ -712,6 +854,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--out-prefix", default=str(RESULTS_DIR / "s4"))
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--boot-seed", type=int, default=20261102)
+    ap.add_argument(
+        "--extra-run",
+        action="append",
+        default=[],
+        help=(
+            "off-manifest 补充运行目录（可重复）：从该目录的 config.json / summary.json "
+            "合成一个与 manifest 同构的条目并入比较；不写入 runs/<matrix>/manifest.json"
+        ),
+    )
     args = ap.parse_args(argv)
 
     results_dir = Path(args.results_dir)
@@ -720,6 +871,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not entries:
         print("[s4_report] manifest 里没有条目", file=sys.stderr)
         return 2
+
+    # ---- off-manifest 补充运行（不进 manifest，只并入本次报告的条目集合）
+    manifest_entries = list(entries)
+    extra_entries: list[Entry] = []
+    base_order = max((e.order_index for e in manifest_entries), default=0) + 1
+    for i, raw_path in enumerate(args.extra_run):
+        try:
+            e = load_extra_run(Path(raw_path), manifest_entries=manifest_entries)
+        except Exception as exc:  # noqa: BLE001 —— 缺文件/口径不符一律报错退出，不静默跳过
+            print(f"[s4_report] extra run 加载失败：{exc}", file=sys.stderr)
+            return 3
+        e.order_index = base_order + i
+        extra_entries.append(e)
+        entries.append(e)
+    if extra_entries:
+        print(f"[s4_report] 追加 off-manifest 补充运行 {len(extra_entries)} 条")
 
     # ---- 计划比较
     comparisons: list[dict[str, Any]] = []
@@ -797,6 +964,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         uncomputable=uncomputable,
         unscored=unscored,
         effect_vs_noise=effect_vs_noise,
+        extra_entries=extra_entries,
     )
 
     # ---- 落盘
@@ -848,6 +1016,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "noise_floor_flags": disclosures["noise_floor_flags"],
         "drift_disclosure": disclosures["drift_disclosure"],
         "lg2_contract_disclosure": disclosures["lg2_contract_disclosure"],
+        "off_manifest_extra_runs": disclosures["off_manifest_extra_runs"],
         "p1dev_clean29_missing": disclosures["p1dev_clean29_missing"],
         "caliber_statement": disclosures["caliber_statement"],
         "disclosures": disclosures,

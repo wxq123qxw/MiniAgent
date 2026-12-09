@@ -4,8 +4,14 @@ A2 vs B0,task2_official_125,None,A,item,125,0.829333,0.650667,0.178667,"[0.096, 
 A2 vs B0N,eval_task1_testlike,locked,A,poem,104,0.504763,0.519831,-0.015068,"[-0.048263, 0.0224]",False,未观察到显著差异
 A2 vs LG2,eval_task1_testlike,locked,A,poem,104,0.504763,0.493836,0.010927,"[-0.002077, 0.023658]",False,未观察到显著差异
 A3 vs A2,eval_task1_testlike,locked,A,poem,104,0.504971,0.504763,0.000208,"[-0.023215, 0.021893]",False,未观察到显著差异
+B1 vs B0,eval_task1_p1dev,None,A,poem,31,0.587062,0.584807,0.002256,"[-0.040649, 0.049764]",False,未观察到显著差异
+B1 vs B0,eval_task1_testlike,dev,A,poem,45,0.537061,0.536571,0.00049,"[-0.034086, 0.031978]",False,未观察到显著差异
+B2 vs B0,eval_task1_p1dev,None,A,poem,31,0.474631,0.584807,-0.110176,"[-0.177571, -0.035638]",True,观察到显著差异
+B2 vs B0,eval_task1_testlike,dev,A,poem,45,0.465609,0.536571,-0.070962,"[-0.132045, -0.007676]",True,观察到显著差异
 B3 vs B2,eval_task1_p1dev,None,A,poem,31,0.475077,0.474631,0.000446,"[-0.003225, 0.004191]",False,未观察到显著差异
 B3 vs B2,eval_task1_testlike,dev,A,poem,45,0.466427,0.465609,0.000818,"[-0.004993, 0.008114]",False,未观察到显著差异
+A1 vs B0,eval_task1_p1dev,None,A,poem,31,0.518344,0.584807,-0.066463,"[-0.148079, 0.0096]",False,未观察到显著差异
+A1 vs B0,eval_task1_testlike,dev,A,poem,45,0.478682,0.536571,-0.057889,"[-0.128974, 0.011498]",False,未观察到显著差异
 LG1 vs A1,eval_task1_p1dev,None,A,poem,31,0.464196,0.518344,-0.054147,"[-0.132848, 0.022653]",False,未观察到显著差异
 LG1 vs A1,eval_task1_testlike,dev,A,poem,45,0.433769,0.478682,-0.044913,"[-0.111212, 0.023458]",False,未观察到显著差异
 A2 vs TRIV(all1),task2_official_125,None,A,item,125,0.829333,0.856,-0.026667,"[-0.117333, 0.061333]",False,未观察到显著差异
