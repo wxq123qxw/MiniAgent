@@ -254,6 +254,18 @@ def _run_dir(out_root: Path, e: dict[str, Any]) -> Path:
 def _command_for(e: dict[str, Any], out_dir: Path, concurrency: int) -> list[str]:
     py = sys.executable
     base = [py, "-m"]
+    cid = e["config_id"]
+    # TRIV 的 argparse **没有** --concurrency（平凡基线不调 LLM，没有并发闸门）；
+    # 硬塞给它会让 argparse 以 exit=2 失败。故 TRIV 分支单独拼命令。
+    if cid in TRIVIAL_CONFIGS:
+        common = [
+            "--eval-set", e["eval_set"],
+            "--out", str(out_dir),
+            "--track", e["track"],
+        ]
+        if e["split"]:
+            common += ["--split", e["split"]]
+        return base + ["miniagent.runners.run_trivial", "--variant", e["variant"], *common]
     common = [
         "--eval-set", e["eval_set"],
         "--out", str(out_dir),
@@ -262,13 +274,10 @@ def _command_for(e: dict[str, Any], out_dir: Path, concurrency: int) -> list[str
     ]
     if e["split"]:
         common += ["--split", e["split"]]
-    cid = e["config_id"]
     if cid in BASELINE_CONFIGS:
         return base + ["miniagent.runners.run_baseline", "--config", cid, "--seed", str(e["seed"]), *common]
     if cid in B0N_CONFIGS:
         return base + ["miniagent.runners.run_b0n", "--n", str(e["b0n_n"]), "--seed", str(e["seed"]), *common]
-    if cid in TRIVIAL_CONFIGS:
-        return base + ["miniagent.runners.run_trivial", "--variant", e["variant"], *common]
     if cid in DECOMP_CONFIGS:
         return base + ["miniagent.runners.run_decomp", "--config", cid, "--seed", str(e["seed"]), *common]
     return base + ["miniagent.runners.run_agent", "--config", cid, "--seed", str(e["seed"]), *common]

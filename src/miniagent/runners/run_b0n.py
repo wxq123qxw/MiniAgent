@@ -27,9 +27,20 @@ import time
 from pathlib import Path
 from typing import Any
 
-from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes
+from miniagent.runners._evalset import (
+    agent_items,
+    load_eval_set,
+    load_eval_set_meta,
+    make_guard,
+    split_sizes,
+)
 from miniagent.runners.resolved_config import build_resolved_config, sha256_text
-from miniagent.runners.run_baseline import build_client, fill_task1, fill_task2
+from miniagent.runners.run_baseline import (
+    build_client,
+    fill_task1,
+    fill_task2,
+    sampling_for_track,
+)
 
 LETTERS = ("A", "B", "C", "D")
 
@@ -127,18 +138,42 @@ def _merge_meta(accs: list[dict[str, Any]], record: dict[str, Any], task: str) -
     }
 
 
-async def main_async(args: argparse.Namespace) -> int:
-    raw = load_eval_set(args.eval_set, split=args.split)
-    task = raw["task"]
-    items = agent_items(raw)
-    if args.limit:
-        items = items[: args.limit]
+def b0n_resolved_config(
+    *,
+    track: str,
+    task: str,
+    eval_set: str,
+    split: str | None,
+    seed: int | None,
+    n: int,
+    sampling: dict[str, Any],
+) -> dict[str, Any]:
+    """构造 B0N 的 resolved config（**哈希口径的唯一实现**）。
 
-    out = Path(args.out)
-    if args.fresh and out.exists():
-        shutil.rmtree(out)
-    (out / "records").mkdir(parents=True, exist_ok=True)
-    (out / "items").mkdir(parents=True, exist_ok=True)
+    ``sampling`` 必须与 ``build_client(track, seed, ...)`` 返回的采样一致
+    （再加 ``n``）——见 :func:`miniagent.runners.run_baseline.sampling_for_track`。
+    """
+    payload_sampling = dict(sampling)
+    payload_sampling["n"] = n
+    return build_resolved_config(
+        config_id="B0N",
+        track=track,
+        framework="none",
+        task=task,
+        eval_set=eval_set,
+        split=split or "all",
+        seeds=[int(seed) + k for k in range(n)] if seed is not None else [],
+        sampling=payload_sampling,
+        system_prompt_sha256={"baseline": sha256_text(f"B0N:{task}")},
+        extra={"n": n, "prompt_mode": "zero_shot", "repair": "none", "aggregation": "vote+validator"},
+    )
+
+
+async def main_async(args: argparse.Namespace) -> int:
+    # 先读**只读元信息**（拿 task / eval_set 名），再算 config_sha256，
+    # 最后才带 guard 去读记录——locked 守卫靠 config_sha256 放行，顺序不能反。
+    meta = load_eval_set_meta(args.eval_set)
+    task = str(meta["task"])
 
     n = int(args.n)
     if n < 1:
@@ -153,20 +188,38 @@ async def main_async(args: argparse.Namespace) -> int:
         clients.append(client)
         if k == 0:
             sampling = dict(samp)
-    sampling["n"] = n
 
-    resolved = build_resolved_config(
+    resolved = b0n_resolved_config(
+        track=args.track,
+        task=task,
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        seed=args.seed,
+        n=n,
+        sampling=sampling,
+    )
+    out = Path(args.out)
+    guard = make_guard(
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        config_sha256=resolved["config_sha256"],
         config_id="B0N",
         track=args.track,
         framework="none",
-        task=task,
-        eval_set=raw["eval_set"],
-        split=args.split or "all",
-        seeds=[args.seed + k for k in range(n)] if args.seed is not None else [],
-        sampling=sampling,
-        system_prompt_sha256={"baseline": sha256_text(f"B0N:{task}")},
-        extra={"n": n, "prompt_mode": "zero_shot", "repair": "none", "aggregation": "vote+validator"},
+        run_id=out.name,
+        actor="miniagent.runners.run_b0n",
     )
+
+    raw = load_eval_set(args.eval_set, split=args.split, guard=guard)
+    items = agent_items(raw)
+    if args.limit:
+        items = items[: args.limit]
+
+    if args.fresh and out.exists():
+        shutil.rmtree(out)
+    (out / "records").mkdir(parents=True, exist_ok=True)
+    (out / "items").mkdir(parents=True, exist_ok=True)
+
     resolved["n_items"] = len(items)
     resolved["limit"] = args.limit
     (out / "config.json").write_text(

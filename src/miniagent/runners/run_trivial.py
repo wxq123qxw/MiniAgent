@@ -26,7 +26,13 @@ import time
 from pathlib import Path
 from typing import Any
 
-from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes
+from miniagent.runners._evalset import (
+    agent_items,
+    load_eval_set,
+    load_eval_set_meta,
+    make_guard,
+    split_sizes,
+)
 from miniagent.runners.resolved_config import (
     build_resolved_config,
     sha256_text,
@@ -38,6 +44,30 @@ VARIANTS = ("all1", "all0")
 def build_record(item: dict[str, Any], variant: str) -> dict[str, Any]:
     flag = 1 if variant == "all1" else 0
     return {"idx": item.get("idx"), "flag": flag, "answer": ""}
+
+
+def trivial_resolved_config(
+    *,
+    track: str,
+    task: str,
+    eval_set: str,
+    split: str | None,
+    variant: str,
+) -> dict[str, Any]:
+    """构造 TRIV 的 resolved config（**哈希口径的唯一实现**）。"""
+    sampling = {"temperature": None, "max_tokens": 0, "seed": None, "thinking": "n/a"}
+    return build_resolved_config(
+        config_id="TRIV",
+        track=track,
+        framework="none",
+        task=task,
+        eval_set=eval_set,
+        split=split or "all",
+        seeds=[],
+        sampling=sampling,
+        system_prompt_sha256={"trivial": sha256_text(f"TRIV:{variant}")},
+        extra={"variant": variant, "llm_calls": 0},
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,33 +82,42 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args(argv)
 
-    raw = load_eval_set(args.eval_set, split=args.split)
-    task = raw.get("task") or "task2"
+    # 先读**只读元信息**（拿 task / eval_set 名），再算 config_sha256，
+    # 最后才带 guard 去读记录——locked 守卫靠 config_sha256 放行，顺序不能反。
+    meta = load_eval_set_meta(args.eval_set)
+    task = str(meta.get("task") or "task2")
     if task != "task2":
         raise SystemExit(f"[run_trivial] TRIV 只适用于 task2，当前评测集 task={task!r}")
+
+    out = Path(args.out)
+    resolved = trivial_resolved_config(
+        track=args.track,
+        task=task,
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        variant=args.variant,
+    )
+    guard = make_guard(
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        config_sha256=resolved["config_sha256"],
+        config_id="TRIV",
+        track=args.track,
+        framework="none",
+        run_id=out.name,
+        actor="miniagent.runners.run_trivial",
+    )
+
+    raw = load_eval_set(args.eval_set, split=args.split, guard=guard)
     items = agent_items(raw)
     if args.limit:
         items = items[: args.limit]
 
-    out = Path(args.out)
     if args.fresh and out.exists():
         shutil.rmtree(out)
     (out / "records").mkdir(parents=True, exist_ok=True)
     (out / "items").mkdir(parents=True, exist_ok=True)
 
-    sampling = {"temperature": None, "max_tokens": 0, "seed": None, "thinking": "n/a"}
-    resolved = build_resolved_config(
-        config_id="TRIV",
-        track=args.track,
-        framework="none",
-        task=task,
-        eval_set=raw["eval_set"],
-        split=args.split or "all",
-        seeds=[],
-        sampling=sampling,
-        system_prompt_sha256={"trivial": sha256_text(f"TRIV:{args.variant}")},
-        extra={"variant": args.variant, "llm_calls": 0},
-    )
     resolved["n_items"] = len(items)
     resolved["limit"] = args.limit
     (out / "config.json").write_text(

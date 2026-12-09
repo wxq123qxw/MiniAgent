@@ -50,7 +50,13 @@ from typing import Any, Sequence
 from miniagent.agents.roles import TaskSpec, load_role_prompt, load_role_spec
 from miniagent.agents.supervisor import Supervisor, _instruction, section_item
 from miniagent.llm.client import LLMClient, backend_from_tracks
-from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes
+from miniagent.runners._evalset import (
+    agent_items,
+    load_eval_set,
+    load_eval_set_meta,
+    make_guard,
+    split_sizes,
+)
 from miniagent.runners.resolved_config import (
     build_resolved_config,
     canonical_json,
@@ -281,6 +287,66 @@ def prompt_hash_by_role(roles: Sequence[str], *, long_term: str = "") -> dict[st
             text = text + "\n\n" + long_term
         out[role] = sha256_text(text)
     return out
+
+
+def agent_long_term(config_id: str) -> str:
+    """该配置注入 system 的经验规则块（A3 才有；其余为空）。
+
+    **唯一真源**：运行器与 ``scripts/freeze_configs.py`` 都调它，
+    否则 A3 的 ``system_prompt_sha256`` 会因口径漂移而与白名单不符。
+    """
+    return rules_long_term() if config_id == "A3" else ""
+
+
+def agent_resolved_config(
+    *,
+    config_id: str,
+    framework: str,
+    track: str,
+    task: str,
+    eval_set: str,
+    split: str | None,
+    seed: int | None,
+    contract: dict[str, Any],
+    registry: ToolRegistry,
+    backend: Any,
+    long_term: str | None = None,
+) -> dict[str, Any]:
+    """构造 A2/A3/LG1/LG2 这条运行路径的 resolved config（**哈希口径的唯一实现**）。
+
+    运行器与 ``scripts/freeze_configs.py`` 共用本函数：白名单里的
+    ``config_sha256`` 必须与运行器实跑算出来的**逐字节一致**，否则
+    locked 守卫会因为「哈希不在白名单」而拒绝合法 run。
+    """
+    long_term = agent_long_term(config_id) if long_term is None else long_term
+    sampling = build_sampling(track, seed, contract)
+    tool_choice = contract.get("tool_choice") or {}
+    return build_resolved_config(
+        config_id=config_id,
+        track=str(track).upper(),
+        framework=framework,
+        task=task,
+        eval_set=str(eval_set),
+        split=split or "all",
+        seeds=[int(seed)] if seed is not None else [],
+        sampling=sampling,
+        toolset_sha256=toolset_hash(
+            CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
+        ),
+        tools_sha256_by_role=tools_hash_by_role(registry, backend.roles),
+        system_prompt_sha256=prompt_hash_by_role(backend.roles, long_term=long_term),
+        max_llm_calls=int((contract.get("max_llm_calls") or {}).get(task, 12)),
+        tool_choice={
+            "default": str(tool_choice.get("default", "auto")),
+            "final_step": tool_choice.get("final_step"),
+        },
+        extra={
+            "runner": "run_agent",
+            "toolset_id": backend.toolset_id,
+            "long_term_rules": bool(long_term),
+            "prefix_cache_protocol": "seed_derived_order+drift_control",
+        },
+    )
 
 
 def tools_hash_by_role(registry: ToolRegistry, roles: Sequence[str]) -> dict[str, str]:
@@ -895,23 +961,16 @@ async def run_experiment(
             f"配置 {config_id!r} 不允许轨 {track!r}；允许：{allowed_tracks}"
         )
 
-    raw = load_eval_set(eval_set, split=split)
-    task = str(raw["task"])
-    if split is not None and raw.get("materialized_split") not in (None, split):
-        raise ValueError("评测集分片物化异常")
-    items = agent_items(raw)
-    if limit:
-        items = items[: int(limit)]
+    # ---- locked 守卫：先读**只读元信息**（拿 task / eval_set 名），再算哈希，
+    # 最后才带 guard 去读记录。顺序不能反：没有 config_sha256 就无法放行 locked。
+    meta = load_eval_set_meta(eval_set)
+    task = str(meta["task"])
+    eval_set_name = str(meta["eval_set"])
 
     out_dir = Path(out)
-    if fresh and out_dir.exists():
-        shutil.rmtree(out_dir)
-    (out_dir / "records").mkdir(parents=True, exist_ok=True)
-    (out_dir / "items").mkdir(parents=True, exist_ok=True)
-
     contract = load_contract()
     registry = build_registry(task, track)
-    long_term = rules_long_term() if config_id == "A3" else ""
+    long_term = agent_long_term(config_id)
     backend = build_backend(
         config_id=config_id,
         framework=framework,
@@ -924,34 +983,42 @@ async def run_experiment(
         long_term=long_term,
     )
 
-    sampling = build_sampling(track, seed, contract)
-    tool_choice = contract.get("tool_choice") or {}
-    resolved = build_resolved_config(
+    resolved = agent_resolved_config(
+        config_id=config_id,
+        framework=framework,
+        track=track,
+        task=task,
+        eval_set=eval_set_name,
+        split=split,
+        seed=seed,
+        contract=contract,
+        registry=registry,
+        backend=backend,
+        long_term=long_term,
+    )
+    guard = make_guard(
+        eval_set=eval_set_name,
+        split=split,
+        config_sha256=resolved["config_sha256"],
         config_id=config_id,
         track=str(track).upper(),
         framework=framework,
-        task=task,
-        eval_set=str(raw["eval_set"]),
-        split=split or "all",
-        seeds=[int(seed)] if seed is not None else [],
-        sampling=sampling,
-        toolset_sha256=toolset_hash(
-            CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
-        ),
-        tools_sha256_by_role=tools_hash_by_role(registry, backend.roles),
-        system_prompt_sha256=prompt_hash_by_role(backend.roles, long_term=long_term),
-        max_llm_calls=int((contract.get("max_llm_calls") or {}).get(task, 12)),
-        tool_choice={
-            "default": str(tool_choice.get("default", "auto")),
-            "final_step": tool_choice.get("final_step"),
-        },
-        extra={
-            "runner": "run_agent",
-            "toolset_id": backend.toolset_id,
-            "long_term_rules": bool(long_term),
-            "prefix_cache_protocol": "seed_derived_order+drift_control",
-        },
+        run_id=out_dir.name,
+        actor="miniagent.runners.run_agent",
     )
+
+    raw = load_eval_set(eval_set, split=split, guard=guard)
+    if split is not None and raw.get("materialized_split") not in (None, split):
+        raise ValueError("评测集分片物化异常")
+    items = agent_items(raw)
+    if limit:
+        items = items[: int(limit)]
+
+    if fresh and out_dir.exists():
+        shutil.rmtree(out_dir)
+    (out_dir / "records").mkdir(parents=True, exist_ok=True)
+    (out_dir / "items").mkdir(parents=True, exist_ok=True)
+
     resolved["n_items"] = len(items)
     resolved["limit"] = int(limit or 0)
     (out_dir / "config.json").write_text(

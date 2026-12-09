@@ -43,27 +43,74 @@ def eval_path(name: str, project_root: Path | None = None) -> Path:
     return eval_dir(project_root) / fname
 
 
-def load_eval_set(
-    name: str,
-    *,
-    split: str | None = None,
-    project_root: Path | None = None,
-    actor: str = "miniagent.runners",
-) -> dict[str, Any]:
-    """经 gold accessor 读取评测集。
-
-    - 会往 `artifacts/eval/gold_access.log` 追加一条读取记录；
-    - 受 locked 守卫约束：请求 `locked` / `all` / 未知 split 的受保护集合时，
-      必须提供 `FROZEN_CONFIGS.json` 白名单，否则抛 `LockedAccessDenied`；
-    - 返回的 blob 已按 split 物化（带 `materialized_split` 标记）。
-    """
+def _require_eval_path(name: str, project_root: Path | None) -> Path:
     path = eval_path(name, project_root)
     if not path.exists():
         raise FileNotFoundError(
             f"评测集不存在：{path}\n"
             "请先运行：python -m miniagent.eval.build_eval_sets --out artifacts/eval --seed 20261101"
         )
-    return gold.load_eval_set(path, actor=actor, split=split)
+    return path
+
+
+def load_eval_set(
+    name: str,
+    *,
+    split: str | None = None,
+    project_root: Path | None = None,
+    actor: str = "miniagent.runners",
+    guard: gold.AccessGuard | None = None,
+) -> dict[str, Any]:
+    """经 gold accessor 读取评测集。
+
+    - 会往 `artifacts/eval/gold_access.log` 追加一条读取记录；
+    - 受 locked 守卫约束：请求 `locked` / `all` / 未知 split 的受保护集合时，
+      必须提供 `FROZEN_CONFIGS.json` 白名单，否则抛 `LockedAccessDenied`；
+    - `guard` 由运行器传入（`config_sha256` / `config_id` / `track` / `framework` /
+      `run_id`），**没有 guard 就永远放行不了 locked**（默认拒绝）；
+    - 返回的 blob 已按 split 物化（带 `materialized_split` 标记）。
+    """
+    path = _require_eval_path(name, project_root)
+    return gold.load_eval_set(path, actor=actor, split=split, guard=guard)
+
+
+def load_eval_set_meta(
+    name: str,
+    *,
+    project_root: Path | None = None,
+    actor: str = "miniagent.runners",
+) -> dict[str, Any]:
+    """只读评测集的**元信息**（`eval_set` / `task` / `version` / `seed` / 各分片条数）。
+
+    运行器用它**在读记录之前**拿到 `task` 与评测集名，好把 `config_sha256`
+    算出来交给 locked 守卫判定；本函数**不返回任何记录或金标字段**。
+    """
+    path = _require_eval_path(name, project_root)
+    return gold.load_eval_set_meta(path, actor=actor)
+
+
+def make_guard(
+    *,
+    eval_set: str,
+    split: str | None,
+    config_sha256: str,
+    config_id: str,
+    track: str,
+    framework: str,
+    run_id: str,
+    actor: str = "miniagent.runners",
+) -> gold.AccessGuard:
+    """构造一次金标读取的访问者身份（`config_sha256` 是放行的唯一依据）。"""
+    return gold.AccessGuard(
+        actor=actor,
+        eval_set=eval_set,
+        split=split,
+        config_sha256=config_sha256,
+        config_id=config_id,
+        track=track,
+        framework=framework,
+        run_id=run_id,
+    )
 
 
 def agent_items(raw: dict[str, Any]) -> list[dict[str, Any]]:

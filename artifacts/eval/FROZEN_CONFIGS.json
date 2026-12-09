@@ -1,0 +1,714 @@
+{
+  "frozen_configs_version": "1.0",
+  "created_at": "2026-12-09T12:56:28Z",
+  "hash_algorithm": "sha256",
+  "canonical_json": "json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',',':'))",
+  "config_hash_definition": "config_sha256 = sha256(canonical_json(resolved_run_config))，resolved_run_config 的键集恰好是 config_id/track/framework/task/eval_set/split/seeds/toolset_sha256/tools_sha256_by_role/system_prompt_sha256/sampling/max_llm_calls/tool_choice/extra （14 个键，顺序无关；运行规模 n_items/limit 不进哈希）。schema 降维口径：system_prompt_sha256 = sha256(canonical_json({role: sha, ...}))；无工具基线的 toolset_sha256 = sha256(canonical_json({}))（空工具集固定指纹）。",
+  "preregistration_ref": "8c3df3e74473324dea19d325d86d58b63c0cbc40a8e71dd8e94e6ae526db36ee",
+  "locked_set_sha256": "7fad4507d0c3dfe175deb5ff7927710e8bc5818634d67c477afaf4a3078157da",
+  "allowed": [
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "24e76b8447af8f5e55b7719569b4f1e8c5c4126f060f80155eb1205910829385",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "8028b7dd16c23348753c378d018cbfd035e0cb1632398480dc13d65f477dbb3b",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "b6782ee51a304f1c193f1f163def40381efbf29eb3f48cbb29829d05a08dda37",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "05fe2b68097eeceb3ad87e4809f5fa964d19bd1a3e025b708630884284d9ea5d",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
+      "tools_sha256_by_role": {
+        "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+      },
+      "system_prompt_sha256": "fa18bf3d05947363df247776b8eb0b5d2d9153aa97937086f239fa73276d53cc",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "52a9e6b29167c9a3218db624565a3d52190ee843f91b6db508e62bd1935f9ccb",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
+      "tools_sha256_by_role": {
+        "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+      },
+      "system_prompt_sha256": "fa18bf3d05947363df247776b8eb0b5d2d9153aa97937086f239fa73276d53cc",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "53d6c81eb324939d11494b12e25e2cf8cda50d6355aaf5f8a16f62b6bf56c85f",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
+      "tools_sha256_by_role": {
+        "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+      },
+      "system_prompt_sha256": "fa18bf3d05947363df247776b8eb0b5d2d9153aa97937086f239fa73276d53cc",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "主配置：MiniAgent Supervisor 多智能体（方案 §6.4 的 A2 vs B0 / B0N / LG2）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A3",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "362859218de52e3dd909694fc6f19c67ecf0beb10a509259ba9070437427881a",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "01b115c6977b406395d5e2e771288ab24c56553279a1231c46a3289fa95c78d5",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "记忆臂：A2 + 经验规则表（方案 §6.4 的 A2 vs A3）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A3",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "3bae08e369e79a0d3103d5bd3c7bb61bb0165d032f88fe792ef19a78b7f4bb8d",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "01b115c6977b406395d5e2e771288ab24c56553279a1231c46a3289fa95c78d5",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "记忆臂：A2 + 经验规则表（方案 §6.4 的 A2 vs A3）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "A3",
+      "track": "A",
+      "framework": "miniagent",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "876a3a49daa00a3d493e723283dd9d0fd7002631482c9147a6c6b69ac030c455",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "01b115c6977b406395d5e2e771288ab24c56553279a1231c46a3289fa95c78d5",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "记忆臂：A2 + 经验规则表（方案 §6.4 的 A2 vs A3）",
+      "compliance": {
+        "track": "A",
+        "framework": "miniagent",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "1852afa1b3b4b91285d93262c0418eee1b8ef3824582a8c38aaa1b3f7994ae6f",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "bec1bd3a173a0152287a4953633c7e80bfe9ab3378b1eb29f05c4a45a6bf3521",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "d76b9cf1215d5a2912639de03df1a6501cd35284a8b92be4a03b02f2ffda1c9d",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "bec1bd3a173a0152287a4953633c7e80bfe9ab3378b1eb29f05c4a45a6bf3521",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "f9b5fed976024a0eac4cbe481072294a786f366850cc2f3f1fd79ad97b20131f",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "bec1bd3a173a0152287a4953633c7e80bfe9ab3378b1eb29f05c4a45a6bf3521",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "57e48830b688ca53525005fcb8ecda132951c55e8774481c46b1b0c9e09a6962",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "d3d8f989c7f36d48e73986edb99409f30bc200a2bff47aa6aa7b24b7dfb25c0a",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "590e3dac44b6e7f42af6f3a6990190258b3274b5b0e7e9451b2bef65eba44e47",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "d3d8f989c7f36d48e73986edb99409f30bc200a2bff47aa6aa7b24b7dfb25c0a",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "framework": "none",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "f3669a6987dd19c4309a5e19b528db7f362980425f345c321c859d85cdcb3914",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "d3d8f989c7f36d48e73986edb99409f30bc200a2bff47aa6aa7b24b7dfb25c0a",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main",
+        "drift"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "单次直答基线（与 A2 / A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0N",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "991f502f564137d77a53b6788109d3bc7dc7499be6cb47d2654281ed21c23fbd",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "a62090101014c3615d51f34e38f2d258d6037d3f131c13593813afda2fea4095",
+      "seeds": [
+        20261103,
+        20261104,
+        20261105,
+        20261106,
+        20261107,
+        20261108
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "计算量对齐对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0N",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "bca04e1b7bb7f455de1e1ab4972363840ade33733c8f9ea448a9fd009c86340f",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "a62090101014c3615d51f34e38f2d258d6037d3f131c13593813afda2fea4095",
+      "seeds": [
+        20261101,
+        20261102,
+        20261103,
+        20261104,
+        20261105,
+        20261106
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "计算量对齐对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "B0N",
+      "track": "A",
+      "framework": "none",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "be04a65848a9d19f162e50b6b83da4c3b9f1d7247cddbe0c1d5ccb44b5aad26b",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "a62090101014c3615d51f34e38f2d258d6037d3f131c13593813afda2fea4095",
+      "seeds": [
+        20261102,
+        20261103,
+        20261104,
+        20261105,
+        20261106,
+        20261107
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "计算量对齐对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "LG2",
+      "track": "A",
+      "framework": "langgraph",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "633b7788b1aee19ed06906796ee9c669afbd326b3eab719943518cfaf8954816",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261102
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "LangGraph 拓扑受控对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "langgraph",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "LG2",
+      "track": "A",
+      "framework": "langgraph",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "7f664ad3baeefc3496f69cefb77d1f668c5dee313d96ba7db768ec0694837226",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261103
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "LangGraph 拓扑受控对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "langgraph",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "LG2",
+      "track": "A",
+      "framework": "langgraph",
+      "task": "task1",
+      "eval_set": "eval_task1_testlike",
+      "split": "locked",
+      "config_sha256": "fdacc68c1805b555cdf11e6f899153a331723d83ac065828ebea421ea8ab05dd",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+      "tools_sha256_by_role": {
+        "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+        "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      },
+      "system_prompt_sha256": "c16e922fa8e9b5a9184f3643fa852b62e8df1cada9dab02fd36b52e455fdf3e9",
+      "seeds": [
+        20261101
+      ],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "LangGraph 拓扑受控对照（与 A2 主比较）",
+      "compliance": {
+        "track": "A",
+        "framework": "langgraph",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "TRIV",
+      "track": "A",
+      "framework": "none",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "1320b62da1df9cce3a50735650d702a6583ba50943220d7874ea7cce2b5326de",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "7407ea912883af8cd430ea36417a09f63245c3b48f9f62492d56e22b12f0e9c1",
+      "seeds": [],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "task2 平凡基线（与 A2 的 task2 成绩对照）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    },
+    {
+      "config_id": "TRIV",
+      "track": "A",
+      "framework": "none",
+      "task": "task2",
+      "eval_set": "task2_official_125",
+      "split": "all",
+      "config_sha256": "f7fed5a7bfb61fc2c9fb79dae1c8d0e9748832b70a51fb5a1adf7a8a85571841",
+      "harness_contract_sha256": "d004b67d8f9a4de516858cd11f056b2763f124c2bbc969e0a2b44225a1efa27e",
+      "toolset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "tools_sha256_by_role": {},
+      "system_prompt_sha256": "c89b21948cdf21884b88b75322e1a181dcce3c9dea998589afed584ee3b058df",
+      "seeds": [],
+      "frozen_at": "2026-12-09T12:56:28Z",
+      "plan_roles": [
+        "main"
+      ],
+      "locked_set_fingerprint": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+      "preregistered_comparison": "task2 平凡基线（与 A2 的 task2 成绩对照）",
+      "compliance": {
+        "track": "A",
+        "framework": "none",
+        "no_retrieval": true,
+        "no_vector_db": true
+      }
+    }
+  ]
+}

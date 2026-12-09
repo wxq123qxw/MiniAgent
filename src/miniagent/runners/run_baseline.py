@@ -53,7 +53,13 @@ with vendor_import_guard():
     )
 
 from miniagent.llm.client import LLMClient, backend_from_tracks  # noqa: E402
-from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes  # noqa: E402
+from miniagent.runners._evalset import (  # noqa: E402
+    agent_items,
+    load_eval_set,
+    load_eval_set_meta,
+    make_guard,
+    split_sizes,
+)
 from miniagent.runners.resolved_config import (  # noqa: E402
     build_resolved_config,
     canonical_json,
@@ -81,6 +87,20 @@ def _baseline_budget() -> Budget:
     )
 
 
+def sampling_for_track(track: str, seed: int | None) -> dict[str, Any]:
+    """该轨的采样配置（**哈希口径的唯一实现**）。
+
+    ``build_client`` 与 ``scripts/freeze_configs.py`` 共用它，保证白名单里的
+    ``config_sha256`` 与运行器实跑逐字节一致。
+    """
+    if track == "A":
+        return {"temperature": 0.2, "max_tokens": 520, "seed": seed, "thinking": "n/a"}
+    if track == "B":
+        # DeepSeek API 无 seed 参数；按契约不传（§6.4 改为 3 次重复并在报告注明）。
+        return {"temperature": 0.0, "max_tokens": 1024, "seed": None, "thinking": "disabled"}
+    raise SystemExit(f"[run_baseline] 未知 track={track!r}（只支持 A / B）")
+
+
 def build_client(
     track: str, seed: int | None, concurrency: int, model: str | None
 ) -> tuple[LLMClient, dict[str, Any]]:
@@ -96,16 +116,58 @@ def build_client(
         raise SystemExit(f"[run_baseline] 未知 track={track!r}（只支持 A / B）")
     backend = backend_from_tracks(track, model)
     backend.concurrency = concurrency
+    sampling = sampling_for_track(track, seed)
     if track == "A":
         client = LLMClient(backend, budget=_baseline_budget(), seed=seed)
-        sampling = {"temperature": 0.2, "max_tokens": 520, "seed": seed, "thinking": "n/a"}
         return client, sampling
     if not os.environ.get("DEEPSEEK_API_KEY"):
         raise SystemExit("[run_baseline] 缺少环境变量 DEEPSEEK_API_KEY（凭证只能走环境变量）")
     client = LLMClient(backend, budget=_baseline_budget(), seed=None)
-    # max_tokens 放宽到 1024：DeepSeek 输出更长，520 会截断（截断会被记进 items.jsonl）
-    sampling = {"temperature": 0.0, "max_tokens": 1024, "seed": None, "thinking": "disabled"}
     return client, sampling
+
+
+def baseline_system_prefix(task: str, *, fewshot: bool) -> str:
+    """基线的静态前缀（system 消息 + B1 的 few-shot 范例），用于口径追溯。"""
+    prefix = TASK2_SYSTEM_PROMPT if task == "task2" else OFFICIAL_SYSTEM_PROMPT
+    if fewshot and task == "task1":
+        for ex in load_fewshot_task1():
+            prefix += "\n" + ex["user"] + "\n" + ex["assistant"]
+    return prefix
+
+
+def baseline_resolved_config(
+    *,
+    config_id: str,
+    track: str,
+    task: str,
+    eval_set: str,
+    split: str | None,
+    seed: int | None,
+    sampling: dict[str, Any],
+    repair: str,
+) -> dict[str, Any]:
+    """构造 B0/B1 的 resolved config（**哈希口径的唯一实现**）。
+
+    哈希载荷由共享构造器生成（方案 §20.1 / 审计 P1-3）：两套框架必须共用同一个
+    构造器，否则 config_sha256 会因实现细节不同而不同，冻结白名单与公平性断言失效。
+    n_items / limit 是运行规模，不属于配置身份，**不进哈希**。
+    """
+    fewshot = config_id == "B1"
+    return build_resolved_config(
+        config_id=config_id,
+        track=track,
+        framework="none",
+        task=task,
+        eval_set=eval_set,
+        split=split or "all",
+        seeds=[int(seed)] if seed is not None else [],
+        sampling=sampling,
+        system_prompt_sha256={"baseline": sha256_text(baseline_system_prefix(task, fewshot=fewshot))},
+        extra={
+            "repair": repair,
+            "prompt_mode": "fewshot" if fewshot else "zero_shot",
+        },
+    )
 
 
 # ---------------------------------------------------------------- P1 字段级补齐
@@ -319,51 +381,58 @@ def percentile(values: list[float], q: float) -> float:
 
 
 async def main_async(args: argparse.Namespace) -> int:
-    # 经 gold accessor 读取：会写 gold_access.log，且受 locked 守卫约束
-    raw = load_eval_set(args.eval_set, split=args.split)
-    task = raw["task"]
+    # 先读**只读元信息**（拿 task / eval_set 名），再算 config_sha256，
+    # 最后才带 guard 去读记录——locked 守卫靠 config_sha256 放行，顺序不能反。
+    meta = load_eval_set_meta(args.eval_set)
+    task = str(meta["task"])
     if args.task and args.task != task:
         raise SystemExit(f"[run_baseline] --task={args.task} 与评测集 task={task} 不一致")
-    items = agent_items(raw)  # 已按 split 物化；这里只做「只暴露 agent 可见字段」
-    if args.limit:
-        items = items[: args.limit]
 
+    # 采样口径与 build_client 完全同源（纯函数，不建 client、不触网）——
+    # 这样 locked 守卫的判定发生在任何凭证/网络交互**之前**。
+    sampling = sampling_for_track(args.track, args.seed)
+
+    # 哈希载荷由共享构造器生成（方案 §20.1 / 审计 P1-3）：两套框架必须共用同一个
+    # 构造器，否则 config_sha256 会因实现细节不同而不同，冻结白名单与公平性断言失效。
+    # n_items / limit 是运行规模，不属于配置身份，**不进哈希**。
+    resolved = baseline_resolved_config(
+        config_id=args.config,
+        track=args.track,
+        task=task,
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        seed=args.seed,
+        sampling=sampling,
+        repair=args.repair,
+    )
     out = Path(args.out)
-    if args.fresh and out.exists():
-        shutil.rmtree(out)
-    (out / "records").mkdir(parents=True, exist_ok=True)
-    (out / "items").mkdir(parents=True, exist_ok=True)
+    guard = make_guard(
+        eval_set=str(meta["eval_set"]),
+        split=args.split,
+        config_sha256=resolved["config_sha256"],
+        config_id=args.config,
+        track=args.track,
+        framework="none",
+        run_id=out.name,
+        actor="miniagent.runners.run_baseline",
+    )
+
+    # 经 gold accessor 读取：会写 gold_access.log，且受 locked 守卫约束
+    raw = load_eval_set(args.eval_set, split=args.split, guard=guard)
 
     client, sampling = build_client(args.track, args.seed, args.concurrency, args.model)
     ids = await client.assert_model_available()
     print(f"[run_baseline] 后端模型可用：{args.track} / {sampling} / 服务端模型 {ids}")
 
-    fewshot = args.config == "B1"
-    sys_prompt = TASK2_SYSTEM_PROMPT if task == "task2" else OFFICIAL_SYSTEM_PROMPT
-    # 静态前缀哈希：system 消息（+ B1 的 few-shot 范例），用于口径追溯
-    prefix = sys_prompt
-    if fewshot and task == "task1":
-        for ex in load_fewshot_task1():
-            prefix += "\n" + ex["user"] + "\n" + ex["assistant"]
+    items = agent_items(raw)  # 已按 split 物化；这里只做「只暴露 agent 可见字段」
+    if args.limit:
+        items = items[: args.limit]
 
-    # 哈希载荷由共享构造器生成（方案 §20.1 / 审计 P1-3）：两套框架必须共用同一个
-    # 构造器，否则 config_sha256 会因实现细节不同而不同，冻结白名单与公平性断言失效。
-    # n_items / limit 是运行规模，不属于配置身份，**不进哈希**。
-    resolved = build_resolved_config(
-        config_id=args.config,
-        track=args.track,
-        framework="none",
-        task=task,
-        eval_set=raw["eval_set"],
-        split=args.split or "all",
-        seeds=[args.seed] if args.seed is not None else [],
-        sampling=sampling,
-        system_prompt_sha256={"baseline": sha256_text(prefix)},
-        extra={
-            "repair": args.repair,
-            "prompt_mode": "fewshot" if fewshot else "zero_shot",
-        },
-    )
+    if args.fresh and out.exists():
+        shutil.rmtree(out)
+    (out / "records").mkdir(parents=True, exist_ok=True)
+    (out / "items").mkdir(parents=True, exist_ok=True)
+
     resolved["n_items"] = len(items)
     resolved["limit"] = args.limit
     (out / "config.json").write_text(

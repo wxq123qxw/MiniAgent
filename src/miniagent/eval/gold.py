@@ -406,6 +406,65 @@ def load_eval_set(
     return blob
 
 
+def load_eval_set_meta(
+    path: Path,
+    *,
+    actor: str = "miniagent.eval",
+) -> dict[str, Any]:
+    """读一个评测集 JSON 的**只读元信息**（**不返回任何记录 / 金标**）。
+
+    返回值只含四个维度：
+
+    - ``eval_set``：评测集名（与文件里的 ``eval_set`` 字段一致；缺字段时回落到文件名）；
+    - ``task``：``task1`` / ``task2``；
+    - ``version`` / ``seed``：评测集版本与生成 seed；
+    - ``splits``：**各分片的条数**（``{"dev": 45, "locked": 104}``），**不是 idx 列表**。
+
+    **为什么不过 locked 守卫**：本 accessor **不返回任何记录**，因此它不构成
+    「读到金标」这一事实——守卫要防的是 locked 记录（含答案 / flag / choose_id）
+    被物化出来给人看。这里只暴露集合的名字、任务、版本与**条数**，
+    拿不到任何一条记录的内容，也无从据此反推任何一条答案。守卫仍然**照常生效**
+    于真正的记录读取路径（:func:`load_eval_set` / :func:`load_eval_records` /
+    :func:`load_task2_labels` 等），本函数只是让运行器能在读记录**之前**拿到
+    ``task`` / ``eval_set`` 名，好把 ``config_sha256`` 算出来交给守卫判定。
+
+    审计：照常往 ``artifacts/eval/gold_access.log`` 追加一行，``kind="eval_set_meta"``、
+    ``n_records=0``（确实没有物化任何记录）。
+    """
+    path = Path(path)
+    blob = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(blob, dict):
+        blob = {}
+
+    eval_set = blob.get("eval_set")
+    if not isinstance(eval_set, str) or not eval_set:
+        eval_set = path.stem
+
+    raw_splits = blob.get("splits")
+    splits: dict[str, int] = {}
+    if isinstance(raw_splits, dict):
+        for name, value in raw_splits.items():
+            splits[str(name)] = len(value) if isinstance(value, list) else 0
+
+    meta = {
+        "eval_set": str(eval_set),
+        "task": str(blob.get("task") or ""),
+        "version": str(blob.get("version") or ""),
+        "seed": blob.get("seed"),
+        "splits": splits,
+    }
+    _log_gold_access(
+        actor=actor,
+        source=path,
+        kind="eval_set_meta",
+        eval_set=meta["eval_set"],
+        split=None,
+        n_records=0,
+        guard=None,
+    )
+    return meta
+
+
 def load_eval_records(
     path: Path,
     *,
