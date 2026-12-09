@@ -1,17 +1,17 @@
-"""S1 的 ``agents/`` 分片：单角色 ReAct 运行时（方案 §7.6）与角色规格（§7.8）。
+"""S1/S2 的 ``agents/`` 分片：单角色 ReAct 运行时（§7.6）、角色规格（§7.8）与编排（§7.8）。
 
-分片边界（并行开发，互不等待）：
+依赖方向（方案 §7.1：``agents/`` 依赖以上全部，禁止反向依赖）：
 
-- ``agents/loop.py``：:class:`AgentLoop` + 消息不变量断言 + 段内校验规则；
-- ``agents/roles.py``：:class:`RoleSpec` / :class:`TaskSpec` + toolset/prompt 加载。
-
-本分片**不 import** ``miniagent.tools``（并行分片）与 ``miniagent.eval``
-（harness 契约的 ``gold_import_guard``），只对着
-:mod:`miniagent.interfaces` 里的 Protocol 编程。
+- ``agents/loop.py`` 只对着 :mod:`miniagent.interfaces` 的 Protocol 编程，**不** import
+  ``miniagent.tools``（S1 并行分片时的边界，保留）；
+- ``agents/supervisor.py`` 作为编排层**可以** import ``miniagent.tools``（verifier 节点要调
+  ``validate_task1_output`` / ``validate_task2_output``）、``miniagent.memory``、``miniagent.graph``；
+- 本包**任何模块都不得** import ``miniagent.eval``（harness 契约的 ``gold_import_guard``）。
 """
 
 from __future__ import annotations
 
+from miniagent.agents.budget import BudgetGuard
 from miniagent.agents.loop import (
     AgentLoop,
     ContextManagerProtocol,
@@ -36,9 +36,17 @@ from miniagent.agents.roles import (
     load_toolset,
     role_tools,
 )
+from miniagent.agents.supervisor import (
+    TASK1_ROLES,
+    TASK2_ROLES,
+    SectionResult,
+    Supervisor,
+    SupervisorResult,
+)
 
 __all__ = [
     "AgentLoop",
+    "BudgetGuard",
     "ContextManagerProtocol",
     "LoopToolContext",
     "MemoryProtocol",
@@ -46,6 +54,11 @@ __all__ = [
     "NullContextManager",
     "NullMemory",
     "NullTraceWriter",
+    "SectionResult",
+    "Supervisor",
+    "SupervisorResult",
+    "TASK1_ROLES",
+    "TASK2_ROLES",
     "assert_message_invariants",
     "canonical_tools_bytes",
     "extract_json_object",
