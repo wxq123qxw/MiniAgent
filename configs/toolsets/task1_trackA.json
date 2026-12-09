@@ -121,6 +121,12 @@
       "tools": ["poem_structure", "emotion_check", "submit_answer"],
       "note": "§4.2 的角色清单；solver 侧不可见 validate_task1_output。"
     },
+    "solver_all": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "notes_write", "selfcheck", "emotion_check", "submit_answer"],
+      "note": "A1（单 Agent ReAct，全工具集，一次 agent 解决三问）。矩阵对 A1 的定义就是「全工具集」，因此这里有 5 个工具，偏离 §4.2 的「每角色 ≤4」；三个分段 solver 仍保持 ≤4。本角色一次提交整条记录（segments 里没有专属段 → 三段全部强校验）。"
+    },
     "assembler": {
       "role_kind": "pure_code",
       "llm_role": false,

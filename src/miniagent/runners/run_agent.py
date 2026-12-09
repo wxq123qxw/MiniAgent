@@ -1,0 +1,1108 @@
+"""S4 **Agent 运行器**：把 MiniAgent / LG1 / LG2 跑到评测集上，产出与基线运行器同构的产物。
+
+产物（与 :mod:`miniagent.runners.run_baseline` 同构，评测器依赖）：
+    runs/<id>/config.json  predictions.json  items.jsonl  summary.json  records/  items/
+
+**三种后端（同一份 ToolRegistry / 同一份 prompt / 同一套预算与采样）**
+
+- ``framework=miniagent``（A2 / A3）→ :class:`miniagent.agents.supervisor.Supervisor`
+  （A3 = A2 + 经验规则表整段注入 system）；MiniAgent 侧走 :class:`miniagent.llm.client.LLMClient`。
+- ``framework=langgraph`` 且配置为 LG1 → :func:`lgbaseline.lg1.run_lg1`
+  （LangChain ``create_agent``）；配置为 LG2 → :class:`lgbaseline.lg2.LG2Runner`
+  （LangGraph 自建同拓扑图）。LangGraph 侧走 ``langchain_openai.ChatOpenAI``。
+
+**LG1 的口径说明（重要）**：:func:`lgbaseline.lg1.run_lg1` 是**按角色**跑的（它要一个
+角色 prompt + 一份角色工具集），而 ``configs/prompts/`` 里也只有四个 solver 角色
+prompt、没有「一次答三问」的 A1 prompt。因此本运行器对 LG1 采用「逐 solver 角色跑
+``run_lg1`` + 按段归属合并」的接法（段归属与 Supervisor 的 assembler 同口径），
+角色级调用上限按「契约总上限 / 角色数」切分，保证 **item 级总调用数**与 MiniAgent
+同口径。**这与矩阵里「LG1 = 同 A1 的单 agent」不是一回事**（A1 需要一份覆盖三问的
+prompt + 全工具集，本次未实现）——报告里必须如实标注这一偏差。
+
+**配置清单的唯一真源**是 ``configs/experiment_matrix.yaml``：``framework`` 字段由它给出
+（本模块不硬编码 framework），CLI 的 ``--config`` 取值也按它的 ``configs[].id`` 校验。
+
+**前缀缓存缓解（协议层，方案 §9 / S4 门禁）**：S4 不采用「重启服务关前缀缓存」，改为
+(a) 每个 seed 内按 seed 派生的**确定性随机序**跑配置——见 :func:`config_order_for_seed`；
+(b) 每个 seed 块末尾**补跑一次 B0** 作漂移对照——见 :func:`drift_control_order`。
+矩阵级调度由根会话在 S4 写；本模块只提供这两个**纯函数**。
+
+**金标隔离**：本模块**不**直接读评测集文件，只经 :mod:`miniagent.runners._evalset`
+的既有入口取「agent 可见字段」。
+
+**凭证**：只来自环境变量（``P2_VLLM_BASE_URL`` / ``P2_VLLM_MODEL`` / ``DEEPSEEK_API_KEY`` 等），
+代码与产物里都不出现凭证或片段。
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import dataclasses
+import json
+import os
+import shutil
+import sys
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Sequence
+
+from miniagent.agents.roles import TaskSpec, load_role_prompt, load_role_spec
+from miniagent.agents.supervisor import Supervisor, _instruction, section_item
+from miniagent.llm.client import LLMClient, backend_from_tracks
+from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes
+from miniagent.runners.resolved_config import (
+    build_resolved_config,
+    canonical_json,
+    sha256_text,
+)
+from miniagent.tools.builtin import register_builtin_tools
+from miniagent.tools.registry import ToolRegistry
+
+__all__ = [
+    "CONFIG_IDS",
+    "DRIFT_CONTROL_CONFIG",
+    "ItemOutcome",
+    "config_order_for_seed",
+    "drift_control_order",
+    "load_matrix",
+    "matrix_framework",
+    "run_experiment",
+]
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+CONFIGS_DIR = PROJECT_ROOT / "configs"
+MATRIX_PATH = CONFIGS_DIR / "experiment_matrix.yaml"
+CONTRACT_PATH = CONFIGS_DIR / "harness_contract.json"
+RULES_PATH = CONFIGS_DIR / "experience_rules.json"
+
+#: 本运行器实现的配置。B0N / TRIV / B2 / B3 由各自的运行器负责。
+#: ``A1`` = 单 Agent ReAct（整条记录一次提交，角色 ``solver_all``）；
+#: ``ABL_*`` = 以 A2 为 base 的消融臂，映射到 ``Supervisor`` 的开关：
+#: ``ABL_NO_VERIFIER`` → ``enable_verifier=False``；``ABL_NO_RETRY`` → ``max_section_retries=0``；
+#: ``ABL_TOOL_CHOICE_AUTO_FINAL`` → ``force_convergence=False``；``ABL_MAX_CALLS_6`` → 预算 ``max_llm_calls=6``。
+CONFIG_IDS: tuple[str, ...] = (
+    "A2",
+    "A3",
+    "LG1",
+    "LG2",
+    "A1",
+    "ABL_NO_VERIFIER",
+    "ABL_NO_RETRY",
+    "ABL_TOOL_CHOICE_AUTO_FINAL",
+    "ABL_MAX_CALLS_6",
+)
+
+#: 每个 seed 块末尾补跑的漂移对照配置（协议层前缀缓存缓解的 (b) 项）。
+DRIFT_CONTROL_CONFIG = "B0"
+
+#: 漂移对照在矩阵里必须存在（否则「末尾补跑 B0」无从谈起）。
+_MATRIX_REQUIRED_IDS = (DRIFT_CONTROL_CONFIG,)
+
+
+# ------------------------------------------------------------------ 配置清单（唯一真源）
+def load_matrix(path: Path | str | None = None) -> dict[str, Any]:
+    """读 ``configs/experiment_matrix.yaml``（配置清单的唯一真源）。"""
+    import yaml  # 局部 import：只有本模块真正读矩阵时才需要 YAML 解析器
+
+    target = Path(path) if path is not None else MATRIX_PATH
+    blob = yaml.safe_load(target.read_text(encoding="utf-8"))
+    if not isinstance(blob, dict) or not isinstance(blob.get("configs"), list):
+        raise ValueError(f"实验矩阵格式不对（缺少 configs 列表）：{target}")
+    return blob
+
+
+def _matrix_configs(matrix: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for entry in matrix.get("configs") or []:
+        if isinstance(entry, dict) and entry.get("id"):
+            out[str(entry["id"])] = entry
+    return out
+
+
+def matrix_framework(config_id: str, *, matrix: dict[str, Any] | None = None) -> str:
+    """返回该配置在实验矩阵里声明的 ``framework``（``miniagent`` / ``langgraph`` / ``none``）。
+
+    **不在本模块硬编码** framework：矩阵是唯一真源，矩阵改了就跟着改。
+    """
+    blob = matrix if matrix is not None else load_matrix()
+    configs = _matrix_configs(blob)
+    if config_id not in configs:
+        # 消融臂在矩阵的 ablations 段（base=A2），framework 跟随 base。
+        abl = blob.get("ablations") or {}
+        run_ids = {str(x) for x in (abl.get("run") or [])}
+        if config_id in run_ids:
+            base = str(abl.get("base", "A2"))
+            return str((configs.get(base) or {}).get("framework") or "miniagent")
+        raise KeyError(
+            f"实验矩阵里没有配置 {config_id!r}；可用：{sorted(configs)}（消融：{sorted(run_ids)}）"
+        )
+    framework = str((configs[config_id] or {}).get("framework") or "none")
+    return framework
+
+
+def matrix_tracks(config_id: str, *, matrix: dict[str, Any] | None = None) -> list[str]:
+    """该配置允许的轨（``A`` / ``B``）。"""
+    blob = matrix if matrix is not None else load_matrix()
+    configs = _matrix_configs(blob)
+    if config_id not in configs:
+        # 消融臂：优先用矩阵的 track_only，否则跟随 base 的 tracks。
+        abl = blob.get("ablations") or {}
+        run_ids = {str(x) for x in (abl.get("run") or [])}
+        if config_id in run_ids:
+            track_only = {
+                str(k): [str(t) for t in v] for k, v in (abl.get("track_only") or {}).items()
+            }
+            if config_id in track_only:
+                return list(track_only[config_id])
+            base = str(abl.get("base", "A2"))
+            return [str(x) for x in ((configs.get(base) or {}).get("tracks") or [])]
+        raise KeyError(f"实验矩阵里没有配置 {config_id!r}")
+    return [str(x) for x in ((configs[config_id] or {}).get("tracks") or [])]
+
+
+# ------------------------------------------------------------------ 前缀缓存缓解（纯函数）
+def config_order_for_seed(seed: int, configs: Sequence[str]) -> list[str]:
+    """某个 seed 内跑配置的**确定性随机序**（协议层前缀缓存缓解的 (a) 项）。
+
+    为什么要有这个顺序：如果永远按「先 B0 后 A2」这种固定顺序跑，vLLM 的前缀缓存
+    会让**后跑的配置**天然吃到更热的缓存，缓存冷热就被误当成配置差异。改成
+    「由 seed 派生的确定性随机序」后，同一 seed 的顺序永远可复现，不同 seed 的
+    顺序不同 → 缓存冷热在 seed 之间被摊平。
+
+    口径：
+
+    - **确定性**：同一个 ``seed`` + 同一个 ``configs`` 永远得到同一个顺序；
+    - **与输入顺序无关**：先按 ``sha256(seed|config)`` 排序，因此调用方传入的
+      顺序不影响结果；
+    - **不同 seed 顺序不同**：排序键含 seed。
+
+    Args:
+        seed: 运行的 seed（矩阵的主 seed：20261101 / 20261102 / 20261103）。
+        configs: 本 seed 要跑的配置 id 列表。
+
+    Returns:
+        排好序的配置 id 列表（长度与 ``configs`` 相同，元素集合相同）。
+    """
+    unique = sorted({str(c) for c in configs})
+    return sorted(unique, key=lambda cfg: sha256_text(f"{int(seed)}|{cfg}"))
+
+
+def drift_control_order(seed: int, configs: Sequence[str]) -> list[str]:
+    """某个 seed 块的**完整**执行顺序：随机序 + 末尾补跑一次 B0 作漂移对照。
+
+    这是协议层前缀缓存缓解的 (a) + (b) 两项：同一 seed 块内配置顺序由 seed 派生，
+    且块末尾固定再跑一次 B0——若 B0 在块首/块中的成绩与块尾这次差得远，说明这段
+    时间窗里服务端状态（缓存热度、负载）发生了漂移，而不是配置本身有差异。
+
+    Args:
+        seed: seed。
+        configs: 本 seed 块要跑的配置 id 列表。
+
+    Returns:
+        顺序列表；**B0 会出现两次**（一次在随机序里，一次在块尾作漂移对照），
+        前提是 ``B0`` 属于 ``configs``。若 ``B0`` 不在 ``configs`` 里，则不追加
+        （没有漂移对照就没有追加）。
+    """
+    order = config_order_for_seed(seed, configs)
+    if DRIFT_CONTROL_CONFIG in order:
+        order = order + [DRIFT_CONTROL_CONFIG]
+    return order
+
+
+# ------------------------------------------------------------------ 契约 / 工具 / prompt
+def load_contract(path: Path | str | None = None) -> dict[str, Any]:
+    """读 ``configs/harness_contract.json``（采样 / 预算 / tool_choice 的唯一真源）。"""
+    target = Path(path) if path is not None else CONTRACT_PATH
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
+def contract_track_key(track: str) -> str:
+    """CLI 轨（``A`` / ``B``）→ 契约里的轨键（``trackA`` / ``trackB``）。"""
+    key = str(track).strip().upper()
+    if key in ("A", "TRACKA"):
+        return "trackA"
+    if key in ("B", "TRACKB"):
+        return "trackB"
+    raise ValueError(f"未知 track={track!r}（只支持 A / B）")
+
+
+def build_sampling(track: str, seed: int | None, contract: dict[str, Any]) -> dict[str, Any]:
+    """按 harness 契约生成本 run 的采样配置（三套框架共用这一份）。"""
+    sampling = ((contract.get("sampling") or {}).get(contract_track_key(track))) or {}
+    return {
+        "temperature": float(sampling.get("temperature", 0.2)),
+        "max_tokens": int(sampling.get("max_tokens", 512)),
+        "seed": seed if contract_track_key(track) == "trackA" else None,
+        "thinking": str(sampling.get("thinking", "n/a")),
+    }
+
+
+def build_registry(task: str, track: str) -> ToolRegistry:
+    """造本 run 的**唯一**工具注册表（三套框架共用同一份）。"""
+    toolset = CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
+    if not toolset.exists():
+        raise FileNotFoundError(f"找不到工具集配置：{toolset}")
+    registry = ToolRegistry(toolset_path=toolset)
+    register_builtin_tools(registry, task=task)
+    return registry
+
+
+def rules_long_term() -> str:
+    """把 ``configs/experience_rules.json`` 渲染成注入 system 的规则块（确定性）。
+
+    规则表是**流程/格式**规则，不含诗歌内容知识（该文件自带 content_constraint）。
+    A3 = A2 + 这段整段注入；A2 不注入。
+    """
+    if not RULES_PATH.exists():
+        return ""
+    blob = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    lines: list[str] = []
+    for rule in blob.get("rules") or []:
+        if not isinstance(rule, dict):
+            continue
+        rid = str(rule.get("id") or "").strip()
+        statement = str(rule.get("statement") or "").strip()
+        if not statement:
+            continue
+        lines.append(f"[{rid}] {statement}" if rid else statement)
+    return "\n".join(lines)
+
+
+def prompt_hash_by_role(roles: Sequence[str], *, long_term: str = "") -> dict[str, str]:
+    """各角色的**最终 system 消息**哈希（契约 ``system_prompt_sha256`` 的口径）。
+
+    最终 system = ``configs/prompts/<role>.md`` 正文（+ A3 的规则块整段）。
+    """
+    out: dict[str, str] = {}
+    for role in roles:
+        text = load_role_prompt(role)
+        if long_term:
+            text = text + "\n\n" + long_term
+        out[role] = sha256_text(text)
+    return out
+
+
+def tools_hash_by_role(registry: ToolRegistry, roles: Sequence[str]) -> dict[str, str]:
+    """各角色**实际发给模型**的 tools 数组哈希（契约 ``tools_sha256_by_role`` 的口径）。"""
+    out: dict[str, str] = {}
+    for role in roles:
+        specs = registry.openai_specs(role=role)
+        out[role] = sha256_text(canonical_json(specs))
+    return out
+
+
+def toolset_hash(toolset_path: Path) -> str:
+    """工具集配置文件的规范化 JSON 哈希（契约 ``toolset_sha256`` 的口径）。"""
+    blob = json.loads(Path(toolset_path).read_text(encoding="utf-8"))
+    return sha256_text(canonical_json(blob))
+
+
+# ------------------------------------------------------------------ 单 item 结果
+@dataclass
+class ItemOutcome:
+    """一条 item 的运行结果：答案记录 + 与基线对齐的过程指标。"""
+
+    idx: int
+    record: dict[str, Any]
+    termination: str = "ok"
+    llm_calls: int = 0
+    tool_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cached_tokens: int = 0
+    cost_usd: float = 0.0
+    latency_ms: int = 0
+    retries: int = 0
+    truncated_calls: int = 0
+    parse_ok: bool = False
+    finish_reason: str = ""
+    degraded: bool = False
+    failures: list[dict[str, Any]] = field(default_factory=list)
+
+    def meta(self) -> dict[str, Any]:
+        """基线同构的 item 级记录（**字段名固定**，S4 打分器依赖它们）。"""
+        return {
+            "idx": self.idx,
+            "termination": self.termination,
+            "llm_calls": int(self.llm_calls),
+            "tool_calls": int(self.tool_calls),
+            "prompt_tokens": int(self.prompt_tokens),
+            "completion_tokens": int(self.completion_tokens),
+            "cached_tokens": int(self.cached_tokens),
+            "cost_usd": round(float(self.cost_usd), 8),
+            "latency_ms": int(self.latency_ms),
+            "retries": int(self.retries),
+            "truncated_calls": int(self.truncated_calls),
+            "parse_ok": bool(self.parse_ok),
+            "finish_reason": self.finish_reason,
+            "degraded": bool(self.degraded),
+            "failures": list(self.failures),
+        }
+
+
+def normalize_record(task: str, idx: int, raw: dict[str, Any]) -> dict[str, Any]:
+    """把后端记录整成基线同构的答案记录（task1 / task2 各一套键）。"""
+    raw = raw if isinstance(raw, dict) else {}
+    if task == "task2":
+        flag = raw.get("flag")
+        return {
+            "idx": idx,
+            "flag": int(flag) if isinstance(flag, int) and not isinstance(flag, bool) else None,
+            "answer": str(raw.get("answer") or ""),
+        }
+    words = raw.get("ans_qa_words")
+    sents = raw.get("ans_qa_sents")
+    choose = str(raw.get("choose_id") or "")
+    return {
+        "idx": idx,
+        "ans_qa_words": {str(k): str(v) for k, v in words.items()} if isinstance(words, dict) else {},
+        "ans_qa_sents": {str(k): str(v) for k, v in sents.items()} if isinstance(sents, dict) else {},
+        "choose_id": choose if choose.strip().upper() in ("A", "B", "C", "D") else "",
+    }
+
+
+# ------------------------------------------------------------------ 后端
+class _CountingLLM:
+    """包一层 LLM 客户端，按 item 累计调用次数 / token / 延迟 / 重试 / 截断。
+
+    MiniAgent 侧的 item 级指标从这里取（Supervisor 只回预算快照，回不到绝对值）。
+    """
+
+    def __init__(self, inner: Any, *, temperature: float | None = None, seed: int | None = None) -> None:
+        self.inner = inner
+        self._temperature = temperature
+        self._seed = seed
+        self.reset()
+
+    def reset(self) -> None:
+        self.llm_calls = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.cached_tokens = 0
+        self.cost_usd = 0.0
+        self.latency_ms = 0
+        self.retries = 0
+        self.truncated_calls = 0
+        self.finish_reason = ""
+
+    async def complete(self, messages: list[dict[str, Any]], **kwargs: Any) -> Any:
+        # AgentLoop 不传 temperature/seed → 按 harness 契约补齐（否则请求体与
+        # 契约的 sampling 口径不一致，两套框架就不在同一采样条件下）。
+        if self._temperature is not None and kwargs.get("temperature") is None:
+            kwargs["temperature"] = self._temperature
+        if self._seed is not None and kwargs.get("seed") is None:
+            kwargs["seed"] = self._seed
+        response = await self.inner.complete(messages, **kwargs)
+        usage = getattr(response, "usage", None)
+        self.llm_calls += 1
+        if usage is not None:
+            self.prompt_tokens += int(getattr(usage, "prompt_tokens", 0) or 0)
+            self.completion_tokens += int(getattr(usage, "completion_tokens", 0) or 0)
+            self.cached_tokens += int(getattr(usage, "cached_tokens", 0) or 0)
+            self.cost_usd += float(getattr(usage, "cost_usd", 0.0) or 0.0)
+        self.latency_ms += int(getattr(response, "latency_ms", 0) or 0)
+        self.retries += int(getattr(response, "retries", 0) or 0)
+        reason = str(getattr(response, "finish_reason", "") or "")
+        if reason:
+            self.finish_reason = reason
+        if reason == "length":
+            self.truncated_calls += 1
+        return response
+
+
+def _client_budget() -> Any:
+    """客户端级预算：**不降级**（避免跨 item 累计触发 max_tokens 收紧）。
+
+    真正的 item 级预算由 AgentLoop / BudgetGuard 按 harness 契约执行；客户端这一层
+    只做连接与记账，因此上限放到实际不可能触发的量级。
+    """
+    from miniagent.types import Budget
+
+    return Budget(
+        max_llm_calls=10**9,
+        max_tool_calls=10**9,
+        max_prompt_tokens=10**12,
+        max_cost_usd=1e9,
+        max_wall_seconds=10**9,
+    )
+
+
+class MiniAgentBackend:
+    """``framework=miniagent`` 后端：Supervisor 多智能体编排（A2 / A3）。"""
+
+    name = "miniagent"
+
+    @property
+    def roles(self) -> tuple[str, ...]:
+        return self._roles
+
+    @property
+    def toolset_id(self) -> str:
+        return self._toolset_id
+
+    def __init__(
+        self,
+        *,
+        task: str,
+        track: str,
+        registry: ToolRegistry,
+        contract: dict[str, Any],
+        llm: Any | None = None,
+        model: Any | None = None,
+        long_term: str = "",
+        config_id: str = "A2",
+    ) -> None:
+        self._config_id = str(config_id)
+        self._task = task
+        self._track = track
+        self._registry = registry
+        self._contract = contract
+        self._long_term = long_term
+        self._toolset_id = f"{task}_track{str(track).strip().upper()}"
+        if self._config_id == "A1":
+            if task != "task1":
+                raise ValueError("A1（单 Agent 一次解决三问）只适用于 task1")
+            self._roles: tuple[str, ...] = ("solver_all",)
+        else:
+            self._roles = ("solver_task2",) if task == "task2" else (
+                "solver_words",
+                "solver_sents",
+                "solver_emotion",
+            )
+        self._role_specs = {
+            role: load_role_spec(role, toolset_id=self._toolset_id, task_kind=task)
+            for role in self._roles
+        }
+        limits = (contract.get("max_llm_calls") or {})
+        budget = (contract.get("budget") or {})
+        self._max_llm_calls = int(limits.get(task, 12))
+        self._budget_kwargs = {
+            "max_llm_calls": self._max_llm_calls,
+            "max_tool_calls": int(budget.get("max_tool_calls", 24)),
+            "max_prompt_tokens": int(budget.get("max_prompt_tokens", 200_000)),
+            "max_cost_usd": float(budget.get("max_cost_usd", 1.0)),
+            "max_wall_seconds": int(budget.get("max_wall_seconds", 300)),
+        }
+        # ---- 消融臂 → Supervisor 开关
+        self._enable_verifier = self._config_id != "ABL_NO_VERIFIER"
+        self._max_section_retries = 0 if self._config_id == "ABL_NO_RETRY" else 2
+        self._force_convergence = self._config_id != "ABL_TOOL_CHOICE_AUTO_FINAL"
+        if self._config_id == "ABL_MAX_CALLS_6":
+            self._max_llm_calls = 6
+            self._budget_kwargs["max_llm_calls"] = 6
+        self._sampling = build_sampling(track, None, contract)
+        self._inner_llm = llm
+        self._model = model
+
+    def _client(self, seed: int | None, concurrency: int) -> Any:
+        if self._inner_llm is not None:
+            return self._inner_llm
+        backend = backend_from_tracks(self._track)
+        backend.concurrency = int(concurrency)
+        # 副轨（DeepSeek）按契约不传 seed（API 无该参数）。
+        effective_seed = seed if contract_track_key(self._track) == "trackA" else None
+        return LLMClient(backend, budget=_client_budget(), seed=effective_seed)
+
+    async def run_item(self, item: dict[str, Any], *, seed: int | None, concurrency: int) -> ItemOutcome:
+        from miniagent.types import Budget
+
+        effective_seed = seed if contract_track_key(self._track) == "trackA" else None
+        counter = _CountingLLM(
+            self._client(seed, concurrency),
+            temperature=self._sampling["temperature"],
+            seed=effective_seed,
+        )
+        if self._config_id == "A1":
+            return await self._run_a1(item, counter)
+
+        supervisor = Supervisor(
+            llm=counter,
+            registry=self._registry,
+            toolset_id=self._toolset_id,
+            task_kind=self._task,
+            role_specs=self._role_specs,
+            budget_factory=lambda: Budget(**self._budget_kwargs),
+            long_term=self._long_term or None,
+            max_section_retries=self._max_section_retries,
+            enable_verifier=self._enable_verifier,
+            force_convergence=self._force_convergence,
+        )
+        result = await supervisor.run_item(item)
+        failures: list[dict[str, Any]] = [
+            {"level": "verifier", "error": str(v)} for v in (result.violations or [])
+        ]
+        if result.graph_error:
+            failures.append({"level": "graph", "error": str(result.graph_error)[:300]})
+        record = normalize_record(self._task, int(item.get("idx") or 0), result.record)
+        has_content = bool(record.get("choose_id")) or any(
+            record.get("ans_qa_words", {}).values()
+        ) or any(record.get("ans_qa_sents", {}).values()) or record.get("flag") is not None
+        return ItemOutcome(
+            idx=int(item.get("idx") or 0),
+            record=record,
+            termination=str(result.termination or "ok"),
+            llm_calls=counter.llm_calls,
+            tool_calls=sum(int(s.tool_calls or 0) for s in (result.sections or {}).values()),
+            prompt_tokens=counter.prompt_tokens,
+            completion_tokens=counter.completion_tokens,
+            cached_tokens=counter.cached_tokens,
+            cost_usd=counter.cost_usd,
+            latency_ms=counter.latency_ms,
+            retries=counter.retries,
+            truncated_calls=counter.truncated_calls,
+            parse_ok=bool(result.termination == "ok" and has_content),
+            finish_reason=counter.finish_reason,
+            degraded=bool(result.degraded),
+            failures=failures,
+        )
+
+    async def _run_a1(self, item: dict[str, Any], counter: Any) -> ItemOutcome:
+        """A1：单 Agent ReAct——一个 ``solver_all`` 角色一次提交整条记录（无编排、无回灌）。"""
+        from miniagent.agents.loop import AgentLoop
+        from miniagent.agents.roles import TaskSpec
+        from miniagent.memory import ContextManager, Memory
+        from miniagent.trace import NullTraceWriter
+        from miniagent.types import Budget
+
+        loop = AgentLoop(
+            llm=counter,
+            tools=self._registry,
+            role=self._role_specs["solver_all"],
+            memory=Memory(roles=("solver_all",)),
+            ctx=ContextManager(),
+            trace=NullTraceWriter("null"),
+            budget=Budget(**self._budget_kwargs),
+        )
+        task = TaskSpec(
+            task_id=f"item-{item.get('idx')}",
+            task_kind=self._task,
+            item=item,
+            instruction=(
+                "请一次性完成三件事（字词释义 / 诗句翻译 / 情感选择），"
+                "并用 submit_answer 提交**整条记录**（三个字段都要填）。"
+            ),
+            extra={"role": "solver_all"},
+        )
+        result = await loop.run(task, max_llm_calls=self._max_llm_calls)
+        record = normalize_record(self._task, int(item.get("idx") or 0), result.record or {})
+        has_content = bool(record.get("choose_id")) or any(
+            record.get("ans_qa_words", {}).values()
+        ) or any(record.get("ans_qa_sents", {}).values())
+        return ItemOutcome(
+            idx=int(item.get("idx") or 0),
+            record=record,
+            termination=str(result.termination or "ok"),
+            llm_calls=counter.llm_calls,
+            tool_calls=int(result.tool_calls or 0),
+            prompt_tokens=counter.prompt_tokens,
+            completion_tokens=counter.completion_tokens,
+            cached_tokens=counter.cached_tokens,
+            cost_usd=counter.cost_usd,
+            latency_ms=counter.latency_ms,
+            retries=counter.retries,
+            truncated_calls=counter.truncated_calls,
+            parse_ok=bool(result.termination == "ok" and has_content),
+            finish_reason=counter.finish_reason,
+            degraded=bool(result.degraded),
+            failures=[{"level": "agent", "error": str(n)[:300]} for n in (result.notes or [])],
+        )
+
+
+class LangGraphBackend:
+    """``framework=langgraph`` 后端：LG1（``create_agent``）或 LG2（同拓扑自建图）。"""
+
+    name = "langgraph"
+
+    @property
+    def roles(self) -> tuple[str, ...]:
+        return self._roles
+
+    @property
+    def toolset_id(self) -> str:
+        return self._toolset_id
+
+    def __init__(
+        self,
+        *,
+        config_id: str,
+        task: str,
+        track: str,
+        registry: ToolRegistry,
+        contract: dict[str, Any],
+        llm: Any | None = None,
+        model: Any | None = None,
+    ) -> None:
+        from lgbaseline.lg1 import config_from_contract
+
+        self._config_id = config_id
+        self._task = task
+        self._track = track
+        self._registry = registry
+        self._contract = contract
+        self._model = model
+        self._llm = llm
+        self._roles = ("solver_task2",) if task == "task2" else (
+            "solver_words",
+            "solver_sents",
+            "solver_emotion",
+        )
+        self._toolset_id = f"{task}_track{str(track).strip().upper()}"
+        self._track_key = contract_track_key(track)
+        limits = (contract.get("max_llm_calls") or {})
+        budget = (contract.get("budget") or {})
+        self._max_llm_calls = int(limits.get(task, 12))
+        self._max_tool_calls = int(budget.get("max_tool_calls", 24))
+        self._lg_config = config_from_contract(
+            role=self._roles[0],
+            task_kind=task,
+            seed=None,
+            track=self._track_key,
+            contract=contract,
+        )
+
+    # ---- LG2 ------------------------------------------------------------------
+    def _lg2_runner(self, seed: int | None) -> Any:
+        from lgbaseline.lg2 import LG2Config, LG2Runner
+
+        model = self._model
+        if model is None:
+            from lgbaseline.lg1 import build_chat_model
+
+            model = build_chat_model(self._lg_config)
+        # 副轨（DeepSeek）按契约不传 seed（API 无该参数）。
+        effective_seed = seed if self._track_key == "trackA" else None
+        cfg = LG2Config.from_contract(
+            task_kind=self._task,
+            track=self._track_key,
+            toolset_id=self._toolset_id,
+            seed=effective_seed,
+            contract_path=CONTRACT_PATH,
+        )
+        return LG2Runner(model=model, registry=self._registry, config=cfg)
+
+    async def _run_lg2(self, item: dict[str, Any], seed: int | None) -> ItemOutcome:
+        result = await self._lg2_runner(seed).run_item(item)
+        record = normalize_record(self._task, int(item.get("idx") or 0), result.record)
+        violations = list(getattr(result, "violations", []) or [])
+        failures = [{"level": "verifier", "error": str(v)} for v in violations]
+        has_content = bool(record.get("choose_id")) or any(
+            record.get("ans_qa_words", {}).values()
+        ) or any(record.get("ans_qa_sents", {}).values()) or record.get("flag") is not None
+        return ItemOutcome(
+            idx=int(item.get("idx") or 0),
+            record=record,
+            termination=str(result.termination or "ok"),
+            llm_calls=int(result.llm_calls),
+            tool_calls=int(result.tool_calls),
+            prompt_tokens=int(result.prompt_tokens),
+            completion_tokens=int(result.completion_tokens),
+            cached_tokens=int(result.cached_tokens),
+            cost_usd=0.0,  # LangGraph 侧不回传成本（vLLM 成本为 0；DeepSeek 成本由基线口径记账）
+            latency_ms=0,  # LangGraph 侧不暴露逐次调用延迟
+            retries=0,
+            truncated_calls=0,
+            parse_ok=bool(result.termination == "ok" and has_content),
+            finish_reason="",
+            degraded=bool(result.degraded),
+            failures=failures,
+        )
+
+    # ---- LG1 ------------------------------------------------------------------
+    async def _run_lg1(self, item: dict[str, Any], seed: int | None) -> ItemOutcome:
+        from lgbaseline.lg1 import run_lg1
+        from miniagent.segments import ROLE_SECTIONS
+
+        effective_seed = seed if self._track_key == "trackA" else None
+        model = self._model
+        if model is None:
+            from lgbaseline.lg1 import build_chat_model
+
+            model = build_chat_model(
+                dataclasses.replace(self._lg_config, seed=effective_seed)
+            )
+
+        merged: dict[str, Any] = {"idx": int(item.get("idx") or 0)}
+        totals = {"llm_calls": 0, "tool_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0}
+        termination = "ok"
+        degraded = False
+        failures: list[dict[str, Any]] = []
+
+        for role in self._roles:
+            section = ROLE_SECTIONS[role]
+            # LG1 的 ``run_lg1`` 内部自建 item 级预算，因此角色级上限按
+            # 「契约总上限 / 角色数」切分，保证 **item 级总调用数**与 MiniAgent
+            # （Supervisor 三段共用一个 item 预算）同口径。
+            cfg = dataclasses.replace(
+                self._lg_config,
+                role=role,
+                max_llm_calls=max(1, self._max_llm_calls // len(self._roles)),
+                max_tool_calls=max(1, self._max_tool_calls // len(self._roles)),
+            )
+            task = TaskSpec(
+                task_id=f"item-{item.get('idx')}:{role}",
+                task_kind=self._task,
+                item=section_item(item, section),
+                instruction=_instruction(section, ""),
+                extra={"role": role, "section": section},
+            )
+            result = await run_lg1(self._registry, task=task, config=cfg, role=role, model=model)
+            for key in totals:
+                totals[key] += int(getattr(result, key, 0) or 0)
+            if result.degraded:
+                degraded = True
+                if termination == "ok":
+                    termination = str(result.termination or "degraded")
+            for note in result.notes or []:
+                failures.append({"level": str(role), "error": str(note)[:300]})
+            payload = result.record if isinstance(result.record, dict) else {}
+            if self._task == "task2":
+                merged["flag"] = payload.get("flag")
+                merged["answer"] = payload.get("answer", "")
+            else:
+                merged[section] = payload.get(section)
+
+        record = normalize_record(self._task, int(item.get("idx") or 0), merged)
+        has_content = bool(record.get("choose_id")) or any(
+            record.get("ans_qa_words", {}).values()
+        ) or any(record.get("ans_qa_sents", {}).values()) or record.get("flag") is not None
+        return ItemOutcome(
+            idx=int(item.get("idx") or 0),
+            record=record,
+            termination=termination,
+            llm_calls=totals["llm_calls"],
+            tool_calls=totals["tool_calls"],
+            prompt_tokens=totals["prompt_tokens"],
+            completion_tokens=totals["completion_tokens"],
+            cached_tokens=totals["cached_tokens"],
+            cost_usd=0.0,
+            latency_ms=0,
+            retries=0,
+            truncated_calls=0,
+            parse_ok=bool(termination == "ok" and has_content),
+            finish_reason="",
+            degraded=degraded,
+            failures=failures,
+        )
+
+    async def run_item(self, item: dict[str, Any], *, seed: int | None, concurrency: int) -> ItemOutcome:
+        if self._config_id == "LG1":
+            return await self._run_lg1(item, seed)
+        return await self._run_lg2(item, seed)
+
+
+def build_backend(
+    *,
+    config_id: str,
+    framework: str,
+    task: str,
+    track: str,
+    registry: ToolRegistry,
+    contract: dict[str, Any],
+    llm: Any | None = None,
+    model: Any | None = None,
+    long_term: str = "",
+) -> Any:
+    """按 framework 选后端（``miniagent`` / ``langgraph``）。"""
+    if framework == "miniagent":
+        return MiniAgentBackend(
+            task=task,
+            track=track,
+            registry=registry,
+            contract=contract,
+            llm=llm,
+            model=model,
+            long_term=long_term,
+            config_id=config_id,
+        )
+    if framework == "langgraph":
+        return LangGraphBackend(
+            config_id=config_id,
+            task=task,
+            track=track,
+            registry=registry,
+            contract=contract,
+            llm=llm,
+            model=model,
+        )
+    raise ValueError(
+        f"配置 {config_id!r} 的 framework={framework!r} 不由本运行器负责"
+        "（基线族用 run_baseline；其余由 S4 矩阵级调度处理）"
+    )
+
+
+# ------------------------------------------------------------------ 汇总
+def percentile(values: list[float], q: float) -> float:
+    """分位数（与基线运行器同口径）。"""
+    if not values:
+        return 0.0
+    s = sorted(values)
+    k = (len(s) - 1) * q
+    lo, hi = int(k), min(int(k) + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (k - lo)
+
+
+# ------------------------------------------------------------------ 主流程
+async def run_experiment(
+    *,
+    config_id: str,
+    track: str,
+    eval_set: str,
+    split: str | None,
+    seed: int | None,
+    concurrency: int,
+    out: str | os.PathLike[str],
+    limit: int = 0,
+    fresh: bool = False,
+    resume: bool = False,
+    llm: Any | None = None,
+    model: Any | None = None,
+    matrix: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """跑一次 agent run，返回 ``summary.json`` 的内容。
+
+    Args:
+        config_id: 配置 id（``A2`` / ``A3`` / ``LG1`` / ``LG2``）。
+        track: 轨（``A`` / ``B``）。
+        eval_set / split: 评测集与分片（经 ``_evalset`` 物化，只暴露 agent 可见字段）。
+        seed: seed（``None`` 表示不传 seed）。
+        concurrency: item 级并发上限。
+        out: 产物目录。
+        limit: 只跑前 N 条（冒烟）。
+        fresh: 清空 ``out`` 重跑。
+        resume: 跳过已有**终态分片**的 item。
+        llm / model: 注入的假 LLM / 假 chat model（**仅测试用**；生产走真实客户端）。
+        matrix: 注入的实验矩阵（测试用；默认读配置文件）。
+    """
+    blob = matrix if matrix is not None else load_matrix()
+    configs = _matrix_configs(blob)
+    ablation_ids = {str(x) for x in ((blob.get("ablations") or {}).get("run") or [])}
+    if config_id not in configs and config_id not in ablation_ids:
+        raise KeyError(
+            f"实验矩阵里没有配置 {config_id!r}；可用：{sorted(configs)}（消融：{sorted(ablation_ids)}）"
+        )
+    for required in _MATRIX_REQUIRED_IDS:
+        if required not in configs:
+            raise KeyError(f"实验矩阵里缺少漂移对照配置 {required!r}")
+    framework = matrix_framework(config_id, matrix=blob)
+    if framework not in ("miniagent", "langgraph"):
+        raise ValueError(
+            f"配置 {config_id!r} 的 framework={framework!r} 不由本运行器负责"
+        )
+    allowed_tracks = matrix_tracks(config_id, matrix=blob)
+    if allowed_tracks and str(track).upper() not in [t.upper() for t in allowed_tracks]:
+        raise ValueError(
+            f"配置 {config_id!r} 不允许轨 {track!r}；允许：{allowed_tracks}"
+        )
+
+    raw = load_eval_set(eval_set, split=split)
+    task = str(raw["task"])
+    if split is not None and raw.get("materialized_split") not in (None, split):
+        raise ValueError("评测集分片物化异常")
+    items = agent_items(raw)
+    if limit:
+        items = items[: int(limit)]
+
+    out_dir = Path(out)
+    if fresh and out_dir.exists():
+        shutil.rmtree(out_dir)
+    (out_dir / "records").mkdir(parents=True, exist_ok=True)
+    (out_dir / "items").mkdir(parents=True, exist_ok=True)
+
+    contract = load_contract()
+    registry = build_registry(task, track)
+    long_term = rules_long_term() if config_id == "A3" else ""
+    backend = build_backend(
+        config_id=config_id,
+        framework=framework,
+        task=task,
+        track=track,
+        registry=registry,
+        contract=contract,
+        llm=llm,
+        model=model,
+        long_term=long_term,
+    )
+
+    sampling = build_sampling(track, seed, contract)
+    tool_choice = contract.get("tool_choice") or {}
+    resolved = build_resolved_config(
+        config_id=config_id,
+        track=str(track).upper(),
+        framework=framework,
+        task=task,
+        eval_set=str(raw["eval_set"]),
+        split=split or "all",
+        seeds=[int(seed)] if seed is not None else [],
+        sampling=sampling,
+        toolset_sha256=toolset_hash(
+            CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
+        ),
+        tools_sha256_by_role=tools_hash_by_role(registry, backend.roles),
+        system_prompt_sha256=prompt_hash_by_role(backend.roles, long_term=long_term),
+        max_llm_calls=int((contract.get("max_llm_calls") or {}).get(task, 12)),
+        tool_choice={
+            "default": str(tool_choice.get("default", "auto")),
+            "final_step": tool_choice.get("final_step"),
+        },
+        extra={
+            "runner": "run_agent",
+            "toolset_id": backend.toolset_id,
+            "long_term_rules": bool(long_term),
+            "prefix_cache_protocol": "seed_derived_order+drift_control",
+        },
+    )
+    resolved["n_items"] = len(items)
+    resolved["limit"] = int(limit or 0)
+    (out_dir / "config.json").write_text(
+        json.dumps(resolved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    todo: list[dict[str, Any]] = []
+    for it in items:
+        rec_p = out_dir / "records" / f"{it['idx']}.json"
+        itm_p = out_dir / "items" / f"{it['idx']}.json"
+        if resume and rec_p.exists() and itm_p.exists():
+            continue
+        todo.append(it)
+    print(
+        f"[run_agent] 配置 {config_id}（framework={framework}）共 {len(items)} 条，"
+        f"待跑 {len(todo)} 条（resume={resume}）"
+    )
+
+    sem = asyncio.Semaphore(int(concurrency))
+    done = 0
+    errors: list[dict[str, Any]] = []
+    finished: list[ItemOutcome] = []
+
+    async def one(it: dict[str, Any]) -> None:
+        nonlocal done
+        async with sem:
+            try:
+                outcome = await backend.run_item(it, seed=seed, concurrency=int(concurrency))
+            except Exception as exc:  # noqa: BLE001 - 失败轮不落分片（P1 踩坑 #3）
+                errors.append(
+                    {"idx": it.get("idx"), "error": f"{type(exc).__name__}: {exc}"[:300]}
+                )
+                return
+        # 只在**终态**写分片：失败轮不写空分片，续跑才会重跑这一条。
+        (out_dir / "records" / f"{it['idx']}.json").write_text(
+            json.dumps(outcome.record, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        (out_dir / "items" / f"{it['idx']}.json").write_text(
+            json.dumps(outcome.meta(), ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        finished.append(outcome)
+        done += 1
+        if done % 10 == 0 or done == len(todo):
+            print(f"[run_agent] 进度 {done}/{len(todo)}")
+
+    started = time.monotonic()
+    await asyncio.gather(*(one(it) for it in todo))
+    wall = time.monotonic() - started
+
+    records: list[dict[str, Any]] = []
+    metas: list[dict[str, Any]] = []
+    for it in items:
+        rec_p = out_dir / "records" / f"{it['idx']}.json"
+        itm_p = out_dir / "items" / f"{it['idx']}.json"
+        if not (rec_p.exists() and itm_p.exists()):
+            continue
+        records.append(json.loads(rec_p.read_text(encoding="utf-8")))
+        metas.append(json.loads(itm_p.read_text(encoding="utf-8")))
+    records.sort(key=lambda r: r.get("idx", 0))
+    metas.sort(key=lambda m: m.get("idx", 0))
+
+    preds: dict[str, list[dict[str, Any]]] = {"task1": [], "task2": []}
+    preds[task] = records
+    (out_dir / "predictions.json").write_text(
+        json.dumps(preds, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    with (out_dir / "items.jsonl").open("w", encoding="utf-8") as fh:
+        for m in metas:
+            fh.write(json.dumps(m, ensure_ascii=False) + "\n")
+
+    lat = [float(m["latency_ms"]) for m in metas]
+    term: dict[str, int] = {}
+    for m in metas:
+        term[m["termination"]] = term.get(m["termination"], 0) + 1
+    summary = {
+        "run_id": out_dir.name,
+        "config_sha256": resolved["config_sha256"],
+        "config_id": config_id,
+        "framework": framework,
+        "backend": backend.name,
+        "track": str(track).upper(),
+        "task": task,
+        "eval_set": raw["eval_set"],
+        "split": split or "all",
+        "split_sizes": split_sizes(raw),
+        "n_items": len(metas),
+        "n_failed_items": len(errors),
+        "wall_seconds": round(wall, 2),
+        "llm_calls_total": sum(m["llm_calls"] for m in metas),
+        "llm_calls_mean": round(sum(m["llm_calls"] for m in metas) / max(len(metas), 1), 3),
+        "tool_calls_total": sum(m["tool_calls"] for m in metas),
+        "prompt_tokens": sum(m["prompt_tokens"] for m in metas),
+        "completion_tokens": sum(m["completion_tokens"] for m in metas),
+        "cached_tokens": sum(m["cached_tokens"] for m in metas),
+        "cost_usd": round(sum(m["cost_usd"] for m in metas), 6),
+        "latency_ms_p50": round(percentile(lat, 0.50), 1),
+        "latency_ms_p95": round(percentile(lat, 0.95), 1),
+        "retries_total": sum(m["retries"] for m in metas),
+        "truncated_calls": sum(m["truncated_calls"] for m in metas),
+        "parse_ok_rate": round(sum(1 for m in metas if m["parse_ok"]) / max(len(metas), 1), 4),
+        "termination_counts": term,
+        "degraded_items": sum(1 for m in metas if m["degraded"]),
+        "errors": errors,
+        "compliance": (
+            "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+            if str(track).upper() == "A"
+            else "副轨：闭源 DeepSeek，不作为竞赛提交"
+        ),
+    }
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"[run_agent] 完成：{out_dir}")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return summary
+
+
+# ------------------------------------------------------------------ CLI
+def main(argv: Sequence[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="S4 Agent 运行器（MiniAgent / LG1 / LG2）")
+    ap.add_argument("--config", required=True, choices=list(CONFIG_IDS))
+    ap.add_argument("--track", required=True, choices=["A", "B"])
+    ap.add_argument("--eval-set", required=True)
+    ap.add_argument("--split", default=None, help="dev / locked / all；省略表示全量")
+    ap.add_argument("--seed", type=int, default=20261101)
+    ap.add_argument("--concurrency", type=int, default=16)
+    ap.add_argument("--limit", type=int, default=0, help="只跑前 N 条（冒烟）")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--fresh", action="store_true", help="清空 out 目录重跑")
+    ap.add_argument("--resume", action="store_true", help="跳过已有终态分片的 item")
+    args = ap.parse_args(argv)
+    try:
+        asyncio.run(
+            run_experiment(
+                config_id=args.config,
+                track=args.track,
+                eval_set=args.eval_set,
+                split=args.split,
+                seed=args.seed,
+                concurrency=args.concurrency,
+                out=args.out,
+                limit=args.limit,
+                fresh=args.fresh,
+                resume=args.resume,
+            )
+        )
+    except Exception as exc:  # noqa: BLE001 - CLI 失败必须非零退出（禁止吞掉失败）
+        print(f"[run_agent] 失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

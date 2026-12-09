@@ -1,0 +1,37 @@
+{
+  "run_id": "_pilot_A2_dev",
+  "config_sha256": "27f49c5287f7a1570f690664baa6373f5c1f5272e13cf9cf5944ff9336a3ee4a",
+  "config_id": "A2",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 175.62,
+  "llm_calls_total": 251,
+  "llm_calls_mean": 5.578,
+  "tool_calls_total": 259,
+  "prompt_tokens": 494014,
+  "completion_tokens": 22158,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 34685.0,
+  "latency_ms_p95": 68430.6,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 0.9556,
+  "termination_counts": {
+    "max_llm_calls": 2,
+    "ok": 43
+  },
+  "degraded_items": 2,
+  "errors": [],
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

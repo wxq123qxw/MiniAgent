@@ -1,0 +1,70 @@
+{
+  "lock_version": "1.0",
+  "script": "scripts/freeze_contract.py",
+  "script_version": "1.0.0",
+  "generated_at": "2026-12-09T11:48:21Z",
+  "generated_at_source": "inputs_max_mtime",
+  "hash_algorithm": "sha256",
+  "canonical_json": {
+    "sort_keys": true,
+    "ensure_ascii": false,
+    "separators": [
+      ",",
+      ":"
+    ]
+  },
+  "contract_path": "configs/harness_contract.json",
+  "contract_sha256": "a0d2ceee59a2fd68d05a6df0f063db7440d7f7285b3f95d56ea9b953b878df26",
+  "system_prompt_sha256": {
+    "solver_words": "b7da4f8dde584d035724312e22e0d90b4a4c4e31e87fbd8215ed6291b539f4a5",
+    "solver_sents": "0efbc975165d33d1abf099ef512e01cea642393451b528b1815e66ca613c9e44",
+    "solver_emotion": "4493d65f9f35d336d0f4b92aeec3504d285fc5c62e9e618967b5245ef143b2c9",
+    "solver_task2": "9b22ec7c840541d69520076ebb8d83c4e54d5c3ae260d388c3697c69fc5803bc",
+    "solver_all": "2693975e1cf71307b46ea58b2882725c3615e8dc290d0000c5714e65b07216fa"
+  },
+  "tools_sha256_by_role": {
+    "task1_trackA": {
+      "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+      "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+      "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
+    },
+    "task2_trackA": {
+      "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+    },
+    "task1_trackB": {
+      "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+      "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+      "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+    },
+    "task2_trackB": {
+      "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+    }
+  },
+  "toolset_sha256": {
+    "task1_trackA": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+    "task2_trackA": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
+    "task1_trackB": "087271b7caebcc18be352c9c6368e0309858ac232cf3e6cfc4b5659102c4e79c",
+    "task2_trackB": "abdf72bdba2bc953043f79cabff54f28772436f5d5039bd434622194aa1d370b"
+  },
+  "inputs": {
+    "configs/prompts/solver_words.md": "b7da4f8dde584d035724312e22e0d90b4a4c4e31e87fbd8215ed6291b539f4a5",
+    "configs/prompts/solver_sents.md": "0efbc975165d33d1abf099ef512e01cea642393451b528b1815e66ca613c9e44",
+    "configs/prompts/solver_emotion.md": "4493d65f9f35d336d0f4b92aeec3504d285fc5c62e9e618967b5245ef143b2c9",
+    "configs/prompts/solver_task2.md": "9b22ec7c840541d69520076ebb8d83c4e54d5c3ae260d388c3697c69fc5803bc",
+    "configs/prompts/solver_all.md": "2693975e1cf71307b46ea58b2882725c3615e8dc290d0000c5714e65b07216fa",
+    "configs/toolsets/task1_trackA.json": "ee92f2782dab2abdfeba73e57ba8f9f986b516ce441c1331418576cbcca159aa",
+    "configs/toolsets/task2_trackA.json": "7ed728c18b4e0a3bc6f47e51279939a7610d5ffbf7a0b5cfea3095ee55380881",
+    "configs/toolsets/task1_trackB.json": "8bd90b2661e8f03ec03cd64d69c8f76193c34f3e634615f99da67400e3e81bcf",
+    "configs/toolsets/task2_trackB.json": "fb473448058896e7f99f6566afa066b667f88642608c9dece8c133da2e58cb5a",
+    "configs/schemas/submit_answer_task1.llm.json": "3080a27ab3e03aa955cd956438703e4f0a12b8237d5d7047c6888714318b5598",
+    "configs/schemas/submit_answer_task1.strict.json": "dbd3daf3befa7d9ca359b98bf98b3d4a187ee778684ccd7ed938fe8384cd46d4",
+    "configs/schemas/submit_answer_task2.llm.json": "84c35da8de6bffaa0c694cd49612e054384e64b6e2e7dacd0010970da4c122e8",
+    "configs/schemas/submit_answer_task2.strict.json": "8f14f4fd46a5e37fd168f2e7b8a67ca80446091a4d71be5aea4fb662ae597529"
+  },
+  "notes": [
+    "system_prompt_sha256 = 实际发给模型的 system 消息字节（默认 long_term=None，即 configs/prompts/{role}.md 全文的 UTF-8 字节）。",
+    "tools_sha256_by_role = 实际发给该角色的 tools 数组（ToolRegistry.openai_specs(role=...)）的规范化 JSON 的 sha256；只登记 MiniAgent 口径，LG1 因 LangChain 派生工具数组而不对称（见 lgbaseline/lg1.py::derived_tools_fingerprint）。",
+    "generated_at 取输入资产最大 mtime（UTC）以保证同一输入两次运行产物逐字节相同；用 --generated-at 可显式指定。"
+  ]
+}

@@ -486,6 +486,8 @@ class LG2Runner:
         )
         # 契约测试要用：per-role 调用次数与 token 计数（§8.2）。
         result.role_usage = dict(final.get("role_usage") or {})  # type: ignore[attr-defined]
+        # 角色分桶的历史（契约/对齐测试要用；与 MiniAgent 的 ``Memory`` 桶对应）。
+        result.role_messages = dict(final.get("role_messages") or {})  # type: ignore[attr-defined]
         result.sections = dict(final.get("sections") or {})  # type: ignore[attr-defined]
         result.attempts = dict(final.get("attempts") or {})  # type: ignore[attr-defined]
         result.missing_parts = list(final.get("missing_parts") or [])  # type: ignore[attr-defined]
@@ -792,11 +794,14 @@ class LG2Runner:
             long_term=cfg.long_term,
         )
         #: MiniAgent 的 ``Memory.record`` 口径（§7.9 短期记忆）：
-        #: **本轮 messages 里所有 assistant / tool 消息**（含从旧历史裁剪后保留的那些）
-        #: 会被**再追加一遍**到角色桶 —— 因此重试时旧历史会被重复写入。
-        #: 本实现刻意复刻这一行为（否则重试路径上的 prompt 字节会与 MiniAgent 不同，
-        #: §8.2 硬对齐）。user / system 消息不写进桶（与 ``Memory.record`` 的过滤一致）。
+        #: **只写回「本轮新增」的消息**（初始构建之后追加的那些）。
+        #: 旧历史已经在桶里，再写一遍会让角色桶在回灌重试时**每重试一次翻一倍**
+        #: （重复内容把 K=4 的上下文窗口占满）。本实现与 MiniAgent 同口径，
+        #: 否则重试路径上的 prompt 字节会与 MiniAgent 不同（§8.2 硬对齐）。
+        #: user / system 消息不写进桶（与 ``Memory.record`` 的过滤一致）。
         bucket: list[BaseMessage] = list(history)
+        #: 初始构建的消息条数 → ``messages[base_len:]`` 即「本轮新增」。
+        base_len = len(messages)
         notes: list[str] = []
         validator_retries = 0
         last_record: dict[str, Any] | None = None
@@ -816,10 +821,11 @@ class LG2Runner:
             final_record = record
             if final_record is None and keep_last_candidate:
                 final_record = last_candidate
-            # 与 MiniAgent ``Memory.record`` 同口径：把「本轮 messages 里所有
-            # assistant / tool 消息」追加到角色桶（**含**从旧历史裁剪后保留的那些）。
+            # 与 MiniAgent ``Memory.record`` 同口径：**只**把「本轮新增」的
+            # assistant / tool 消息追加到角色桶（初始构建里从旧历史裁剪后保留的
+            # 那几条**不再重复写入**，因此回灌重试时角色桶不会翻倍）。
             final_history = list(bucket) + [
-                m for m in messages if getattr(m, "type", "") in ("ai", "tool")
+                m for m in messages[base_len:] if getattr(m, "type", "") in ("ai", "tool")
             ]
             return {
                 "record": final_record,

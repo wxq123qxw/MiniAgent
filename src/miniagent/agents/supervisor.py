@@ -23,7 +23,9 @@
 **与 S1/S2 其余分片的接线约定**
 
 - ``Memory`` 靠 ``task.extra["role"]`` 知道角色；``AgentLoop`` 只读 memory 不回写，
-  因此每段跑完后由本模块调用 ``memory.record(role, loop.last_messages)``。
+  因此每段跑完后由本模块调用 ``memory.record(role, loop.last_new_messages)``——
+  **只回写本轮新增的消息**（``last_messages`` 含 memory 注入的历史，回写它会让
+  角色桶在回灌重试时重复膨胀）。
 - ``assembler`` **按角色拥有的段合并**（``segments.ROLE_SECTIONS``）：只取
   ``solver_words`` 的 ``ans_qa_words``、``solver_sents`` 的 ``ans_qa_sents``、
   ``solver_emotion`` 的 ``choose_id``。schema 逼模型交出的其它字段一律丢弃——
@@ -216,6 +218,8 @@ class Supervisor:
         context_factory: Callable[[], ContextManager] | None = None,
         long_term: str | None = None,
         role_specs: dict[str, RoleSpec] | None = None,
+        enable_verifier: bool = True,
+        force_convergence: bool = True,
     ) -> None:
         self._llm = llm
         self._registry = registry
@@ -230,6 +234,9 @@ class Supervisor:
         self._memory_factory = memory_factory
         self._context_factory = context_factory
         self._long_term = long_term
+        self._enable_verifier = bool(enable_verifier)
+        #: 消融 ``ABL_TOOL_CHOICE_AUTO_FINAL``：关掉「预算只剩 1 次时强制 submit_answer」。
+        self._force_convergence = bool(force_convergence)
         self._roles = roles_for(task_kind)
         self._role_specs = role_specs or {
             role: load_role_spec(
@@ -268,6 +275,10 @@ class Supervisor:
             )
             for role in self._roles
         }
+
+        for loop in loops.values():
+            # 消融 ABL_TOOL_CHOICE_AUTO_FINAL：关掉「预算只剩 1 次时强制 submit_answer」
+            loop.force_convergence = self._force_convergence
 
         state: dict[str, Any] = {
             "item": item,
@@ -449,7 +460,13 @@ class Supervisor:
                     or self._role_specs[role].max_llm_calls,
                 ),
             )
-            memory.record(role, getattr(loop, "last_messages", []) or [])
+            # 只回写**本轮新增**的消息（``last_new_messages``）：
+            # ``loop.last_messages`` 含 memory 注入的历史，直接回写会让角色桶
+            # 在回灌重试时重复膨胀（每重试一次翻一倍）。
+            new_messages = getattr(loop, "last_new_messages", None)
+            if new_messages is None:  # 兼容未暴露该属性的旧 loop 实现
+                new_messages = getattr(loop, "last_messages", []) or []
+            memory.record(role, new_messages or [])
 
             sections = dict(state.get("sections") or {})
             sections[role] = {
@@ -518,7 +535,22 @@ class Supervisor:
         }
 
     def _verifier_node(self, state: dict[str, Any]) -> dict[str, Any]:
-        """整体校验 + 跨段一致性；把 violations 精确路由到段。"""
+        """整体校验 + 跨段一致性；把 violations 精确路由到段。
+
+        ``enable_verifier=False``（消融 ``ABL_NO_VERIFIER``）时**直接短路**：不调用整体校验、
+        不产生 violations，因此 router 不会回灌。段内校验仍由 ``submit_answer`` 负责——
+        这正是该消融要隔离的东西（§7.8：「关 Verifier」消融不得退化成空操作，
+        也不得把两层校验的职责混在一起）。
+        """
+        if not self._enable_verifier:
+            return {
+                "violations": [],
+                "routed_violations": {},
+                "unmapped_violations": [],
+                "coverage": {},
+                "verified_ok": True,
+                "node_visits": int(state.get("node_visits", 0)) + 1,
+            }
         item_json = json.dumps(state["item"], ensure_ascii=False, sort_keys=True)
         record_json = json.dumps(state.get("record") or {}, ensure_ascii=False, sort_keys=True)
         fn = validate_task2_output if state["task_kind"] == "task2" else validate_task1_output

@@ -120,10 +120,14 @@ class Memory:
     def record(
         self, role: str, messages: Sequence[Mapping[str, Any]]
     ) -> int:
-        """把一次运行的完整 messages 写回短期记忆，返回写入条数。
+        """把一次运行的消息写回短期记忆，返回写入条数。
 
         只保留 ``assistant`` / ``tool`` 消息：``system`` 与开头的 user 任务消息
         每次运行都会重建，写回会造成历史污染（也会让 system 出现多条）。
+
+        **调用方应只传「本轮新增」的消息**（``AgentLoop.last_new_messages``）：
+        若传入含 memory 注入历史的整段 messages，历史会被再写一遍，角色桶在
+        回灌重试时重复膨胀。签名与语义保持兼容，本方法只做「过滤 + 追加」。
         """
         written = 0
         for message in messages:

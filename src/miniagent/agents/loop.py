@@ -449,6 +449,9 @@ class AgentLoop:
 
     #: LLM 调用的 max_tokens；可由调用方在实例上覆盖（harness 契约按轨区分）。
     max_tokens: int = DEFAULT_MAX_TOKENS
+    #: 是否启用「预算只剩最后 1 次调用时强制 ``tool_choice=submit_answer``」（§7.6 第 5 步）。
+    #: 消融 ``ABL_TOOL_CHOICE_AUTO_FINAL`` 把它设为 False。
+    force_convergence: bool = True
 
     def __init__(
         self,
@@ -471,6 +474,13 @@ class AgentLoop:
         #: 最近一次 ``run()`` 的完整消息序列（调试与 §8.4 的 LG2 对照用）。
         #: 实例可并发跑多条 item，因此这只是「最近一次」的快照，不是并发安全的容器。
         self.last_messages: list[dict[str, Any]] = []
+        #: 最近一次 ``run()`` 里**本轮新增**的消息（= 本轮初始构建之后追加的那些）。
+        #:
+        #: 写回短期记忆时**只**用它：``last_messages`` 含有 memory 注入的历史，
+        #: 直接回写会让角色桶在「回灌重试」时**每重试一次就翻一倍**（重复内容把
+        #: ContextManager 的 K=4 窗口占满、挤掉本该保留的不同轮次）。
+        #: LG2 侧用同一口径记账（见 ``lgbaseline/lg2.py`` 的 ``_run_react``）。
+        self.last_new_messages: list[dict[str, Any]] = []
 
     # ------------------------------------------------------------------ 对外 API
     async def run(self, task: TaskSpec, *, max_llm_calls: int) -> AgentResult:
@@ -489,6 +499,8 @@ class AgentLoop:
         limit = self._effective_limit(max_llm_calls)
 
         messages = self._build_messages(task)
+        #: 本轮初始构建之后新增的消息的起点（写回记忆时只回写 ``messages[base_len:]``）。
+        base_len = len(messages)
         tool_specs = self._tool_specs()
         tool_ctx = self._make_tool_context(task)
         state = _LoopState()
@@ -527,7 +539,7 @@ class AgentLoop:
 
                 # ---- 强制收敛（§7.6 第 5 步）：预算提示只能是 user 消息
                 llm_calls_left = min(budget.llm_calls_left, limit - budget.llm_calls)
-                forced = llm_calls_left <= 1
+                forced = llm_calls_left <= 1 and bool(getattr(self, "force_convergence", True))
                 tool_choice: str | dict[str, Any] = (
                     SUBMIT_TOOL_CHOICE if forced else "auto"
                 )
@@ -667,6 +679,9 @@ class AgentLoop:
             raise
         finally:
             self.last_messages = list(messages)
+            # 本轮**新增**的消息（不含 memory 注入的历史）：写回短期记忆只用它，
+            # 否则回灌重试时角色桶会重复膨胀（见 supervisor 的调用点）。
+            self.last_new_messages = list(messages[base_len:])
             # 不变量自检：带 tools 的请求里消息结构必须合法（否则下一次请求会被后端 400）
             assert_message_invariants(messages, tools_in_request=bool(tool_specs))
 
