@@ -1,0 +1,162 @@
+{
+  "toolset_id": "task1_trackB",
+  "version": "1.0",
+  "track": "B",
+  "task": "task1",
+  "framework_agnostic": true,
+  "plan_source": "plan §4.3 / §7.4 / §7.5 / §7.9 / §20.2",
+  "compliance": {
+    "official_submission_eligible": false,
+    "uses_closed_source_model": true,
+    "uses_query_time_retrieval": false,
+    "uses_vector_db": false,
+    "notes": "副轨：闭源 DeepSeek，**不作为竞赛提交**。默认角色清单与主轨同构且不含检索工具；检索只在 flagged 变体里出现。"
+  },
+  "tool_catalog": {
+    "poem_structure": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "content: str",
+      "returns": "{clauses:[{text,chars}], sentences:[...], line_lengths:[...], rhyme_chars:[...], has_parallel_pairs:bool}",
+      "note": "与主轨同一实现，纯规则。"
+    },
+    "notes_write": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "params": "section: enum(plan|draft|issues), content: str",
+      "returns": "{ok, section, chars}",
+      "note": "草稿本。"
+    },
+    "notes_read": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "section: str",
+      "returns": "{section, content}",
+      "note": "默认未启用。"
+    },
+    "selfcheck": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "kind: enum(word|sent|emotion), question: str, answer: str",
+      "returns": "{ok, issues:[...], hints:[...]}",
+      "note": "与主轨同一实现。"
+    },
+    "emotion_check": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "options: dict[str,str], answer_letter: str",
+      "returns": "{ok, issues}",
+      "note": "与主轨同一实现。"
+    },
+    "submit_answer": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "terminal": true,
+      "params": "task1: {idx:int, ans_qa_words:dict[str,str], ans_qa_sents:dict[str,str], choose_id:str}",
+      "returns": "{accepted:bool, violations:[...]}",
+      "note": "与主轨同一实现；默认 LLM-facing dict 形态（strict 形态只在 ABL_STRICT_TOOLS 启用）。"
+    },
+    "validate_task1_output": {
+      "permission": "verifier",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "item_json: str, record_json: str",
+      "returns": "{ok, violations:[...], coverage:{...}}",
+      "note": "仅 verifier 可见。"
+    },
+    "budget_probe": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "无",
+      "returns": "{llm_calls_left, tool_calls_left, tokens_left, cost_left, elapsed_s}",
+      "note": "默认未启用。"
+    },
+    "kb_search": {
+      "permission": "solver",
+      "side_effects": "read",
+      "idempotent": true,
+      "timeout_s": 20.0,
+      "params": "query: str, top_k: int=5",
+      "returns": "[{title, author, snippet, score}]",
+      "note": "**仅 flagged 变体 ABL_RETRIEVAL_ON 可用**；语料 = train_task1 + train_task2 + 5 条 few-shot；BM25（rank-bm25）或 Chroma+bge-small-zh。该臂违反禁止 RAG，必须标注不作为竞赛提交。"
+    },
+    "experience_search": {
+      "permission": "solver",
+      "side_effects": "read",
+      "idempotent": true,
+      "timeout_s": 20.0,
+      "params": "query: str, top_k: int=5",
+      "returns": "[{run_id, idx, failure_mode, lesson, score}]",
+      "note": "**仅 flagged 变体 ABL_EXPERIENCE_MEMORY 可用**；P3 预留的 episodic 检索。"
+    },
+    "write_submission": {
+      "permission": "finalizer",
+      "side_effects": "write",
+      "idempotent": false,
+      "timeout_s": 30.0,
+      "params": "path: str, payload: str",
+      "returns": "{ok, path, bytes}",
+      "note": "路径必须在沙箱内。"
+    }
+  },
+  "roles": {
+    "planner": {"role_kind": "deterministic_router", "llm_role": false, "tools": [], "reason": "与主轨同构；ABL_LLM_ROUTER 才换成 LLM 路由。"},
+    "solver_words": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与主轨同构。"},
+    "solver_sents": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与主轨同构。"},
+    "solver_emotion": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "emotion_check", "submit_answer"], "note": "与主轨同构。"},
+    "assembler": {"role_kind": "pure_code", "llm_role": false, "tools": [], "reason": "纯代码合并。"},
+    "verifier": {"role_kind": "verifier", "llm_role": false, "tools": ["validate_task1_output"], "note": "与主轨同构；ABL_LLM_VERIFIER 才追加 LLM 自检。"},
+    "finalizer": {"role_kind": "harness", "llm_role": false, "tools": ["write_submission"], "note": "由 runner 执行。"}
+  },
+  "variants": {
+    "VARIANT_NOTES_READ": {"default": false, "kind": "toolset_variant", "adds": {"solver_words": ["notes_read"], "solver_sents": ["notes_read"]}, "reason": "与主轨同构。"},
+    "VARIANT_BUDGET_PROBE": {"default": false, "kind": "toolset_variant", "adds": {"solver_words": ["budget_probe"], "solver_sents": ["budget_probe"], "solver_emotion": ["budget_probe"]}, "reason": "与主轨同构。"},
+    "VARIANT_LEXICON_LOOKUP": {
+      "default": false,
+      "kind": "flagged_ablation",
+      "flagged_ablation": true,
+      "adds": {"solver_words": ["lexicon_lookup"]},
+      "compliance": {"official_submission_eligible": false, "leakage_risk": "训练集静态词典；须交叉拟合，locked 命中率 ≈0"},
+      "reason": "与主轨同构的消融臂。"
+    },
+    "VARIANT_RETRIEVAL_ON": {
+      "default": false,
+      "kind": "flagged_ablation",
+      "flagged_ablation": true,
+      "adds": {"solver_words": ["kb_search"], "solver_sents": ["kb_search"], "solver_emotion": ["kb_search"]},
+      "compliance": {"official_submission_eligible": false, "note": "违反禁止 RAG（查询时语料检索），必须标注不作为竞赛提交"},
+      "reason": "方案 Q2：副轨做检索消融。"
+    },
+    "VARIANT_EXPERIENCE_MEMORY": {
+      "default": false,
+      "kind": "flagged_ablation",
+      "flagged_ablation": true,
+      "adds": {"solver_words": ["experience_search"], "solver_sents": ["experience_search"], "solver_emotion": ["experience_search"]},
+      "compliance": {"official_submission_eligible": false, "note": "向量检索，仅副轨"},
+      "reason": "§7.9 副轨长期记忆层。"
+    }
+  },
+  "excluded_tools": {
+    "allusion_hints": "task2 专用；task1 不提供。"
+  },
+  "notes": [
+    "副轨与主轨角色→工具映射同构；差异只来自模型/采样/thinking 配置。",
+    "默认角色清单零检索工具；kb_search / experience_search 只出现在 flagged 变体里。",
+    "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希。"
+  ]
+}

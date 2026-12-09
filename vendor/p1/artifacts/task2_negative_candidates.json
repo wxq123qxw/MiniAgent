@@ -1,0 +1,7478 @@
+{
+  "total_candidates": 1218,
+  "prefilter_pass": 1140,
+  "candidates": [
+    {
+      "text": "鸡鸣紫陌曙光寒",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "莺啭皇州春色阑",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "金阙晓钟开万户",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉阶仙仗拥千官",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花迎剑佩星初落",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "柳拂旌旗露未干",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独有凤凰池上客",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "阳春一曲和皆难",
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "lexicon_hits": [
+        "阳春"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "渭水自萦秦塞曲",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄山旧绕汉宫斜",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [
+        "汉宫"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "銮舆迥出千门柳",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "阁道回看上苑花",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "云里帝城双凤阙",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "雨中春树万人家",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为乘阳气行时令",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不是宸游玩物华",
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凤尾香罗薄几重",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "碧文圆顶夜深缝",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "扇裁月魄羞难掩",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "车走雷声语未通",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "曾是寂寥金烬暗",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "断无消息石榴红",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斑骓只系垂杨岸",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何处西南任好风",
+      "title": "无题·凤尾香罗薄几重",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "来是空言去绝踪",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月斜楼上五更钟",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "梦为远别啼难唤",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "书被催成墨未浓",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蜡照半笼金翡翠",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "麝熏微度绣芙蓉",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "刘郎已恨蓬山远",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [
+        "蓬山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "更隔蓬山一万重",
+      "title": "无题·来是空言去绝踪",
+      "lexicon_hits": [
+        "蓬山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "相见时难别亦难",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "东风无力百花残",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春蚕到死丝方尽",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蜡炬成灰泪始干",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晓镜但愁云鬓改",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜吟应觉月光寒",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蓬山此去无多路",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [
+        "蓬山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "青鸟殷勤为探看",
+      "title": "无题·相见时难别亦难",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "重帏深下莫愁堂",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "卧后清宵细细长",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "神女生涯原是梦",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小姑居处本无郎",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风波不信菱枝弱",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月露谁教桂叶香",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "直道相思了无益",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未妨惆怅是清狂",
+      "title": "无题·重帏深下莫愁堂",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "昨夜星辰昨夜风",
+      "title": "无题二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "画楼西畔桂堂东",
+      "title": "无题二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "身无彩凤双飞翼",
+      "title": "无题二首·其一",
+      "lexicon_hits": [
+        "彩凤"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "心有灵犀一点通",
+      "title": "无题二首·其一",
+      "lexicon_hits": [
+        "灵犀"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "隔座送钩春酒暖",
+      "title": "无题二首·其一",
+      "lexicon_hits": [
+        "送钩"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "分曹射覆蜡灯红",
+      "title": "无题二首·其一",
+      "lexicon_hits": [
+        "射覆"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "嗟余听鼓应官去",
+      "title": "无题二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "走马兰台类转蓬",
+      "title": "无题二首·其一",
+      "lexicon_hits": [
+        "兰台"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "怅卧新春白袷衣",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白门寥落意多违",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红楼隔雨相望冷",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "珠箔飘灯独自归",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "远路应悲春晼晚",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "残宵犹得梦依稀",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉珰缄札何由达",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万里云罗一雁飞",
+      "title": "春雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自河南经乱",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因望月有感",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "兼示符离及下邽弟妹",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "时难年荒世业空",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "弟兄羁旅各西东",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "田园寥落干戈后",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "骨肉流离道路中",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "吊影分为千里雁",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "辞根散作九秋蓬",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "共看明月应垂泪",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一夜乡心五处同",
+      "title": "望月有感",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凤凰台上凤凰游",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凤去台空江自流",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "吴宫花草埋幽径",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晋代衣冠成古丘",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "三山半落青天外",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "二水中分白鹭洲",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "总为浮云能蔽日",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长安不见使人愁",
+      "title": "登金陵凤凰台",
+      "lexicon_hits": [
+        "长安"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "积雨空林烟火迟",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蒸藜炊黍饷东菑",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "漠漠水田飞白鹭",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "阴阴夏木啭黄鹂",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山中习静观朝槿",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "松下清斋折露葵",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "野老与人争席罢",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "海鸥何事更相疑",
+      "title": "积雨辋川庄作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "猿鸟犹疑畏简书",
+      "title": "筹笔驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风云常为护储胥",
+      "title": "筹笔驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "徒令上将挥神笔",
+      "title": "筹笔驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "终见降王走传车",
+      "title": "筹笔驿",
+      "lexicon_hits": [
+        "降王"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "管乐有才原不忝",
+      "title": "筹笔驿",
+      "lexicon_hits": [
+        "管乐"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "关张无命欲何如",
+      "title": "筹笔驿",
+      "lexicon_hits": [
+        "关张"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "他年锦里经祠庙",
+      "title": "筹笔驿",
+      "lexicon_hits": [
+        "祠庙"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "梁父吟成恨有余",
+      "title": "筹笔驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谢公最小偏怜女",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [
+        "谢公"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "自嫁黔娄百事乖",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [
+        "黔娄"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "顾我无衣搜荩箧",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泥他沽酒拔金钗",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "野蔬充膳甘长藿",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "落叶添薪仰古槐",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今日俸钱过十万",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "与君营奠复营斋",
+      "title": "遣悲怀三首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闲坐悲君亦自悲",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "百年都是几多时",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "邓攸无子寻知命",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [
+        "邓攸"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "潘岳悼亡犹费词",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [
+        "潘岳"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "同穴窅冥何所望",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "他生缘会更难期",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "惟将终夜长开眼",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "报答平生未展眉",
+      "title": "遣悲怀三首·其三",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "昔日戏言身后意",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今朝都到眼前来",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "针线犹存未忍开",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "尚想旧情怜婢仆",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "也曾因梦送钱财",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "诚知此恨人人有",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "贫贱夫妻百事哀",
+      "title": "遣悲怀三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "洞门高阁霭馀辉",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桃李阴阴柳絮飞",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "禁里疏钟官舍晚",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "省中啼鸟吏人稀",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晨摇玉佩趋金殿",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夕奉天书拜琐闱",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "强欲从君无那老",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "将因卧病解朝衣",
+      "title": "酬郭给事",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为有云屏无限娇",
+      "title": "为有",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凤城寒尽怕春宵",
+      "title": "为有",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无端嫁得金龟婿",
+      "title": "为有",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "辜负香衾事早朝",
+      "title": "为有",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独在异乡为异客",
+      "title": "九月九日忆山东兄弟",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "每逢佳节倍思亲",
+      "title": "九月九日忆山东兄弟",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "遥知兄弟登高处",
+      "title": "九月九日忆山东兄弟",
+      "lexicon_hits": [
+        "登高"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "遍插茱萸少一人",
+      "title": "九月九日忆山东兄弟",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "葡萄美酒夜光杯",
+      "title": "凉州词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "欲饮琵琶马上催",
+      "title": "凉州词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉卧沙场君莫笑",
+      "title": "凉州词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "古来征战几人回",
+      "title": "凉州词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪湿罗巾梦不成",
+      "title": "后宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜深前殿按歌声",
+      "title": "后宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斜倚薰笼坐到明",
+      "title": "后宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "回乐烽前沙似雪",
+      "title": "夜上受降城闻笛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "受降城外月如霜",
+      "title": "夜上受降城闻笛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不知何处吹芦管",
+      "title": "夜上受降城闻笛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一夜征人尽望乡",
+      "title": "夜上受降城闻笛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君问归期未有期",
+      "title": "夜雨寄北",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "巴山夜雨涨秋池",
+      "title": "夜雨寄北",
+      "lexicon_hits": [
+        "巴山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "何当共剪西窗烛",
+      "title": "夜雨寄北",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "却话巴山夜雨时",
+      "title": "夜雨寄北",
+      "lexicon_hits": [
+        "巴山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "云母屏风烛影深",
+      "title": "嫦娥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长河渐落晓星沉",
+      "title": "嫦娥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "嫦娥应悔偷灵药",
+      "title": "嫦娥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "碧海青天夜夜心",
+      "title": "嫦娥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寂寂花时闭院门",
+      "title": "宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "美人相并立琼轩",
+      "title": "宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "含情欲说宫中事",
+      "title": "宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "鹦鹉前头不敢言",
+      "title": "宫词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "嵩云秦树久离居",
+      "title": "寄令狐郎中",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "双鲤迢迢一纸书",
+      "title": "寄令狐郎中",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "休问梁园旧宾客",
+      "title": "寄令狐郎中",
+      "lexicon_hits": [
+        "梁园"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "茂陵秋雨病相如",
+      "title": "寄令狐郎中",
+      "lexicon_hits": [
+        "相如",
+        "茂陵"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "青山隐隐水迢迢",
+      "title": "寄扬州韩绰判官",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "秋尽江南草未凋",
+      "title": "寄扬州韩绰判官",
+      "lexicon_hits": [
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "二十四桥明月夜",
+      "title": "寄扬州韩绰判官",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉人何处教吹箫",
+      "title": "寄扬州韩绰判官",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "朝辞白帝彩云间",
+      "title": "早发白帝城",
+      "lexicon_hits": [
+        "白帝"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "千里江陵一日还",
+      "title": "早发白帝城",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "两岸猿声啼不住",
+      "title": "早发白帝城",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "轻舟已过万重山",
+      "title": "早发白帝城",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "昨夜风开露井桃",
+      "title": "春宫曲",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未央前殿月轮高",
+      "title": "春宫曲",
+      "lexicon_hits": [
+        "未央"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "平阳歌舞新承宠",
+      "title": "春宫曲",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "帘外春寒赐锦袍",
+      "title": "春宫曲",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "岐王宅里寻常见",
+      "title": "江南逢李龟年",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "崔九堂前几度闻",
+      "title": "江南逢李龟年",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "正是江南好风景",
+      "title": "江南逢李龟年",
+      "lexicon_hits": [
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "落花时节又逢君",
+      "title": "江南逢李龟年",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "瑶池阿母绮窗开",
+      "title": "瑶池",
+      "lexicon_hits": [
+        "瑶池"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "黄竹歌声动地哀",
+      "title": "瑶池",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "八骏日行三万里",
+      "title": "瑶池",
+      "lexicon_hits": [
+        "八骏"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "穆王何事不重来",
+      "title": "瑶池",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒雨连江夜入吴",
+      "title": "芙蓉楼送辛渐",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平明送客楚山孤",
+      "title": "芙蓉楼送辛渐",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "洛阳亲友如相问",
+      "title": "芙蓉楼送辛渐",
+      "lexicon_hits": [
+        "洛阳"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "一片冰心在玉壶",
+      "title": "芙蓉楼送辛渐",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "宣室求贤访逐臣",
+      "title": "贾生",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "贾生才调更无伦",
+      "title": "贾生",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "可怜夜半虚前席",
+      "title": "贾生",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不问苍生问鬼神",
+      "title": "贾生",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "娉娉袅袅十三余",
+      "title": "赠别二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "豆蔻梢头二月初",
+      "title": "赠别二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春风十里扬州路",
+      "title": "赠别二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "卷上珠帘总不如",
+      "title": "赠别二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "多情却似总无情",
+      "title": "赠别二首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唯觉尊前笑不成",
+      "title": "赠别二首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "替人垂泪到天明",
+      "title": "赠别二首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "洞房昨夜停红烛",
+      "title": "近试上张水部",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "待晓堂前拜舅姑",
+      "title": "近试上张水部",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "妆罢低声问夫婿",
+      "title": "近试上张水部",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "画眉深浅入时无",
+      "title": "近试上张水部",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故园东望路漫漫",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "双袖龙钟泪不干",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "马上相逢无纸笔",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凭君传语报平安",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "繁华事散逐香尘",
+      "title": "金谷园",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "流水无情草自春",
+      "title": "金谷园",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日暮东风怨啼鸟",
+      "title": "金谷园",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "落花犹似坠楼人",
+      "title": "金谷园",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闺中少妇不知愁",
+      "title": "闺怨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春日凝妆上翠楼",
+      "title": "闺怨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "忽见陌头杨柳色",
+      "title": "闺怨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "悔教夫婿觅封侯",
+      "title": "闺怨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乘兴南游不戒严",
+      "title": "隋宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "九重谁省谏书函",
+      "title": "隋宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春风举国裁宫锦",
+      "title": "隋宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "半作障泥半作帆",
+      "title": "隋宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故园东望路漫漫",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "双袖龙钟泪不干",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "马上相逢无纸笔",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凭君传语报平安",
+      "title": "逢入京使",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蜀僧抱绿绮",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [
+        "绿绮"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "西下峨眉峰",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为我一挥手",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "如听万壑松",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "客心洗流水",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "馀响入霜钟",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不觉碧山暮",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "秋云暗几重",
+      "title": "听蜀僧濬弹琴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "静夜四无邻",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "荒居旧业贫",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "雨中黄叶树",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "灯下白头人",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "以我独沉久",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愧君相见频",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平生自有分",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "况是蔡家亲",
+      "title": "喜外弟卢纶见宿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "牛渚西江夜",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "青天无片云",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "登舟望秋月",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "空忆谢将军",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [
+        "谢将军"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "余亦能高咏",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [
+        "高咏"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "斯人不可闻",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明朝挂帆席",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "枫叶落纷纷",
+      "title": "夜泊牛渚怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "联步趋丹陛",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "分曹限紫微",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晓随天仗入",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暮惹御香归",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白发悲花落",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "青云羡鸟飞",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "圣朝无阙事",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自觉谏书稀",
+      "title": "寄左省杜拾遗",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "空山新雨后",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "天气晚来秋",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明月松间照",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "清泉石上流",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "竹喧归浣女",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "莲动下渔舟",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "随意春芳歇",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "王孙自可留",
+      "title": "山居秋暝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "清川带长薄",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "车马去闲闲",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "流水如有意",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暮禽相与还",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "荒城临古渡",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "落日满秋山",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "迢递嵩高下",
+      "title": "归嵩山作",
+      "lexicon_hits": [
+        "嵩高"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "归来且闭关",
+      "title": "归嵩山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "客路青山外",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "行舟绿水前",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "潮平两岸阔",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风正一帆悬",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "海日生残夜",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江春入旧年",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乡书何处达",
+      "title": "次北固山下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "归雁洛阳边",
+      "title": "次北固山下",
+      "lexicon_hits": [
+        "洛阳"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "楚塞三湘接",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "荆门九派通",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江流天地外",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山色有无中",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "郡邑浮前浦",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "波澜动远空",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "襄阳好风日",
+      "title": "汉江临泛",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "留醉与山翁",
+      "title": "汉江临泛",
+      "lexicon_hits": [
+        "山翁"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "渡远荆门外",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "来从楚国游",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山随平野尽",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江入大荒流",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月下飞天镜",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "云生结海楼",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "仍怜故乡水",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万里送行舟",
+      "title": "渡荆门送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "中岁颇好道",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晚家南山陲",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "兴来每独往",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "胜事空自知",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "行到水穷处",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "坐看云起时",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "偶然值林叟",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谈笑无还期",
+      "title": "终南别业",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "太乙近天都",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "连山接海隅",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "(接 一作：到)白云回望合",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "青霭入看无",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "分野中峰变",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "阴晴众壑殊",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "欲投人处宿",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "隔水问樵夫",
+      "title": "终南山",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "世乱同南去",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "时清独北还",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "他乡生白发",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "旧国见青山",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晓月过残垒",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "繁星宿故关",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒禽与衰草",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "处处伴愁颜",
+      "title": "贼平后送人北归",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "离离原上草",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一岁一枯荣",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "野火烧不尽",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春风吹又生",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "远芳侵古道",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晴翠接荒城",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又送王孙去",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "萋萋满别情",
+      "title": "赋得古原草送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "吾爱孟夫子",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风流天下闻",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红颜弃轩冕",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白首卧松云",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉月频中圣",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "迷花不事君",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "高山安可仰",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "徒此揖清芬",
+      "title": "赠孟浩然",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒山转苍翠",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "秋水日潺湲",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "倚杖柴门外",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "临风听暮蝉",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渡头馀落日",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "墟里上孤烟",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "复值接舆醉",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [
+        "接舆"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "狂歌五柳前",
+      "title": "辋川闲居赠裴秀才迪",
+      "lexicon_hits": [
+        "五柳"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "不知香积寺",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "数里入云峰",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "古木无人径",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "深山何处钟",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泉声咽危石",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日色冷青松",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "薄暮空潭曲",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "安禅制毒龙",
+      "title": "过香积寺",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "青山横北郭",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白水绕东城",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此地一为别",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "孤蓬万里征",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "浮云游子意",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "落日故人情",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "挥手自兹去",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "萧萧班马鸣",
+      "title": "送友人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "城阙辅三秦",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风烟望五津",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "与君离别意",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "同是宦游人",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "海内存知己",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "天涯若比邻",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无为在歧路",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "儿女共沾巾",
+      "title": "送杜少府之任蜀州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万壑树参天",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千山响杜鹃",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山中一夜雨",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "树杪百重泉",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "汉女输橦布",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "巴人讼芋田",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "文翁翻教授",
+      "title": "送梓州李使君",
+      "lexicon_hits": [
+        "文翁"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "不敢倚先贤",
+      "title": "送梓州李使君",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晚年唯好静",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万事不关心",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "(唯 一作：惟)自顾无长策",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "空知返旧林",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "松风吹解带",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山月照弹琴",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君问穷通理",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渔歌入浦深",
+      "title": "酬张少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "阳月南飞雁",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "传闻至此回",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我行殊未已",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何日复归来",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江静潮初落",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "林昏瘴不开",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明朝望乡处",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "应见陇头梅",
+      "title": "题大庾岭北驿",
+      "lexicon_hits": [
+        "陇头"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "山中相送罢",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日暮掩柴扉",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春草明年绿",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "王孙归不归",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "三日入厨下",
+      "title": "新嫁娘词三首",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "洗手作羹汤",
+      "title": "新嫁娘词三首",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未谙姑食性",
+      "title": "新嫁娘词三首",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "先遣小姑尝",
+      "title": "新嫁娘词三首",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君自故乡来",
+      "title": "杂诗三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "应知故乡事",
+      "title": "杂诗三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "来日绮窗前",
+      "title": "杂诗三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒梅著花未",
+      "title": "杂诗三首·其二",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白日依山尽",
+      "title": "登鹳雀楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄河入海流",
+      "title": "登鹳雀楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "欲穷千里目",
+      "title": "登鹳雀楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更上一层楼",
+      "title": "登鹳雀楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红豆生南国",
+      "title": "相思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春来发几枝",
+      "title": "相思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愿君多采撷",
+      "title": "相思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此物最相思",
+      "title": "相思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独坐幽篁里",
+      "title": "竹里馆",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "弹琴复长啸",
+      "title": "竹里馆",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "深林人不知",
+      "title": "竹里馆",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明月来相照",
+      "title": "竹里馆",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寥落古行宫",
+      "title": "行宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "宫花寂寞红",
+      "title": "行宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白头宫女在",
+      "title": "行宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闲坐说玄宗",
+      "title": "行宫",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "空山不见人",
+      "title": "鹿柴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但闻人语响",
+      "title": "鹿柴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "返景入深林",
+      "title": "鹿柴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "复照青苔上",
+      "title": "鹿柴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "正单衣试酒",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怅客里、光阴虚掷",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春归如过翼",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为问花何在",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "葬楚宫倾国",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "钗钿堕处遗香泽",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "多情为谁追惜",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但蜂媒蝶使",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渐蒙笼暗碧",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "静绕珍丛底",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长条故惹行客",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "似牵衣待话",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "残英小、强簪巾帻",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "终不似一朵",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "漂流处、莫趁潮汐",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恐断红、尚有相思字",
+      "title": "六丑·蔷薇谢后作",
+      "lexicon_hits": [
+        "断红"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "烟里丝丝弄碧",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "隋堤上、曾见几番",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拂水飘绵送行色",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "登临望故国",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁识京华倦客",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "应折柔条过千尺",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闲寻旧踪迹",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又酒趁哀弦",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "梨花榆火催寒食",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愁一箭风快",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "回头迢递便数驿",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "望人在天北",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渐别浦萦回",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斜阳冉冉春无极",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "念月榭携手",
+      "title": "兰陵王·柳",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "飞出深深杨柳渚",
+      "title": "减字木兰花·竞渡",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "直破烟波远远回",
+      "title": "减字木兰花·竞渡",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "惊退万人争战气",
+      "title": "减字木兰花·竞渡",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "衔得锦标第一归",
+      "title": "减字木兰花·竞渡",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "来时陌上初熏",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "绣帏人念远",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长亭长在眼",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [
+        "长亭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "更重重、远水孤云",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但望极楼高",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "尽日目断王孙",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "曾行处、绿妒轻裙",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恁时携素手",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乱花飞絮里",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "朱颜空自改",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "向年年、芳意长新",
+      "title": "凤箫吟·锁离愁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我住长江头",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君住长江尾",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日日思君不见君",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "共饮长江水",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此水几时休",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此恨何时已",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只愿君心似我心",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "定不负相思意",
+      "title": "卜算子·我住长江头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "叶下斜阳照水",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "卷轻浪、沈沈千里",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桥上酸风射眸子",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "古屋寒窗底",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "听几片、井桐飞坠",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不恋单衾再三起",
+      "title": "夜游宫·叶下斜阳照水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自春来惨绿愁红",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "芳心是事可可",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "犹压香衾卧",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暖酥消、腻云亸",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "终日厌厌倦梳裹",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恨薄情一去",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "悔当初、不把雕鞍锁",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只与蛮笺象管",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拘束教吟课",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "镇相随、莫抛躲",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "针线闲拈伴伊坐",
+      "title": "定风波·自春来惨绿愁红",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "纤手破新橙",
+      "title": "少年游·并刀如水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "相对坐调笙",
+      "title": "少年游·并刀如水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "低声问：向谁行宿",
+      "title": "少年游·并刀如水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "城上已三更",
+      "title": "少年游·并刀如水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "直是少人行",
+      "title": "少年游·并刀如水",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "八月十七日",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "同诸生步自永安城楼",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "过张宽夫园待月",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因以金荷酌众客",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "客有孙彦立",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "援笔作乐府长短句",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山染修眉新绿",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今夕清辉不足",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "驾此一轮玉",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为谁偏照醽醁",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "年少从我追游",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "绕张园森木",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "难得尊前相属",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "最爱临风曲",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "坐来声喷霜竹",
+      "title": "念奴娇·断虹霁雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "正故国晚秋",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千里澄江似练",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "归帆去棹残阳里",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "叹门外楼头",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [
+        "门外楼头"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "千古凭高对此",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "六朝旧事随流水",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但寒烟衰草凝绿",
+      "title": "桂枝香·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "瑶草一何碧",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春入武陵溪",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [
+        "武陵"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "溪上桃花无数",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "枝上有黄鹂",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我欲穿花寻路",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "直入白云深处",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "浩气展虹霓",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只恐花深里",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红露湿人衣",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无人伴我白螺杯",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我为灵芝仙草",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不为朱唇丹脸",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长啸亦何为",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉舞下山去",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明月逐人归",
+      "title": "水调歌头·游览",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "惟梅柳间意味最深",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "至莺花烂漫时",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "则春已衰迟",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "使人无复新意",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "予作《洞仙歌》",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "使探春者歌之",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无后时之悔",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "放晓晴池院",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "杨柳于人便青眼",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更风流多处",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "约略颦轻笑浅",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一年春好处",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小艳疏香最娇软",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "到清明时候",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "已失春风一半",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "早占取韶光共追游",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但莫管春寒",
+      "title": "洞仙歌·雪云散尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "把酒祝东风",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "垂杨紫陌洛城东",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "总是当时携手处",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "聚散苦匆匆",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今年花胜去年红",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "可惜明年花更好",
+      "title": "浪淘沙·把酒祝东风",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "伊吕两衰翁",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [
+        "伊吕"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "一为钓叟一耕佣",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "若使当时身不遇",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "汤武偶相逢",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "兴王只在谈笑中",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "直至如今千载后",
+      "title": "浪淘沙令·伊吕两衰翁",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寂寞无行路",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "若有人知春去处",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唤取归来同住",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春无踪迹谁知",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "除非问取黄鹂",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "百啭无人能解",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因风飞过蔷薇",
+      "title": "清平乐·春归何处",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "费尽莺儿语",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "满地残红宫锦污",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "昨夜南园风雨",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小怜初上琵琶",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "晓来思绕天涯",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不肯画堂朱户",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春风自在杨花",
+      "title": "清平乐·春晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小雨纤纤风细细",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万家杨柳青烟里",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恋树湿花飞不起",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "和春付与东流水",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "九十光阴能有几",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "金龟解尽留无计",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寄语东阳沽酒市",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "而今乐事他年泪",
+      "title": "渔家傲·小雨纤纤风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平岸小桥千嶂抱",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "柔蓝一水萦花草",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "茅屋数间窗窈窕",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "时时自有春风扫",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "午枕觉来闻语鸟",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "欹眠似听朝鸡早",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "忽忆故人今总老",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "茫然忘了邯郸道",
+      "title": "渔家傲·平岸小桥千嶂抱",
+      "lexicon_hits": [
+        "邯郸"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "塞下秋来风景异",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [
+        "塞下"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "衡阳雁去无留意",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "四面边声连角起",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长烟落日孤城闭",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "浊酒一杯家万里",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "燕然未勒归无计",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [
+        "燕然"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "羌管悠悠霜满地",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "将军白发征夫泪",
+      "title": "渔家傲·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花底忽闻敲两桨",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "逡巡女伴来寻访",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "酒盏旋将荷叶当",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "时时盏里生红浪",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花气酒香清厮酿",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花腮酒面红相向",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉倚绿阴眠一饷",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "船头阁在沙滩上",
+      "title": "渔家傲·花底忽闻敲两桨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "近日门前溪水涨",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "郎船几度偷相访",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "船小难开红斗帐",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "合欢影里空惆怅",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愿妾身为红菡萏",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "年年生在秋江上",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "重愿郎为花底浪",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "随风逐雨长来往",
+      "title": "渔家傲·近日门前溪水涨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "午阴嘉树清圆",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "衣润费炉烟",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "人静乌鸢自乐",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小桥外、新绿溅溅",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拟泛九江船",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "且莫思身外",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "憔悴江南倦客",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "不堪听、急管繁弦",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "容我醉时眠",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江南依旧称佳丽",
+      "title": "点绛唇·感兴",
+      "lexicon_hits": [
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "一缕孤烟细",
+      "title": "点绛唇·感兴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "遥认行如缀",
+      "title": "点绛唇·感兴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁会凭栏意",
+      "title": "点绛唇·感兴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桃溪不作从容住",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "秋藕绝来无续处",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "当时相候赤阑桥",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今日独寻黄叶路",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "烟中列岫青无数",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "雁背夕阳红欲暮",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "人如风后入江云",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "情似雨馀粘地絮",
+      "title": "玉楼春·桃溪不作从容住",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "还见褪粉梅梢",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愔愔坊陌人家",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因念个人痴小",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "侵晨浅约宫黄",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "前度刘郎重到",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唯有旧家秋娘",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "犹记燕台句",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [
+        "燕台"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "知谁伴、名园露饮",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "事与孤鸿去",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "官柳低金缕",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "归骑晚、纤纤池塘飞雨",
+      "title": "瑞龙吟·大石春景",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "去年元夜时",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花市灯如昼",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月上柳梢头",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "人约黄昏后",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今年元夜时",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月与灯依旧",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不见去年人",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪湿春衫袖",
+      "title": "生查子·元夕",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "杨柳丝丝弄轻柔",
+      "title": "眼儿媚·杨柳丝丝弄轻柔",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "烟缕织成愁",
+      "title": "眼儿媚·杨柳丝丝弄轻柔",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "而今往事难重省",
+      "title": "眼儿媚·杨柳丝丝弄轻柔",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "归梦绕秦楼",
+      "title": "眼儿媚·杨柳丝丝弄轻柔",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "波上寒烟翠",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山映斜阳天接水",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更在斜阳外",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "好梦留人睡",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明月楼高休独倚",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "化作相思泪",
+      "title": "苏幕遮·怀旧",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "午阴嘉树清圆",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "衣润费炉烟",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "人静乌鸢自乐",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小桥外、新绿溅溅",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拟泛九江船",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "且莫思身外",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "憔悴江南倦客",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "不堪听、急管繁弦",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "容我醉时眠",
+      "title": "满庭芳·夏日溧水无想山作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "疏篱曲径田家小",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "云树开清晓",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "天寒山色有无中",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "野外一声钟起、送孤蓬",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "添衣策马寻亭堠",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愁抱惟宜酒",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "菰蒲睡鸭占陂塘",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "纵被行人惊散、又成双",
+      "title": "虞美人·疏篱曲径田家小",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "伫倚危楼风细细",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黯黯生天际",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "草色烟光残照里",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无言谁会凭阑意",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拟把疏狂图一醉",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "强乐还无味",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "衣带渐宽终不悔",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为伊消得人憔悴",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "庭院深深深几许",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "帘幕无重数",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉勒雕鞍游冶处",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楼高不见章台路",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [
+        "章台"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "雨横风狂三月暮",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无计留春住",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪眼问花花不语",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乱红飞过秋千去",
+      "title": "蝶恋花·庭院深深深几许",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月皎惊乌栖不定",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "轣辘牵金井",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唤起两眸清炯炯",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪花落枕红绵冷",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "执手霜风吹鬓影",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "别语愁难听",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楼上阑干横斗柄",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "露寒人远鸡相应",
+      "title": "蝶恋花·秋思",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "南朝盛事谁记",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山围故国绕清江",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怒涛寂寞打孤城",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风樯遥度天际",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "断崖树、犹倒倚",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "莫愁艇子曾系",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "空余旧迹郁苍苍",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜深月过女墙来",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "伤心东望淮水",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "酒旗戏鼓甚处市",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "想依稀、王谢邻里",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "燕子不知何世",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "入寻常、巷陌人家",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "相对如说兴亡",
+      "title": "西河·金陵怀古",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花市光相射",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "耿耿素娥欲下",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "看楚女纤腰一把",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "满路飘香麝",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因念都城放夜",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "望千门如昼",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自有暗尘随马",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唯只见、旧情衰谢",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "从舞休歌罢",
+      "title": "解语花·上元",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "清晨帘幕卷轻霜",
+      "title": "诉衷情·眉意",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "呵手试梅妆",
+      "title": "诉衷情·眉意",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "都缘自有离恨",
+      "title": "诉衷情·眉意",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故画作远山长",
+      "title": "诉衷情·眉意",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "草薰风暖摇征辔",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "离愁渐远渐无穷",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "迢迢不断如春水",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楼高莫近危阑倚",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平芜尽处是春山",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "行人更在春山外",
+      "title": "踏莎行·候馆梅残",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红英落尽青梅小",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "画堂人静雨蒙蒙",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "屏山半掩余香袅",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "菱花尘满慵将照",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "倚楼无语欲销魂",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长空黯淡连芳草",
+      "title": "踏莎行·春暮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "满郭人争江上望",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "来疑沧海尽成空",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万面鼓声中",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "弄潮儿向涛头立",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "手把红旗旗不湿",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "别来几向梦中看",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "梦觉尚心寒",
+      "title": "酒泉子·长忆观潮",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "两岸青山相送迎",
+      "title": "长相思·吴山青",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁知离别情",
+      "title": "长相思·吴山青",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "罗带同心结未成",
+      "title": "长相思·吴山青",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江边潮已平",
+      "title": "长相思·吴山青",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "都门帐饮无绪",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "执手相看泪眼",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "竟无语凝噎",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暮霭沉沉楚天阔",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "多情自古伤离别",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "冷落清秋节",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今宵酒醒何处",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "应是良辰好景虚设",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "便纵有千种风情",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更与何人说",
+      "title": "雨霖铃·寒蝉凄切",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "行尽暮沙衰草",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "星斗横幽馆",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜无眠、灯花空老",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长记小妆才了",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "都是醒时烦恼",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "料有牵情处",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "忍思量、耳边曾道",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "甚时跃马归来",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [
+        "跃马"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "认得迎门轻笑",
+      "title": "青门饮·寄宠人",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄菊枝头生晓寒",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "人生莫放酒杯干",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风前横笛斜吹雨",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉里簪花倒著冠",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "舞裙歌板尽清欢",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄花白发相牵挽",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "付与时人冷眼看",
+      "title": "鹧鸪天·座中有眉山隐客史应之和前韵即席答之",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "忆昔午桥桥上饮",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "坐中多是豪英",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长沟流月去无声",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "杏花疏影里",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "吹笛到天明",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "二十余年如一梦",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此身虽在堪惊",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闲登小阁看新晴",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "古今多少事",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渔唱起三更",
+      "title": "临江仙·夜登小阁忆洛中旧游",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不是爱风尘",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "似被前缘误",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花落花开自有时",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "总赖东君主",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "去也终须去",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "住也如何住",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "若得山花插满头",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "莫问奴归处",
+      "title": "卜算子·不是爱风尘",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独自上层楼",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楼外青山远",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "望以斜阳欲尽时",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不见西飞雁",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独自下层楼",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楼下蛩声怨",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "待到黄昏月上时",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "依旧柔肠断",
+      "title": "卜算子·独自上层楼",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月未到诚斋",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "先到万花川谷",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不是诚斋无月",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "隔一林修竹",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "如今才是十三夜",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月色已如玉",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未是秋光奇绝",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "看十五十六",
+      "title": "好事近·七月十三日夜登万花川谷望月作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "萋萋芳草忆王孙",
+      "title": "忆王孙·春词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "柳外楼高空断魂",
+      "title": "忆王孙·春词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "杜宇声声不忍闻",
+      "title": "忆王孙·春词",
+      "lexicon_hits": [
+        "杜宇"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "雨打梨花深闭门",
+      "title": "忆王孙·春词",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "相思一夜梅花发",
+      "title": "忆秦娥·与君别",
+      "lexicon_hits": [
+        "梅花"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "盈盈微步凌波袜",
+      "title": "忆秦娥·与君别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "东风笑倚天涯阔",
+      "title": "忆秦娥·与君别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更无一点风色",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉鉴琼田三万顷",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "着我扁舟一叶",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "表里俱澄澈",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "妙处难与君说",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "应念岭海经年",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "肝肺皆冰雪",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "短发萧骚襟袖冷",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "稳泛沧浪空阔",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万象为宾客",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不知今夕何夕",
+      "title": "念奴娇·过洞庭",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "湖北宪治在焉：古城野水",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "余与二三友",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日荡舟其间",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "薄荷花而饮",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "荷叶出地寻丈",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因列坐其下",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "窥见游人画船",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "数得相羊荷花中",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又夜泛西湖",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故以此句写之",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "尝与鸳鸯为侣",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "三十六陂人未到",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "水佩风裳无数",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "更洒菰蒲雨",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "冷香飞上诗句",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "争忍凌波去",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只恐舞衣寒易落",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "愁入西风南浦",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "留我花间住",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "几回沙际归路",
+      "title": "念奴娇·闹红一舸",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "淳熙丙申至日",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "则四顾萧条",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因自度此曲",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千岩老人以为有《黍离》之悲也",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "解鞍少驻初程",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "过春风十里",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "尽荠麦青青",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自胡马窥江去后",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "纵豆蔻词工",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "二十四桥仍在",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "念桥边红药",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "年年知为谁生",
+      "title": "扬州慢·淮左名都",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "忽有一鸥来泊松上",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "偶听松梢扑鹿",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "知是沙鸥来宿",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "稚子莫喧哗",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "俄倾忽然飞去",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "飞去不知何处",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我已乞归休",
+      "title": "昭君怨·赋松上鸥",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "余载雪诣石湖",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "石湖把玩不已",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "使工妓隶习之",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乃名之曰《暗香》《疏影》",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "算几番照我",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不管清寒与攀摘",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何逊而今渐老",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [
+        "何逊"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "都忘却春风词笔",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但怪得竹外疏花",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "香冷入瑶席",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "叹寄与路遥",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "红萼无言耿相忆",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长记曾携手处",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千树压、西湖寒碧",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又片片、吹尽也",
+      "title": "暗香·旧时月色",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恨君不似江楼月",
+      "title": "采桑子·恨君不似江楼月",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只有相随无别离",
+      "title": "采桑子·恨君不似江楼月",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "恨君却似江楼月",
+      "title": "采桑子·恨君不似江楼月",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "待得团圆是几时",
+      "title": "采桑子·恨君不似江楼月",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "雪洗虏尘静",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风约楚云留",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何人为写悲壮",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "吹角古城楼",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "湖海平生豪气",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "关塞如今风景",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "剪烛看吴钩",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "剩喜燃犀处",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [
+        "燃犀"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "骇浪与天浮",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "勋业故优游",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "赤壁矶头落照",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [
+        "赤壁"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "肥水桥边衰草",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "渺渺唤人愁",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我欲乘风去",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "击楫誓中流",
+      "title": "水调歌头·闻采石战胜",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "家园十亩屋头边",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拂拂带轻烟",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "别馆闲亭随分有",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "采山钓水美而鲜",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "赢得日高眠",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一品高官人道好",
+      "title": "江城子·示表侄刘国华",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "翠禽枝上消魂",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "可惜一片清歌",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "都付与黄昏",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "欲共柳花低诉",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怕柳花轻薄",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "念楚乡旅宿",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "惟是有、一波湘水",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "问甚时、重见桃根",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "算人间没个并刀",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "剪断心上愁痕",
+      "title": "湘春夜月·近清明",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "问何事、翩然引去",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "湖海上、一汀鸥鹭",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "报国无门空自怨",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "济时有策从谁吐",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "过垂虹亭下",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [
+        "垂虹亭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "遍江南江北",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [
+        "江北",
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "世事悠悠浑未了",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "年光冉冉今如许",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "试举头、一笑问青天",
+      "title": "满江红·送李御带珙",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "太湖西畔随云去",
+      "title": "点绛唇·丁未冬过吴松作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "商略黄昏雨",
+      "title": "点绛唇·丁未冬过吴松作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "拟共天随住",
+      "title": "点绛唇·丁未冬过吴松作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "残柳参差舞",
+      "title": "点绛唇·丁未冬过吴松作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "余载雪诣石湖",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "石湖把玩不已",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "使工妓隶习之",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "乃名之曰《暗香》、《疏影》",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "有翠禽小小",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "无言自倚修竹",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "昭君不惯胡沙远",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [
+        "昭君"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "但暗忆、江南江北",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [
+        "江北",
+        "江南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "想佩环、月夜归来",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "化作此花幽独",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "犹记深宫旧事",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "那人正睡里",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "早与安排金屋",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [
+        "金屋"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "还教一片随波去",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又却怨、玉龙哀曲",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "等恁时、重觅幽香",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "已入小窗横幅",
+      "title": "疏影·苔枝缀玉",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故园目断伤心切",
+      "title": "秦楼月·芳菲歇",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "可堪更近乾龙节",
+      "title": "秦楼月·芳菲歇",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "眼中泪尽空啼血",
+      "title": "秦楼月·芳菲歇",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "休使圆蟾照客眠",
+      "title": "苍梧谣·天",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桂影自婵娟",
+      "title": "苍梧谣·天",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未老心先懒",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "爱学道人家",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "办竹几、蒲团茗碗",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小结屋三间",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "修竹栽教满",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "随分家常饭",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "若肯小留连",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "风月任招呼",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "自有天公管",
+      "title": "蓦山溪·自述",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春涨一篙添水面",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "绿满微风岸",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "画舫夷犹湾百转",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "横塘塔近依前远",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江国多寒农事晚",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谷雨才耕遍",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "秀麦连冈桑叶贱",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "看看尝面收新茧",
+      "title": "蝶恋花·春涨一篙添水面",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "问讯湖边春色",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "重来又是三年",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "东风吹我过湖船",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "杨柳丝丝拂面",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "世路如今已惯",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "此心到处悠然",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒光亭下水如天",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "飞起沙鸥一片",
+      "title": "西江月·丹阳湖",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "满载一船秋色",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平铺十里湖光",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "波神留我看斜阳",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "放起鳞鳞细浪",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "明日风回更好",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "今宵露宿何妨",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "水晶宫里奏霓裳",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "准拟岳阳楼上",
+      "title": "西江月·阻风山峰下",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "又是一番红素",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "燕子归来愁不语",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "旧巢无觅处",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁在玉关劳苦",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [
+        "玉关"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "谁在玉楼歌舞",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "若使胡尘吹得去",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "东风侯万户",
+      "title": "谒金门·花过雨",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "曳杖危楼去",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斗垂天、沧波万顷",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "扫尽浮云风不定",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "未放扁舟夜渡",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "宿雁落、寒芦深处",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怅望关河空吊影",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "正人间、鼻息鸣鼍鼓",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "十年一梦扬州路",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "倚高寒、愁生故国",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "要斩楼兰三尺剑",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [
+        "楼兰"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "遗恨琵琶旧语",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谩暗涩铜华尘土",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "唤取谪仙平章看",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "过苕溪、尚许垂纶否",
+      "title": "贺新郎·寄李伯纪丞相",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "梦绕神州路",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怅秋风、连营画角",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "底事昆仑倾砥柱",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "九地黄流乱注",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "聚万落千村狐兔",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "天意从来高难问",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "况人情老易悲难诉",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万里江山知何处",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "回首对床夜语",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "目尽青天怀今古",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "肯儿曹恩怨相尔汝",
+      "title": "贺新郎·送胡邦衡待制赴新州",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "分明又向华胥见",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜长争得薄情知",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春初早被相思染",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "离魂暗逐郎行远",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "淮南皓月冷千山",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [
+        "淮南"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "冥冥归去无人管",
+      "title": "踏莎行·自沔东来丁未元日至金陵江上感梦而作",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "余颇喜自制曲",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "初率意为长短句",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "然后协以律",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "故前后阕多不同",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桓大司马云：“昔年种柳",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凄怆江潭：树犹如此",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [
+        "树犹如此",
+        "江潭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "”此语余深爱之",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暮帆零乱向何许",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁得似长亭树",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [
+        "长亭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "树若有情时",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不会得青青如此",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "望高城不见",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "只见乱山无数",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怕红萼无人为主",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "算空有并刀",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "难剪离愁千缕",
+      "title": "长亭怨慢·渐吹尽",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "年年社日停针线",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怎忍见、双飞燕",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [
+        "飞燕"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "今日江城春已半",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寂寞溪桥畔",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春衫著破谁针线",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "点点行行泪痕满",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "落日解鞍芳草岸",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉也无人管",
+      "title": "青玉案·年年社日停针线",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "京洛风流绝代人",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "因何风絮落溪津",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "笼鞋浅出鸦头袜",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "知是凌波缥缈身",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "与谁同度可怜春",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "鸳鸯独宿何曾惯",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "化作西楼一缕云",
+      "title": "鹧鸪天·己酉之秋苕溪记所见",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "与张功父会饮张达可之堂",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闻屋壁间蟋蟀有声",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "功父约予同赋",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "予裴回末利花间",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "中都呼为促织",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "好事者或以三二十万钱致一枚",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "镂象齿为楼观以贮之",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "庾郎先自吟愁赋",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "凄凄更闻私语",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "都是曾听伊处",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "正思妇无眠",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "夜凉独自甚情绪",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "西窗又吹暗雨",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "为谁频断续",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "别有伤心无数",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "笑篱落呼灯",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一声声更苦",
+      "title": "齐天乐·蟋蟀",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蓼岸风多橘柚香",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "江边一望楚天长",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "片帆烟际闪孤光",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "目送征鸿飞杳杳",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "思随流水去茫茫",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "兰红波碧忆潇湘",
+      "title": "浣溪沙·蓼岸风多橘柚香",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "绿水新池满",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "双燕飞来垂柳院",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "小阁画帘高卷",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄昏独倚朱阑",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "西南新月眉弯",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "砌下落花风起",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "罗衣特地春寒",
+      "title": "清平乐·雨晴烟晚",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "西塞山前白鹭飞",
+      "title": "渔歌子·西塞山前白鹭飞",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "桃花流水鳜鱼肥",
+      "title": "渔歌子·西塞山前白鹭飞",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斜风细雨不须归",
+      "title": "渔歌子·西塞山前白鹭飞",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪痕点点寄相思",
+      "title": "潇湘神·斑竹枝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "楚客欲听瑶瑟怨",
+      "title": "潇湘神·斑竹枝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "潇湘深夜月明时",
+      "title": "潇湘神·斑竹枝",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山桃红花满上头",
+      "title": "竹枝词·山桃红花满上头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蜀江春水拍山流",
+      "title": "竹枝词·山桃红花满上头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花红易衰似郎意",
+      "title": "竹枝词·山桃红花满上头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "水流无限似侬愁",
+      "title": "竹枝词·山桃红花满上头",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平林漠漠烟如织",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "寒山一带伤心碧",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暝色入高楼",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "有人楼上愁",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "玉阶空伫立",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "宿鸟归飞急",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何处是归程",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "长亭更短亭",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [
+        "短亭",
+        "长亭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "(更短亭 一作：连短亭)",
+      "title": "菩萨蛮·平林漠漠烟如织",
+      "lexicon_hits": [
+        "短亭"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "永夜抛人何处去",
+      "title": "诉衷情·永夜抛人何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "争忍不相寻",
+      "title": "诉衷情·永夜抛人何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "始知相忆深",
+      "title": "诉衷情·永夜抛人何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "边草尽来兵老",
+      "title": "调笑令·边草",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "山南山北雪晴",
+      "title": "调笑令·边草",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千里万里月明",
+      "title": "调笑令·边草",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "胡笳一声愁绝",
+      "title": "调笑令·边草",
+      "lexicon_hits": [
+        "笳",
+        "胡笳"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "吹皱一池春水",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "闲引鸳鸯香径里",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "手挼红杏蕊",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斗鸭阑干独倚",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "碧玉搔头斜坠",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "终日望君君不至",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "举头闻鹊喜",
+      "title": "谒金门·风乍起",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "绿酒一杯歌一遍",
+      "title": "长命女·春日宴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "再拜陈三愿：一愿郎君千岁",
+      "title": "长命女·春日宴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "二愿妾身常健",
+      "title": "长命女·春日宴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "三愿如同梁上燕",
+      "title": "长命女·春日宴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "岁岁长相见",
+      "title": "长命女·春日宴",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "几日行云何处去",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不道春将暮",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "百草千花寒食路",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "香车系在谁家树",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "泪眼倚楼频独语",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "陌上相逢否",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "撩乱春愁如柳絮",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "依依梦里无寻处",
+      "title": "鹊踏枝·几日行云何处去",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "谁道闲情抛掷久",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "惆怅还依旧",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "日日花前常病酒",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "敢辞镜里朱颜瘦",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "河畔青芜堤上柳",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "何事年年有",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独立小桥风满袖",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "平林新月人归后",
+      "title": "鹊踏枝·谁道闲情抛掷久",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "黄河远上白云间",
+      "title": "凉州词二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "一片孤城万仞山",
+      "title": "凉州词二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "羌笛何须怨杨柳",
+      "title": "凉州词二首·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "春风不度玉门关",
+      "title": "凉州词二首·其一",
+      "lexicon_hits": [
+        "玉门",
+        "玉门关"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "秦时明月汉时关",
+      "title": "出塞",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "万里长征人未还",
+      "title": "出塞",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但使龙城飞将在",
+      "title": "出塞",
+      "lexicon_hits": [
+        "飞将",
+        "龙城"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "不教胡马度阴山",
+      "title": "出塞",
+      "lexicon_hits": [
+        "阴山"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "高卧南斋时",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "开帷月初吐",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "清辉澹水木",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "演漾在窗户",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "冉冉几盈虚",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "澄澄变今古",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "美人清江畔",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "是夜越吟苦",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "千里共如何",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "微风吹兰杜",
+      "title": "同从弟南斋玩月忆山阴崔少府",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蝉鸣空桑林",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "八月萧关道",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "出塞入塞寒",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "处处黄芦草",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "从来幽并客",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "皆共尘沙老",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "莫学游侠儿",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "矜夸紫骝好",
+      "title": "塞下曲·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "斜阳照墟落",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "穷巷牛羊归",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "倚杖候荆扉",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "雉雊麦苗秀",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "蚕眠桑叶稀",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "田夫荷锄至",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "相见语依依",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "(至 一作：立)即此羡闲逸",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "怅然吟式微",
+      "title": "渭川田家",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "花间一壶酒",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "独酌无相亲",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "举杯邀明月",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "对影成三人",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "月既不解饮",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "影徒随我身",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暂伴月将影",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "行乐须及春",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我歌月徘徊",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "我舞影零乱",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醒时同交欢",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "醉后各分散",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "永结无情游",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "相期邈云汉",
+      "title": "月下独酌·其一",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "艳色天下重",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "西施宁久微",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "朝为越溪女",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "暮作吴宫妃",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "贱日岂殊众",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "贵来方悟稀",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "邀人傅脂粉",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "不自著罗衣",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君宠益娇态",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君怜无是非",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "当时浣纱伴",
+      "title": "西施咏",
+      "lexicon_hits": [
+        "浣纱"
+      ],
+      "prefilter_pass": false
+    },
+    {
+      "text": "莫得同车归",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "持谢邻家子",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "效颦安可希",
+      "title": "西施咏",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "下马饮君酒",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "问君何所之",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "君言不得意",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "归卧南山陲",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "但去莫复问",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    },
+    {
+      "text": "白云无尽时",
+      "title": "送别",
+      "lexicon_hits": [],
+      "prefilter_pass": true
+    }
+  ]
+}

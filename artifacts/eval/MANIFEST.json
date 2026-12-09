@@ -1,0 +1,271 @@
+{
+  "builder": "miniagent.eval.build_eval_sets",
+  "builder_version": "1.0.0",
+  "seed": 20261101,
+  "task2_seed": 20261102,
+  "eval_format_version": "1.0",
+  "deterministic": true,
+  "notes": [
+    "本文件不含时间戳，因此同输入 + 同 seed 必然同哈希。",
+    "idx 为稳定合成 idx（0..N-1），与官方 test 的 idx 无关，禁止混用（§5.2 step 8）。",
+    "FROZEN_CONFIGS.json 本体**不在**本目录（冻结时点生成）；评测器在它缺失时必须拒绝访问 locked / 官方 125。",
+    "情感干扰项排除规则：substring_of_emotion（同一 emotion 串的其它二元组以及任何出现在 emotion 串里的短标签都不得进干扰项）。"
+  ],
+  "inputs": {
+    "data/test_task1.json": {
+      "bytes": 239595,
+      "sha256": "9eefdbf905443b341c1bc4ed1ed3c48a82b425678c8c3a8bc09d29e89b604636"
+    },
+    "data/test_task2.json": {
+      "bytes": 12360,
+      "sha256": "2f364ed428e3c7f68028676db850ae5adc6174c22d94f441c9e2ae120064bf3f"
+    },
+    "data/train_task1.json": {
+      "bytes": 192192,
+      "sha256": "656630f1da9eaadd963ef21e21504834a45f1060ac284c19f905d93911e8dcaf"
+    },
+    "data/train_task2.json": {
+      "bytes": 7500,
+      "sha256": "36cac48ac383425ce404d02b2c52271b1e82fcffaa84ba2946eafe3b074cbfb4"
+    },
+    "vendor/p1/artifacts/align_task1.json": {
+      "bytes": 727440,
+      "sha256": "090597b7788f3b45528a22a5e713aa9023967b7898cf3d0aa24ee0f726ebbc4e"
+    },
+    "vendor/p1/artifacts/dev_task1.json": {
+      "bytes": 36483,
+      "sha256": "58f1c3a0f9f3871fc4863f2e9c4fcedc1279071f872e3d26da6a0665241eecaa"
+    },
+    "vendor/p1/artifacts/dev_task2.json": {
+      "bytes": 55308,
+      "sha256": "aaea3ba8c366a4c6097577ca8d30ab1f2eef8db5699296f5e6f95c2f951fccda"
+    },
+    "vendor/p1/configs/emotion_short_labels.json": {
+      "bytes": 2026,
+      "sha256": "4a213482955953f5b4b6000ca10695018f81c3ff07aa69a23c2c648f46fe9e8c"
+    },
+    "vendor/p1/configs/fewshot_task1.json": {
+      "bytes": 14039,
+      "sha256": "108693273109a405d7c6165af3cc8777914e98de05f8d951a13966622f5420c6"
+    },
+    "vendor/p1/configs/task2_negatives_curated.json": {
+      "bytes": 7731,
+      "sha256": "5ee17589a5022cb58f17e5e7f632b9e5193b76d4097519605ffd760e9e7fc6bd"
+    }
+  },
+  "referenced_gold": {
+    "note": "官方 task2 金标文件**不是构建输入**（构建器不读它们），这里只记录路径引用；读取一律经 miniagent.eval.gold 的 accessor。",
+    "files": [
+      "vendor/p1/artifacts/task2_labels.json",
+      "vendor/p1/artifacts/task2_answer_refs.json"
+    ]
+  },
+  "outputs": {
+    "eval_task1_testlike.json": {
+      "bytes": 241340,
+      "sha256": "4d959c0d9bf3fd6c058bc8f457a81c2cd88141a1a7a404541e564f4c854abaf9",
+      "canonical_sha256": "fa0f5002"
+    },
+    "eval_task1_p1dev.json": {
+      "bytes": 36953,
+      "sha256": "123fe77ed6de0adcbd54f6b7741af988a95b4eac8b1c92f7ffe039ecab641b14",
+      "canonical_sha256": "ddd8ee3b"
+    },
+    "eval_task2_p1dev.json": {
+      "bytes": 4010,
+      "sha256": "0121634541baf031aed17910c81449b55adde69f218f2a14bad9bf1e83d8e180",
+      "canonical_sha256": "6267be38"
+    },
+    "eval_task2_dev100.json": {
+      "bytes": 21223,
+      "sha256": "ea27955a5505f18e4e339f05a09a220aa8b253f50d1243f53a57722089814622",
+      "canonical_sha256": "5b1744f1"
+    },
+    "task2_official_125.json": {
+      "bytes": 13960,
+      "sha256": "5d789e1cace3e97256522ded24bda8ccb857c9b2e357d276e78ce10c5a17c4a1",
+      "canonical_sha256": "0563bf6e"
+    },
+    "distribution_report.json": {
+      "bytes": 13429,
+      "sha256": "c2d84c3d7ce213a3615ec5e5f42c10f2ed1e2f9c99a4405612a1bcba109bc1d0",
+      "canonical_sha256": "dc3e7140"
+    },
+    "FROZEN_CONFIGS.schema.json": {
+      "bytes": 3511,
+      "sha256": "9bd6a64f1e9512c3f002187b9ae393d2e2388ddd32fada69cf5816e89ca9f3eb",
+      "canonical_sha256": "4f12d790"
+    },
+    "distribution_report.md": {
+      "bytes": 9040,
+      "sha256": "933392f6a38e8b31cc5a4d3bd6f233c45f19aff3a6302054971d696c685f0c4b"
+    },
+    "LOCKED.sha256": {
+      "bytes": 66,
+      "sha256": "7fad4507d0c3dfe175deb5ff7927710e8bc5818634d67c477afaf4a3078157da",
+      "content": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634"
+    }
+  },
+  "eval_sets": {
+    "eval_task1_testlike": {
+      "file": "eval_task1_testlike.json",
+      "n_records": 149,
+      "splits": {
+        "dev": 45,
+        "locked": 104
+      }
+    },
+    "eval_task1_p1dev": {
+      "file": "eval_task1_p1dev.json",
+      "n_records": 31,
+      "splits": {
+        "all": 31
+      }
+    },
+    "eval_task2_p1dev": {
+      "file": "eval_task2_p1dev.json",
+      "n_records": 20,
+      "splits": {
+        "all": 20
+      }
+    },
+    "eval_task2_dev100": {
+      "file": "eval_task2_dev100.json",
+      "n_records": 100,
+      "splits": {
+        "all": 100
+      }
+    },
+    "task2_official_125": {
+      "file": "task2_official_125.json",
+      "n_records": 125,
+      "splits": {
+        "all": 125
+      }
+    }
+  },
+  "build_stats": {
+    "n_candidates_total": 164,
+    "n_records": 149,
+    "n_drops": 15,
+    "drops_by_reason": {
+      "empty_emotion": 1,
+      "empty_keywords": 2,
+      "fewshot_title_excluded": 5,
+      "no_short_label": 7
+    },
+    "test_distributions": {
+      "clause_per_sent": {
+        "1": 195,
+        "2": 383,
+        "3": 76,
+        "4": 10,
+        "5": 1
+      },
+      "words_per_poem": {
+        "2": 21,
+        "3": 306
+      },
+      "sents_per_poem": {
+        "2": 316,
+        "3": 11
+      }
+    },
+    "short_pool_size": 75,
+    "excluded_ambiguity_labels_total": 0
+  },
+  "drops": [
+    {
+      "title": "奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制",
+      "train_idx": 1,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "九月九日忆山东兄弟",
+      "train_idx": 17,
+      "reason": "fewshot_title_excluded",
+      "detail": "few-shot 范例与评测重叠"
+    },
+    {
+      "title": "早发白帝城",
+      "train_idx": 26,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "芙蓉楼送辛渐",
+      "train_idx": 30,
+      "reason": "fewshot_title_excluded",
+      "detail": "few-shot 范例与评测重叠"
+    },
+    {
+      "title": "赠孟浩然",
+      "train_idx": 53,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "新嫁娘词三首",
+      "train_idx": 62,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "登鹳雀楼",
+      "train_idx": 64,
+      "reason": "fewshot_title_excluded",
+      "detail": "few-shot 范例与评测重叠"
+    },
+    {
+      "title": "竹里馆",
+      "train_idx": 66,
+      "reason": "fewshot_title_excluded",
+      "detail": "few-shot 范例与评测重叠"
+    },
+    {
+      "title": "鹿柴",
+      "train_idx": 68,
+      "reason": "empty_emotion",
+      "detail": "emotion 为空"
+    },
+    {
+      "title": "减字木兰花·竞渡",
+      "train_idx": 71,
+      "reason": "fewshot_title_excluded",
+      "detail": "few-shot 范例与评测重叠"
+    },
+    {
+      "title": "浪淘沙令·伊吕两衰翁",
+      "train_idx": 82,
+      "reason": "empty_keywords",
+      "detail": "keywords 为空"
+    },
+    {
+      "title": "渔家傲·花底忽闻敲两桨",
+      "train_idx": 88,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "玉楼春·桃溪不作从容住",
+      "train_idx": 92,
+      "reason": "empty_keywords",
+      "detail": "keywords 为空"
+    },
+    {
+      "title": "长命女·春日宴",
+      "train_idx": 153,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    },
+    {
+      "title": "渭川田家",
+      "train_idx": 160,
+      "reason": "no_short_label",
+      "detail": "gold_short_label 返回 None"
+    }
+  ],
+  "locked_sha256": "0ab42eed3b0a0b73ac4c165f625e7e53d17f00cdcb6fa4169f2fd6d00905e634",
+  "gates_all_pass": true
+}

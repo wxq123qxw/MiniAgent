@@ -1,0 +1,812 @@
+{
+  "eval_set": "eval_task2_dev100",
+  "task": "task2",
+  "version": "1.0",
+  "seed": 20261102,
+  "splits": {
+    "all": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ]
+  },
+  "records": [
+    {
+      "idx": 0,
+      "que": "北斗七星高，哥舒夜带刀。",
+      "flag": 1,
+      "answer": "哥舒：指哥舒翰，是唐玄宗的大将，突厥族哥舒部的后裔。哥舒是以部落名称作为姓氏。《全唐诗》题下注：“天宝中，哥舒翰为安西节度使，控地数千里，甚著威令，故西鄙人歌此。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 1,
+      "que": "欲得周郎顾，时时误拂弦。",
+      "flag": 1,
+      "answer": "周郎：指三国时吴将周瑜。他二十四岁为大将，时人称其为“周郎”。他精通音乐，听人奏错曲时，即使喝得半醉，也会转过头看一下奏者。当时人称：“曲有误，周郎顾。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 2,
+      "que": "一声何满子，双泪落君前。",
+      "flag": 1,
+      "answer": "何满子：唐教坊曲名。《乐府诗集》载白居易语：“何满子，开元中沧州歌者，临刑进此曲以赎死，竞不得免。”《何满子》曲调悲绝，白居易《何满子》诗中说它“一曲四词歌八叠，从头便是断肠声。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 3,
+      "que": "莫买沃洲山，时人已知处。",
+      "flag": 1,
+      "answer": "沃洲山：在浙江省新昌县东，相传为晋代高僧支遁放鹤养马处，有放鹤峰，养马坡，道家列为第十二洞天福地。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 4,
+      "que": "昨夜风开露井桃，未央前殿月轮高。",
+      "flag": 1,
+      "answer": "未央：即未央宫​，汉宫殿名，汉高祖刘邦​所建。也指唐宫。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 5,
+      "que": "遥知兄弟登高处，遍插茱萸少一人。",
+      "flag": 1,
+      "answer": "茱萸（zhūyú）：是指吴茱萸。为芸香科植物吴茱萸的近成熟果实。《本草纲目》吴茱萸【集解】苏颂引周处《风土记》云：“俗尚九月九日谓之上九，茱萸到此日气烈熟色赤，可折其房以插头，云辟恶气御冬。”又《续齐谐记》云：“汝南桓景随费长房学道，长房谓曰：‘九月九日，汝家有灾厄，宜令急去，各作绛囊盛茱萸以系臂上，登高饮菊花酒，此祸可消。’景如其言，举家登高山，夕还，见鸡犬牛羊一时暴死。长房闻之曰：‘此代之矣。’故人至此日，登高饮酒，戴茱萸囊，由此尔。”由此可见，王维诗中的茱萸，当是指吴茱萸。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 6,
+      "que": "朝辞白帝彩云间，千里江陵一日还。",
+      "flag": 1,
+      "answer": "白帝城：故址在今重庆市奉节县白帝山上。杨齐贤注：“白帝城，公孙述所筑。初，公孙述至鱼复，有白龙出井中，自以承汉土运，故称白帝，改鱼复为白帝城。”王琦注：“白帝城，在夔州奉节县，与巫山相近。所谓彩云，正指巫山之云也。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 7,
+      "que": "回乐烽前沙似雪，受降城外月如霜。",
+      "flag": 1,
+      "answer": "受降城：唐初名将张仁愿​为了防御突厥，在黄河以北筑受降城，分东、中、西三城，都在今内蒙古自治区境内。另有一种说法是：公元646年（贞观二十年），唐太宗亲临灵州接受突厥一部的投降，“受降城”之名即由此而来。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 8,
+      "que": "乘兴南游不戒严，九重谁省谏书函。",
+      "flag": 1,
+      "answer": "乘兴句：《晋书·舆服志》：“凡车驾亲戎，中外戒严。”此言不戒严，意谓炀帝骄横无忌，毫无戒备。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 9,
+      "que": "瑶池阿母绮窗开，黄竹歌声动地哀。",
+      "flag": 1,
+      "answer": "瑶池阿母：《穆天子传》卷三：“天子宾于西王母，天子觞西王母于瑶池之上。西王母为天子谣曰：‘白云在天，山陵自出。道里悠远，山川间之。将子无死，尚能复来。’天子答之曰：‘予归东土，和治诸夏。万民平均，吾顾见汝。比及三年，将复而野。’”《武帝内传》称王母为“玄都阿母”。；黄竹歌声：《穆天子传》卷五：“日中大寒，北风雨雪，有冻人。天子作诗三章以哀民。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 10,
+      "que": "八骏日行三万里，穆王何事不重来。",
+      "flag": 1,
+      "answer": "穆王：西周人，姓姬名满，传说他曾周游天下。；八骏：传说周穆王有八匹骏马，可日行三万里。《列子》、《穆天子传》等记载不一。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 11,
+      "que": "何当共剪西窗烛，却话巴山夜雨时。",
+      "flag": 1,
+      "answer": "剪西窗烛：剪烛，剪去燃焦的烛芯，使灯光明亮。这里形容深夜秉烛长谈。“西窗话雨”“西窗剪烛”用作成语，所指也不限于夫妇，有时也用以写朋友间的思念之情。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 12,
+      "que": "休问梁园旧宾客，茂陵秋雨病相如。",
+      "flag": 1,
+      "answer": "梁园：梁孝王在梁地大兴土木，以睢阳为中心，根据自然景色，修建了一个很大的花园，称东苑，也叫菟园，后人称为梁园。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 13,
+      "que": "无端嫁得金龟婿，辜负香衾事早朝。",
+      "flag": 1,
+      "answer": "金龟婿：佩带金龟（即作官）的丈夫。《新唐书·车服志》：“天授二年，改佩鱼皆为龟，其后三品以上龟袋饰以金。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 14,
+      "que": "岐王宅里寻常见，崔九堂前几度闻。",
+      "flag": 1,
+      "answer": "岐王：唐玄宗李隆基的弟弟李隆范（后改名李范），以好学爱才著称，雅善音律。；崔九：崔涤，在兄弟中排行第九，中书令崔湜的弟弟。玄宗时，曾任殿中监，出入禁中，得玄宗宠幸。崔姓，是当时一家大姓，以此表明李龟年原来受赏识。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 15,
+      "que": "日暮东风怨啼鸟，落花犹似坠楼人。",
+      "flag": 1,
+      "answer": "坠楼人：指石崇爱妾绿珠，为石崇坠楼而死。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 16,
+      "que": "繁华事散逐香尘，流水无情草自春。",
+      "flag": 1,
+      "answer": "香尘：石崇为教练家中舞妓步法，以沉香屑铺象牙床上，使她们践踏，无迹者赐以珍珠。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 17,
+      "que": "二十四桥明月夜，玉人何处教吹箫？",
+      "flag": 1,
+      "answer": "二十四桥：一说为二十四座桥。北宋沈括《梦溪笔谈·补笔谈》卷三中对每座桥的方位和名称一一做了记载。一说有一座桥名叫二十四桥，清李斗《扬州画舫录》卷十五：“廿四桥即吴家砖桥，一名红药桥，在熙春台后，……扬州鼓吹词序云，是桥因古二十四美人吹箫于此，故名。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 18,
+      "que": "落魄江湖载酒行，楚腰纤细掌中轻。",
+      "flag": 1,
+      "answer": "掌中轻：汉成帝皇后赵飞燕“体轻，能为掌上舞”（《飞燕外传》）。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 19,
+      "que": "东风不与周郎便，铜雀春深锁二乔。",
+      "flag": 1,
+      "answer": "周郎：指周瑜，字公瑾，年轻时即有才名，人呼周郎。后任吴军大都督，曾参与赤壁之战并为此战役中的主要人物。；二乔：东吴乔公的两个女儿，一嫁前国主孙策（孙权兄），称大乔，一嫁军事统帅周瑜，称小乔，合称“二乔”。；铜雀：即铜雀台，曹操在今河北省临漳县建造的一座楼台，楼顶里有大铜雀，台上住姬妾歌妓，是曹操暮年行乐处。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 20,
+      "que": "安禅制毒龙",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 21,
+      "que": "车走雷声语未通",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 22,
+      "que": "欲投人处宿",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 23,
+      "que": "谩暗涩铜华尘土",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 24,
+      "que": "野蔬充膳甘长藿",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 25,
+      "que": "谷雨才耕遍",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 26,
+      "que": "随意春芳歇",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 27,
+      "que": "欲共柳花低诉",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 28,
+      "que": "月斜楼上五更钟",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 29,
+      "que": "何处是归程",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 30,
+      "que": "客心洗流水",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 31,
+      "que": "点点行行泪痕满",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 32,
+      "que": "此地一为别",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 33,
+      "que": "开帷月初吐",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 34,
+      "que": "几回沙际归路",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 35,
+      "que": "洞房昨夜停红烛",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 36,
+      "que": "挥手自兹去",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 37,
+      "que": "思随流水去茫茫",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 38,
+      "que": "林昏瘴不开",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 39,
+      "que": "扫尽浮云风不定",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 40,
+      "que": "今宵露宿何妨",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 41,
+      "que": "为谁频断续",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 42,
+      "que": "泪湿罗巾梦不成",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 43,
+      "que": "修竹栽教满",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 44,
+      "que": "处处黄芦草",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 45,
+      "que": "随分家常饭",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 46,
+      "que": "今日江城春已半",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 47,
+      "que": "流水如有意",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 48,
+      "que": "飞去不知何处",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 49,
+      "que": "吹皱一池春水",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 50,
+      "que": "泥他沽酒拔金钗",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 51,
+      "que": "梦为远别啼难唤",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 52,
+      "que": "百草千花寒食路",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 53,
+      "que": "为我一挥手",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 54,
+      "que": "不知何处吹芦管",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 55,
+      "que": "贱日岂殊众",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 56,
+      "que": "出塞入塞寒",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 57,
+      "que": "双袖龙钟泪不干",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 58,
+      "que": "襄阳好风日",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 59,
+      "que": "斑骓只系垂杨岸",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 60,
+      "que": "落日解鞍芳草岸",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 61,
+      "que": "尚想旧情怜婢仆",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 62,
+      "que": "我行殊未已",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 63,
+      "que": "曾是寂寥金烬暗",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 64,
+      "que": "知是沙鸥来宿",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 65,
+      "que": "桃李阴阴柳絮飞",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 66,
+      "que": "穷巷牛羊归",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 67,
+      "que": "桃花流水鳜鱼肥",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 68,
+      "que": "冉冉几盈虚",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 69,
+      "que": "澄澄变今古",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 70,
+      "que": "贵来方悟稀",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 71,
+      "que": "静夜四无邻",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 72,
+      "que": "娉娉袅袅十三余",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 73,
+      "que": "树若有情时",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 74,
+      "que": "也曾因梦送钱财",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 75,
+      "que": "万里送行舟",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 76,
+      "que": "难剪离愁千缕",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 77,
+      "que": "正思妇无眠",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 78,
+      "que": "今日俸钱过十万",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 79,
+      "que": "一片冰心在玉壶",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 80,
+      "que": "风正一帆悬",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 81,
+      "que": "办竹几、蒲团茗碗",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 82,
+      "que": "留我花间住",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 83,
+      "que": "与谁同度可怜春",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 84,
+      "que": "风烟望五津",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 85,
+      "que": "黄昏独倚朱阑",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 86,
+      "que": "同穴窅冥何所望",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 87,
+      "que": "未放扁舟夜渡",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 88,
+      "que": "数里入云峰",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 89,
+      "que": "故园目断伤心切",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 90,
+      "que": "怅卧新春白袷衣",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 91,
+      "que": "洞门高阁霭馀辉",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 92,
+      "que": "渡头馀落日",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 93,
+      "que": "看看尝面收新茧",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 94,
+      "que": "永结无情游",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 95,
+      "que": "莫得同车归",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 96,
+      "que": "怅望关河空吊影",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 97,
+      "que": "多情却似总无情",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 98,
+      "que": "月露谁教桂叶香",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 99,
+      "que": "放起鳞鳞细浪",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    }
+  ]
+}

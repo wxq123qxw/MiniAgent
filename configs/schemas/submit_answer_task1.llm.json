@@ -1,0 +1,22 @@
+{
+  "name": "submit_answer",
+  "description": "提交 task1 最终答案（终端工具，提交后立即结束）。idx 整数；ans_qa_words/ans_qa_sents 为 问句→释义 映射；choose_id 为 A/B/C/D。例：{\"idx\":0,\"ans_qa_words\":{\"问\":\"释\"},\"ans_qa_sents\":{\"问\":\"释\"},\"choose_id\":\"A\"}",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "idx": {"type": "integer", "description": "题目编号"},
+      "ans_qa_words": {
+        "type": "object",
+        "description": "字词问句→释义；键必须与本题 qa_words 逐字一致",
+        "additionalProperties": {"type": "string"}
+      },
+      "ans_qa_sents": {
+        "type": "object",
+        "description": "诗句问句→释义；键必须与本题 qa_sents 逐字一致",
+        "additionalProperties": {"type": "string"}
+      },
+      "choose_id": {"type": "string", "enum": ["A", "B", "C", "D"], "description": "情感选项字母"}
+    },
+    "required": ["idx", "ans_qa_words", "ans_qa_sents", "choose_id"]
+  }
+}

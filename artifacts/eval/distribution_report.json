@@ -1,0 +1,581 @@
+{
+  "built": {
+    "n_poems": 149,
+    "n_qa_words": 428,
+    "n_qa_sents": 301,
+    "words_per_poem": 2.8725,
+    "sents_per_poem": 2.0201,
+    "mean_sent_len": 11.5349,
+    "verbatim_rate": 1.0,
+    "punct_rate": 0.6877,
+    "trailing_punct_rate": 0.4252,
+    "clause_dist": {
+      "1": 102,
+      "2": 166,
+      "3": 30,
+      "4": 3
+    },
+    "clause_dist_pct": {
+      "1": 0.3389,
+      "2": 0.5515,
+      "3": 0.0997,
+      "4": 0.01
+    },
+    "option_len_mean": 2.0,
+    "option_len_max": 2,
+    "option_len_dist": {
+      "2": 596
+    },
+    "letter_dist": {
+      "A": 38,
+      "B": 37,
+      "C": 37,
+      "D": 37
+    },
+    "letter_pct": {
+      "A": 0.255,
+      "B": 0.2483,
+      "C": 0.2483,
+      "D": 0.2483
+    },
+    "align_fallback_rate": 0.0201,
+    "gold_uniquely_longest": 0,
+    "trailing_char_dist": {
+      "<none>": 173,
+      "。": 118,
+      "！": 2,
+      "？": 8
+    },
+    "internal_dot_rate": 0.1462,
+    "internal_comma_rate": 0.5914
+  },
+  "test": {
+    "n_poems": 327,
+    "n_qa_sents": 665,
+    "words_per_poem": 2.9358,
+    "sents_per_poem": 2.0336,
+    "mean_sent_len": 11.803,
+    "verbatim_rate": 0.9925,
+    "punct_rate": 0.7098,
+    "trailing_punct_rate": 0.4406,
+    "clause_dist": {
+      "1": 195,
+      "2": 383,
+      "3": 76,
+      "4": 10,
+      "5": 1
+    },
+    "clause_dist_pct": {
+      "1": 0.2932,
+      "2": 0.5759,
+      "3": 0.1143,
+      "4": 0.015,
+      "5": 0.0015
+    },
+    "option_len_mean": 3.6292,
+    "option_len_max": 10,
+    "option_len_dist": {
+      "10": 1,
+      "2": 569,
+      "3": 1,
+      "4": 351,
+      "5": 245,
+      "6": 67,
+      "7": 39,
+      "8": 23,
+      "9": 12
+    },
+    "trailing_char_dist": {
+      "<none>": 372,
+      "。": 274,
+      "！": 6,
+      "？": 13
+    },
+    "internal_dot_rate": 0.0556,
+    "internal_comma_rate": 0.6692
+  },
+  "clause_chi2": 3.9803,
+  "clause_chi2_crit": 9.488,
+  "clause_max_dev_pp": 4.57,
+  "clause_rows": [
+    {
+      "clause_count": 1,
+      "built": 102,
+      "built_pct": 0.3389,
+      "test": 195,
+      "test_pct": 0.2932
+    },
+    {
+      "clause_count": 2,
+      "built": 166,
+      "built_pct": 0.5515,
+      "test": 383,
+      "test_pct": 0.5759
+    },
+    {
+      "clause_count": 3,
+      "built": 30,
+      "built_pct": 0.0997,
+      "test": 76,
+      "test_pct": 0.1143
+    },
+    {
+      "clause_count": 4,
+      "built": 3,
+      "built_pct": 0.01,
+      "test": 10,
+      "test_pct": 0.015
+    },
+    {
+      "clause_count": 5,
+      "built": 0,
+      "built_pct": 0.0,
+      "test": 1,
+      "test_pct": 0.0015
+    }
+  ],
+  "gates": [
+    {
+      "gate": "qa_words/首",
+      "target": "2.94 ± 0.3",
+      "built": 2.8725,
+      "reference": 2.9358,
+      "pass": true
+    },
+    {
+      "gate": "qa_sents/首",
+      "target": "2.03 ± 0.3",
+      "built": 2.0201,
+      "reference": 2.0336,
+      "pass": true
+    },
+    {
+      "gate": "qa_sents 平均长度",
+      "target": "11.8 ± 2.0",
+      "built": 11.5349,
+      "reference": 11.803,
+      "pass": true
+    },
+    {
+      "gate": "qa_sents 逐字命中率",
+      "target": "≥ 95%（test 99.25%）",
+      "built": 1.0,
+      "reference": 0.9925,
+      "pass": true
+    },
+    {
+      "gate": "qa_sents 含标点比例",
+      "target": "test 70.98% ± 10pp",
+      "built": 0.6877,
+      "reference": 0.7098,
+      "pass": true
+    },
+    {
+      "gate": "qa_sents 结尾带标点比例（对齐 test 口径）",
+      "target": "test 44.06%",
+      "built": 0.4252,
+      "reference": 0.4406,
+      "pass": true
+    },
+    {
+      "gate": "子句数分布（卡方 p>0.05 或最大偏差 <8pp）",
+      "target": "chi2 ≤ 9.488（df=4）",
+      "built": 3.9803,
+      "reference": 4.569999999999997,
+      "pass": true
+    },
+    {
+      "gate": "选项长度均值",
+      "target": "≤ 5",
+      "built": 2.0,
+      "reference": 3.6292,
+      "pass": true
+    },
+    {
+      "gate": "选项长度上限",
+      "target": "≤ 10",
+      "built": 2,
+      "reference": 10,
+      "pass": true
+    },
+    {
+      "gate": "金标为唯一最长选项的记录数",
+      "target": "= 0",
+      "built": 0,
+      "reference": 0,
+      "pass": true
+    },
+    {
+      "gate": "金标字母分布（各 25% ± 3%）",
+      "target": "A/B/C/D 各 25%±3%",
+      "built": {
+        "A": 0.255,
+        "B": 0.2483,
+        "C": 0.2483,
+        "D": 0.2483
+      },
+      "reference": 0.25,
+      "pass": true
+    },
+    {
+      "gate": "align_fallback 比例",
+      "target": "< 10%",
+      "built": 0.0201,
+      "reference": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "语义歧义（机械口径：干扰项不得是 emotion 串的子串）",
+      "target": "歧义率 ≤ 3%",
+      "built": 0.0,
+      "reference": 0.0,
+      "pass": true
+    }
+  ],
+  "all_gates_pass": true,
+  "n_drops": 15,
+  "drops_by_reason": {
+    "empty_emotion": 1,
+    "empty_keywords": 2,
+    "fewshot_title_excluded": 5,
+    "no_short_label": 7
+  },
+  "meta": {
+    "eval_set": "eval_task1_testlike",
+    "builder": "miniagent.eval.build_eval_sets",
+    "builder_version": "1.0.0",
+    "seed": 20261101
+  },
+  "ambiguity_sample": [
+    {
+      "title": "奉和中书舍人贾至早朝大明宫",
+      "gold_emotion": "渴望繁荣与美好生活的心情",
+      "choose": {
+        "A": "渴望",
+        "B": "离愁",
+        "C": "凄凉",
+        "D": "恬淡"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "无题·重帏深下莫愁堂",
+      "gold_emotion": "惆怅、孤独、无奈、痴情",
+      "choose": {
+        "A": "惆怅",
+        "B": "欢快",
+        "C": "相思",
+        "D": "惜别"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "登金陵凤凰台",
+      "gold_emotion": "怀古伤今，感慨历史的变迁与个人的孤独",
+      "choose": {
+        "A": "怀古",
+        "B": "悲悯",
+        "C": "失落",
+        "D": "伤感"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "遣悲怀三首·其三",
+      "gold_emotion": "深沉悲哀、无奈、思念",
+      "choose": {
+        "A": "深沉",
+        "B": "惜别",
+        "C": "怀古",
+        "D": "怀旧"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "凉州词",
+      "gold_emotion": "豪情壮志与对战争的无奈",
+      "choose": {
+        "A": "壮志",
+        "B": "相思",
+        "C": "疲惫",
+        "D": "空灵"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "嫦娥",
+      "gold_emotion": "感伤、孤独、悔恨",
+      "choose": {
+        "A": "感伤",
+        "B": "惆怅",
+        "C": "迷惘",
+        "D": "深沉"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "春宫曲",
+      "gold_emotion": "怨恨与无奈",
+      "choose": {
+        "A": "怨恨",
+        "B": "热爱",
+        "C": "悲凉",
+        "D": "迷惘"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "赠别二首·其一",
+      "gold_emotion": "惜别与赞美",
+      "choose": {
+        "A": "惜别",
+        "B": "喜悦",
+        "C": "悲壮",
+        "D": "豪迈"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "金谷园",
+      "gold_emotion": "惆怅、哀伤、怀旧",
+      "choose": {
+        "A": "惆怅",
+        "B": "怀念",
+        "C": "苍凉",
+        "D": "疲惫"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "听蜀僧濬弹琴",
+      "gold_emotion": "对故乡的眷恋与对知音的感慨",
+      "choose": {
+        "A": "感慨",
+        "B": "欢快",
+        "C": "渴望",
+        "D": "迷惘"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "山居秋暝",
+      "gold_emotion": "满足、恬静、悠然自得",
+      "choose": {
+        "A": "恬静",
+        "B": "宁静",
+        "C": "清冷",
+        "D": "感伤"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "渡荆门送别",
+      "gold_emotion": "思乡与离别的情感交织，表现出对故乡的深切眷恋和对未来旅途的期待。",
+      "choose": {
+        "A": "思乡",
+        "B": "忧伤",
+        "C": "疲惫",
+        "D": "凌厉"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "赋得古原草送别",
+      "gold_emotion": "依依惜别，感伤离愁",
+      "choose": {
+        "A": "惜别",
+        "B": "哀怨",
+        "C": "惋惜",
+        "D": "讽刺"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "送杜少府之任蜀州",
+      "gold_emotion": "离别的伤感与对友情的珍视",
+      "choose": {
+        "A": "离别",
+        "B": "思念",
+        "C": "向往",
+        "D": "热闹"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "送别",
+      "gold_emotion": "离别，思念，期盼重聚",
+      "choose": {
+        "A": "离别",
+        "B": "壮志",
+        "C": "愤怒",
+        "D": "期待"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "六丑·蔷薇谢后作",
+      "gold_emotion": "惜春、离愁、怀念",
+      "choose": {
+        "A": "离愁",
+        "B": "决绝",
+        "C": "欢快",
+        "D": "清冷"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "夜游宫·叶下斜阳照水",
+      "gold_emotion": "相思、忧伤、孤独、怀念",
+      "choose": {
+        "A": "相思",
+        "B": "闲适",
+        "C": "疏狂",
+        "D": "缠绵"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "桂枝香·金陵怀古",
+      "gold_emotion": "忧伤与怀念",
+      "choose": {
+        "A": "忧伤",
+        "B": "惊惧",
+        "C": "悲悯",
+        "D": "惋惜"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "清平乐·春归何处",
+      "gold_emotion": "对春天的惋惜与思念，表达了对美好时光的热爱与追求。",
+      "choose": {
+        "A": "惋惜",
+        "B": "恬静",
+        "C": "悲凉",
+        "D": "自豪"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "渔家傲·秋思",
+      "gold_emotion": "思乡与悲凉",
+      "choose": {
+        "A": "思乡",
+        "B": "热闹",
+        "C": "慷慨",
+        "D": "忙碌"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "瑞龙吟·大石春景",
+      "gold_emotion": "伤感、思念、怀旧、愁苦",
+      "choose": {
+        "A": "伤感",
+        "B": "柔和",
+        "C": "悲凉",
+        "D": "孤独"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "满庭芳·夏日溧水无想山作",
+      "gold_emotion": "愁苦寂寞，羁旅之哀，渴望解脱",
+      "choose": {
+        "A": "愁苦",
+        "B": "激昂",
+        "C": "苍茫",
+        "D": "忙碌"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "蝶恋花·秋思",
+      "gold_emotion": "愁苦、思念、难舍",
+      "choose": {
+        "A": "愁苦",
+        "B": "惆怅",
+        "C": "深沉",
+        "D": "怀古"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "踏莎行·候馆梅残",
+      "gold_emotion": "思念与离愁",
+      "choose": {
+        "A": "思念",
+        "B": "惆怅",
+        "C": "激昂",
+        "D": "恬淡"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "雨霖铃·寒蝉凄切",
+      "gold_emotion": "思念与悲凉",
+      "choose": {
+        "A": "思念",
+        "B": "寂寞",
+        "C": "柔和",
+        "D": "失落"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "卜算子·不是爱风尘",
+      "gold_emotion": "对命运的无奈与对自由的渴望",
+      "choose": {
+        "A": "无奈",
+        "B": "疲惫",
+        "C": "恬淡",
+        "D": "孤高"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "忆秦娥·与君别",
+      "gold_emotion": "思念、惆怅、哀伤",
+      "choose": {
+        "A": "思念",
+        "B": "充实",
+        "C": "无奈",
+        "D": "凄凉"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "昭君怨·赋松上鸥",
+      "gold_emotion": "对自由生活的向往与对官场的厌倦",
+      "choose": {
+        "A": "向往",
+        "B": "愁苦",
+        "C": "相思",
+        "D": "清冷"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "江城子·示表侄刘国华",
+      "gold_emotion": "对闲适生活的向往与对名利的淡然，表达了内心的宁静与对世俗纷扰的反思。",
+      "choose": {
+        "A": "闲适",
+        "B": "苍茫",
+        "C": "孤独",
+        "D": "愁苦"
+      },
+      "choose_id": "A"
+    },
+    {
+      "title": "疏影·苔枝缀玉",
+      "gold_emotion": "对故土的思念与对美好事物的珍惜，流露出孤独与怀旧的深切感慨",
+      "choose": {
+        "A": "思念",
+        "B": "愁苦",
+        "C": "喜悦",
+        "D": "缠绵"
+      },
+      "choose_id": "A"
+    }
+  ]
+}

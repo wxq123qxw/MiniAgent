@@ -1,0 +1,246 @@
+{
+  "pred_file": "preds/lora_A/predictions.json",
+  "device": "cpu",
+  "split": "dev",
+  "sacrebleu_version": "2.6.0",
+  "aggregation_regression": [
+    {
+      "name": "CCL25 baseline Qwen2.5-7B zero-shot",
+      "taskB_recomputed": 0.5637,
+      "taskB_published": 0.564,
+      "total_recomputed": 0.6674,
+      "total_published": 0.667
+    },
+    {
+      "name": "CCL25 rank7 Qwen2.5-14B QLoRA",
+      "taskB_recomputed": 0.582,
+      "taskB_published": 0.582,
+      "total_recomputed": 0.7145,
+      "total_published": 0.7147
+    }
+  ],
+  "task1": {
+    "counts": {
+      "words": 76,
+      "sentences": 43,
+      "emotion": 31
+    },
+    "coverage": {
+      "n_predictions": 31,
+      "n_gold_records": 31,
+      "n_matched_records": 31
+    },
+    "bleu_words": 0.1989,
+    "bleu_sents": 0.1913,
+    "sim_words": 0.7311,
+    "sim_sents": 0.7126,
+    "emo_acc": 0.9355,
+    "word_score": 0.465,
+    "sent_score": 0.452,
+    "signatures": {
+      "bleu_words": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bleu_sents": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bert_words": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+      "bert_sents": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)"
+    },
+    "detail": {
+      "bertscore_words": {
+        "f1": 0.7311,
+        "precision": 0.7336,
+        "recall": 0.7355,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+        "n": 76
+      },
+      "bertscore_sents": {
+        "f1": 0.7126,
+        "precision": 0.7175,
+        "recall": 0.7089,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+        "n": 43
+      },
+      "emotion": {
+        "accuracy": 0.9355,
+        "macro_f1": 0.9354,
+        "per_class": {
+          "A": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "B": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333,
+            "support": 8
+          },
+          "C": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
+            "support": 8
+          },
+          "D": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333,
+            "support": 7
+          }
+        },
+        "confusion_matrix": {
+          "A": {
+            "A": 8
+          },
+          "B": {
+            "C": 1,
+            "B": 7
+          },
+          "C": {
+            "C": 7,
+            "D": 1
+          },
+          "D": {
+            "D": 7
+          }
+        },
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "total": 31
+      },
+      "word_key_token_f1": 0.4293,
+      "sentence_semantic_coverage": 0.394,
+      "rouge_words": {
+        "rouge1": 0.3329,
+        "rouge2": 0.1204,
+        "rougeL": 0.3284
+      },
+      "rouge_sents": {
+        "rouge1": 0.2594,
+        "rouge2": 0.1436,
+        "rougeL": 0.2594
+      },
+      "chrf_words": {
+        "score": 0.2017,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 76
+      },
+      "chrfpp_words": {
+        "score": 0.1842,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 76
+      },
+      "chrf_sents": {
+        "score": 0.168,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 43
+      },
+      "chrfpp_sents": {
+        "score": 0.1507,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 43
+      },
+      "ter_sents": {
+        "score": 0.9535,
+        "signature": "nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0",
+        "n": 43
+      }
+    },
+    "sensitivity": {
+      "bleu_words_jieba": {
+        "score": 0.1989,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:zh|smooth:exp|version:2.6.0",
+        "n": 76
+      },
+      "bleu_words_word_level": {
+        "score": 0.1346,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 76
+      },
+      "bleu_sents_word_level": {
+        "score": 0.1072,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 43
+      },
+      "sim_words_rescaled": 0.4056,
+      "sim_sents_rescaled": 0.3647
+    },
+    "Task1_score": 0.6175
+  },
+  "task2": {
+    "counts": {
+      "total": 20,
+      "answers_compared": 1,
+      "n_ref_from_annotation_proxy": 0
+    },
+    "coverage": {
+      "n_predictions": 20,
+      "n_gold_records": 20,
+      "n_matched_records": 20
+    },
+    "flag_acc": 0.85,
+    "flag_precision": 1.0,
+    "flag_recall": 0.25,
+    "flag_f1": 0.4,
+    "answer_bertscore": 0.8161,
+    "answer_bertscore_detail": {
+      "f1": 0.8161,
+      "precision": 0.9327,
+      "recall": 0.7254,
+      "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+      "n": 1
+    },
+    "flag_detail": {
+      "accuracy": 0.85,
+      "macro_f1": 0.6571,
+      "per_class": {
+        "0": {
+          "precision": 0.8421,
+          "recall": 1.0,
+          "f1": 0.9143,
+          "support": 16
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        }
+      },
+      "confusion_matrix": {
+        "0": {
+          "0": 16
+        },
+        "1": {
+          "0": 3,
+          "1": 1
+        }
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "total": 20
+    },
+    "Task2_score": 0.8331,
+    "trackB_flag_on_125": {
+      "n_all": 20,
+      "n_without_uncertain": 18,
+      "flag_acc_all": 0.1,
+      "flag_acc_without_uncertain": 0.1111
+    }
+  },
+  "summary": {
+    "Task1_score": 0.6175,
+    "word_score": 0.465,
+    "sent_score": 0.452,
+    "emo_acc": 0.9355,
+    "Task2_score": 0.8331,
+    "flag_acc": 0.85,
+    "answer_bertscore": 0.8161,
+    "Score_2task": 0.7253
+  }
+}

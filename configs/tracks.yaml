@@ -1,0 +1,81 @@
+# P2 两轨后端定义（方案 §7.3 / §20.1）
+# 凭证只从环境变量读；本文件不包含任何密钥。
+version: "1.0"
+
+tracks:
+  A:
+    name: vllm-qwen2.5-7b
+    base_url_env: P2_VLLM_BASE_URL
+    base_url_default: "http://127.0.0.1:8000/v1"
+    model_env: P2_VLLM_MODEL
+    model_default: qwen2.5-7b
+    api_key_env: P2_VLLM_API_KEY
+    api_key_default: "EMPTY"
+    supports_thinking: false
+    supports_strict_tools: false
+    max_context: 8192
+    max_output: 2048
+    concurrency: 16
+    connect_timeout_s: 10.0
+    read_timeout_s: 120.0
+    sampling:
+      temperature: 0.2
+      max_tokens: 512
+      seed: per-run
+      thinking: n/a
+    price: null
+    compliance: "主轨合规：开源 Qwen2.5-7B-Instruct（7.6B ≤10B）、无查询时检索、无向量库"
+    notes: "本地经 paramiko 隧道访问（scripts/tunnel.py）；服务由 scripts/serve_vllm.sh 起"
+
+  B:
+    name: deepseek-pro
+    base_url: "https://api.deepseek.com"
+    strict_base_url: "https://api.deepseek.com/beta"
+    model_default: deepseek-v4-pro
+    api_key_env: DEEPSEEK_API_KEY
+    supports_thinking: true
+    supports_strict_tools: true
+    max_context: 1000000
+    max_output: 384000
+    concurrency: 32
+    connect_timeout_s: 10.0
+    read_timeout_s: 300.0
+    sampling:
+      temperature: 0.0
+      max_tokens: 1024
+      thinking: disabled
+      seed: none
+    price:
+      unit: USD_per_1M_tokens
+      note: "方案 §7.3：默认一律按峰时价保守计价，并记录每次调用的 UTC 时间戳以便重算"
+      models:
+        deepseek-v4-pro: {input_miss: 1.32, input_hit: 0.044, output: 3.96}
+        deepseek-flash: {input_miss: 0.30, input_hit: 0.006, output: 1.20}
+    concurrency_limits_note: "账号级并发上限 flash 2500 / pro 500；本文件留足余量"
+    compliance: "副轨：闭源 DeepSeek，所有产物必须标注「不作为竞赛提交」"
+    notes: "deepseek-flash 只在消融 ABL_FLASH 使用；thinking 消融臂必须回传 reasoning_content"
+
+toolsets:
+  task1_trackA: configs/toolsets/task1_trackA.json
+  task2_trackA: configs/toolsets/task2_trackA.json
+  task1_trackB: configs/toolsets/task1_trackB.json
+  task2_trackB: configs/toolsets/task2_trackB.json
+
+schemas:
+  submit_answer_task1_llm: configs/schemas/submit_answer_task1.llm.json
+  submit_answer_task1_strict: configs/schemas/submit_answer_task1.strict.json
+  submit_answer_task2_llm: configs/schemas/submit_answer_task2.llm.json
+  submit_answer_task2_strict: configs/schemas/submit_answer_task2.strict.json
+  strict_usage_note: "两轨默认都用 LLM-facing dict 形态；strict 形态只在 ABL_STRICT_TOOLS 消融臂启用（否则两轨 tools 数组字节不同，破坏公平性前提）"
+
+memory:
+  experience_rules: configs/experience_rules.json
+  injected_roles: [solver_words, solver_sents, solver_emotion, solver_task2]
+  vector_memory: "主轨禁用；副轨仅 ABL_EXPERIENCE_MEMORY"
+
+retries:
+  attempts: 3
+  backoff: exp+jitter
+  retry_on: ["429", "5xx", "timeout", "connection"]
+  non_retryable: ["400", "401", "403"]
+  circuit_breaker: {consecutive_failures: 5, open_seconds: 60, half_open_probe: 1}

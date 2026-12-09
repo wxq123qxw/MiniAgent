@@ -1,0 +1,16 @@
+{
+  "name": "submit_answer",
+  "description": "提交 task2 最终答案（终端工具，提交后立即结束）。idx 整数；flag=0/1 表示该句是否含典故；flag=1 时 answer 以「典故名：」开头，flag=0 时 answer 为空串。例：{\"idx\":0,\"flag\":1,\"answer\":\"<典故名>：<释义>\"}",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "idx": {"type": "integer", "description": "题目编号"},
+      "flag": {"type": "integer", "enum": [0, 1], "description": "该句是否含典故"},
+      "answer": {
+        "type": "string",
+        "description": "典故释义；flag=1 时以「典故名：」开头，flag=0 时为空串"
+      }
+    },
+    "required": ["idx", "flag", "answer"]
+  }
+}

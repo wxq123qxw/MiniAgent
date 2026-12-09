@@ -1,0 +1,236 @@
+{
+  "pred_file": "preds/zero_shot/predictions.json",
+  "device": "cpu",
+  "sacrebleu_version": "2.6.0",
+  "aggregation_regression": [
+    {
+      "name": "CCL25 baseline Qwen2.5-7B zero-shot",
+      "taskB_recomputed": 0.5637,
+      "taskB_published": 0.564,
+      "total_recomputed": 0.6674,
+      "total_published": 0.667
+    },
+    {
+      "name": "CCL25 rank7 Qwen2.5-14B QLoRA",
+      "taskB_recomputed": 0.582,
+      "taskB_published": 0.582,
+      "total_recomputed": 0.7145,
+      "total_published": 0.7147
+    }
+  ],
+  "task1": {
+    "counts": {
+      "words": 76,
+      "sentences": 43,
+      "emotion": 31
+    },
+    "bleu_words": 0.0888,
+    "bleu_sents": 0.1315,
+    "sim_words": 0.6971,
+    "sim_sents": 0.741,
+    "emo_acc": 0.871,
+    "word_score": 0.393,
+    "sent_score": 0.4363,
+    "signatures": {
+      "bleu_words": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bleu_sents": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bert_words": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+      "bert_sents": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)"
+    },
+    "detail": {
+      "bertscore_words": {
+        "f1": 0.6971,
+        "precision": 0.6774,
+        "recall": 0.7273,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+        "n": 76
+      },
+      "bertscore_sents": {
+        "f1": 0.741,
+        "precision": 0.7288,
+        "recall": 0.755,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+        "n": 43
+      },
+      "emotion": {
+        "accuracy": 0.871,
+        "macro_f1": 0.8705,
+        "per_class": {
+          "A": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 8
+          },
+          "B": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
+            "support": 8
+          },
+          "C": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
+            "support": 8
+          },
+          "D": {
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "support": 7
+          }
+        },
+        "confusion_matrix": {
+          "A": {
+            "B": 1,
+            "A": 6,
+            "D": 1
+          },
+          "B": {
+            "C": 1,
+            "B": 7
+          },
+          "C": {
+            "C": 7,
+            "D": 1
+          },
+          "D": {
+            "D": 7
+          }
+        },
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "total": 31
+      },
+      "word_key_token_f1": 0.3636,
+      "sentence_semantic_coverage": 0.5401,
+      "rouge_words": {
+        "rouge1": 0.2391,
+        "rouge2": 0.0501,
+        "rougeL": 0.0
+      },
+      "rouge_sents": {
+        "rouge1": 0.3016,
+        "rouge2": 0.1018,
+        "rougeL": 0.0
+      },
+      "chrf_words": {
+        "score": 0.1166,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 76
+      },
+      "chrfpp_words": {
+        "score": 0.1019,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 76
+      },
+      "chrf_sents": {
+        "score": 0.1512,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 43
+      },
+      "chrfpp_sents": {
+        "score": 0.133,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 43
+      },
+      "ter_sents": {
+        "score": 0.9767,
+        "signature": "nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0",
+        "n": 43
+      }
+    },
+    "sensitivity": {
+      "bleu_words_jieba": {
+        "score": 0.0888,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:zh|smooth:exp|version:2.6.0",
+        "n": 76
+      },
+      "bleu_words_word_level": {
+        "score": 0.0322,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 76
+      },
+      "bleu_sents_word_level": {
+        "score": 0.0291,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 43
+      },
+      "sim_words_rescaled": 0.3304,
+      "sim_sents_rescaled": 0.4276
+    },
+    "Task1_score": 0.5668
+  },
+  "task2": {
+    "counts": {
+      "total": 20,
+      "answers_compared": 1
+    },
+    "flag_acc": 0.85,
+    "flag_precision": 1.0,
+    "flag_recall": 0.25,
+    "flag_f1": 0.4,
+    "answer_bertscore": 0.6473,
+    "answer_bertscore_detail": {
+      "f1": 0.6473,
+      "precision": 0.6413,
+      "recall": 0.6534,
+      "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+      "n": 1
+    },
+    "flag_detail": {
+      "accuracy": 0.85,
+      "macro_f1": 0.6571,
+      "per_class": {
+        "0": {
+          "precision": 0.8421,
+          "recall": 1.0,
+          "f1": 0.9143,
+          "support": 16
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        }
+      },
+      "confusion_matrix": {
+        "0": {
+          "0": 16
+        },
+        "1": {
+          "0": 3,
+          "1": 1
+        }
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "total": 20
+    },
+    "Task2_score": 0.7487,
+    "trackB_flag_on_125": {
+      "n_all": 20,
+      "n_without_uncertain": 18,
+      "flag_acc_all": 0.1,
+      "flag_acc_without_uncertain": 0.1111
+    }
+  },
+  "summary": {
+    "Task1_score": 0.5668,
+    "word_score": 0.393,
+    "sent_score": 0.4363,
+    "emo_acc": 0.871,
+    "Task2_score": 0.7487,
+    "flag_acc": 0.85,
+    "answer_bertscore": 0.6473,
+    "Score_2task": 0.6578
+  }
+}

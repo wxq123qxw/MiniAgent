@@ -1,0 +1,18 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_answer",
+    "strict": true,
+    "description": "提交 task2 最终答案（终端工具）。idx 整数；flag 为 0 或 1；answer 为字符串，flag=1 时以「典故名：」开头，flag=0 时为空串（该条件由工具运行时校验，不在 schema 内表达）。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "idx": {"type": "integer", "description": "题目编号"},
+        "flag": {"type": "integer", "enum": [0, 1], "description": "该句是否含典故"},
+        "answer": {"type": "string", "description": "典故释义文本"}
+      },
+      "required": ["idx", "flag", "answer"],
+      "additionalProperties": false
+    }
+  }
+}

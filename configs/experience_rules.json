@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "frozen_at": "2026-12-09",
+  "scope": "主轨（Track A）长期记忆层：流程/格式规则表；整段注入 system prompt；无向量库、不做查询时检索（方案 §7.9）",
+  "content_constraint": {
+    "statement": "本表只允许流程规则（process）与格式规则（format）；严禁包含任何诗歌内容知识。",
+    "forbidden_content": [
+      "具体诗题、作者、年代、生平事实",
+      "具体字词的释义或词义辨析",
+      "与具体诗作绑定的情感标签或情感答案",
+      "典故内容、典故释义、典故出处",
+      "训练集查表内容（keywords / trans / emotion 原文）",
+      "任何可直接回答某个评测题的结论或提示"
+    ],
+    "allowed_content": "只允许引用「题型与输出契约」层面的事实：字段名、长度带、选项字母集合、task2 前缀规则、标点与编号禁令。",
+    "enforcement": "tests/unit/test_experience_rules.py 扫描本文件全部字符串：命中 FEWSHOT_TITLES 的 5 个诗题、train_task1.json 的任一 keywords 键 / emotion 串 / trans 片段、allusion_lexicon.json 的任一触发词，即判定失败并阻断构建。",
+    "why": "主轨禁止 RAG 与外部知识；规则表若含诗歌内容即等价于内嵌知识表，会同时破坏合规性并制造评测泄漏（方案 §1.2 / §5.5）。"
+  },
+  "injection": {
+    "mode": "整段文本注入 system prompt（§7.9 长期记忆层，ContextManager 裁剪优先级第 5 项，天然不可裁）",
+    "target_roles": ["solver_words", "solver_sents", "solver_emotion", "solver_task2"],
+    "not_injected_roles": {
+      "planner": "确定性路由，无 LLM。",
+      "assembler": "纯代码。",
+      "verifier": "主轨为纯确定性校验，不需要规则文本；副轨可选 LLM 自检时另行登记。",
+      "finalizer": "由 runner 执行。"
+    },
+    "byte_identical_requirement": "MiniAgent 与 LangGraph 两侧注入的规则块必须逐字节相同；其字节计入 harness_contract.json 的 system_prompt_sha256。",
+    "rule_count": 14
+  },
+  "rules": [
+    {
+      "id": "ER01",
+      "kind": "format",
+      "category": "length_band",
+      "applies_to": ["task1", "task2"],
+      "scope": "word",
+      "statement": "字词释义长度控制在 15–40 字之间（按字符计，不含首尾空白）。",
+      "enforced_by": ["selfcheck:word", "submit_answer", "validate_task1_output"]
+    },
+    {
+      "id": "ER02",
+      "kind": "format",
+      "category": "length_band",
+      "applies_to": ["task1"],
+      "scope": "sent",
+      "statement": "诗句释义长度控制在 20–60 字之间；问题本身是多子句时，释义须覆盖问句中全部子句。",
+      "enforced_by": ["selfcheck:sent", "submit_answer", "validate_task1_output"]
+    },
+    {
+      "id": "ER03",
+      "kind": "format",
+      "category": "length_band",
+      "applies_to": ["task1"],
+      "scope": "emotion_option",
+      "statement": "情感只输出选项字母，不输出选项文本；选项文本长度上限为 10 字（超过即视为格式异常）。",
+      "enforced_by": ["emotion_check", "validate_task1_output"]
+    },
+    {
+      "id": "ER04",
+      "kind": "process",
+      "category": "no_restate",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "不得整句复述问题原文；释义与问题文本的字符重合度过高时必须改写。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "selfcheck:allusion"]
+    },
+    {
+      "id": "ER05",
+      "kind": "process",
+      "category": "single_choice",
+      "applies_to": ["task1"],
+      "scope": "emotion",
+      "statement": "情感必须从给定的四个选项中选一个，且只输出一个字母（A/B/C/D），不得多选、不得输出多个字母。",
+      "enforced_by": ["emotion_check", "submit_answer", "validate_task1_output"]
+    },
+    {
+      "id": "ER06",
+      "kind": "format",
+      "category": "non_empty",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "字词与诗句释义不得为空串，也不得只由空白或标点组成。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "submit_answer"]
+    },
+    {
+      "id": "ER07",
+      "kind": "format",
+      "category": "prefix_rule",
+      "applies_to": ["task2"],
+      "scope": "allusion",
+      "statement": "task2 的 answer 必须以「典故名：」开头，即第一个字段是典故名，紧跟一个全角冒号，再接释义（机器判定式 ^[^：:]{1,20}[：:]，兼容半角冒号）；flag=0 时 answer 必须为空串。",
+      "enforced_by": ["selfcheck:allusion", "submit_answer", "validate_task2_output"]
+    },
+    {
+      "id": "ER08",
+      "kind": "process",
+      "category": "no_refusal",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "禁止拒答：输出中不得出现「无法确定」「不确定」「未知」「以上都不是」「没有」「无法回答」等回避表述，必须给出当前最可能的一个答案。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "selfcheck:emotion", "selfcheck:allusion"]
+    },
+    {
+      "id": "ER09",
+      "kind": "format",
+      "category": "no_label_prefix",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "释义不得以「1.」「（1）」「答：」「释义：」「解释：」等编号或标签前缀开头。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "selfcheck:allusion"]
+    },
+    {
+      "id": "ER10",
+      "kind": "format",
+      "category": "single_paragraph",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "释义写成 1–2 句连续中文文本，不用列表、不分点、不换行分条、不使用 Markdown 或代码块围栏。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "selfcheck:allusion"]
+    },
+    {
+      "id": "ER11",
+      "kind": "process",
+      "category": "single_exit",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "结构化答案只能通过 submit_answer 工具提交；正文输出不得包含 JSON 对象、键值清单或围栏代码块。",
+      "enforced_by": ["submit_answer", "validate_task1_output", "validate_task2_output"]
+    },
+    {
+      "id": "ER12",
+      "kind": "format",
+      "category": "punctuation",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "释义内部不使用连续标点与多余括号，结尾不留悬空标点或多余空白。",
+      "enforced_by": ["selfcheck:word", "selfcheck:sent", "selfcheck:allusion"]
+    },
+    {
+      "id": "ER13",
+      "kind": "format",
+      "category": "exact_fields",
+      "applies_to": ["task1", "task2"],
+      "scope": "all",
+      "statement": "只提交契约要求的键，不附加任何额外字段、注释或说明文字；键集合必须与题目给出的问句集合完全一致（不多不少）。",
+      "enforced_by": ["submit_answer", "validate_task1_output", "validate_task2_output"]
+    },
+    {
+      "id": "ER14",
+      "kind": "process",
+      "category": "cross_consistency",
+      "applies_to": ["task1"],
+      "scope": "emotion",
+      "statement": "情感字母必须对应本题给定的四个选项之一，且所选选项不得与同一首的整体解读方向相矛盾。",
+      "enforced_by": ["emotion_check", "verifier"]
+    }
+  ],
+  "notes": [
+    "本表不参与任何质量判定，只约束过程与格式；质量指标仍由 P1 score.py 口径给出（方案 §6.2）。",
+    "规则数量与条文本属于配置版本的一部分，变更必须升 version 并重算 system_prompt_sha256。",
+    "主轨不使用向量长期记忆；experience_search 属副轨 / P3 预留（方案 §7.9）。"
+  ]
+}

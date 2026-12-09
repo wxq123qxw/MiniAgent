@@ -1,0 +1,168 @@
+{
+  "run_id": "B0_A_task2_p1dev",
+  "eval_set": "eval_task2_p1dev",
+  "split": "all",
+  "task1": null,
+  "task2": [
+    {
+      "idx": 0,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 1,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 2,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 3,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 4,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 5,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 6,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 7,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 8,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 9,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 10,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 11,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 12,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 13,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 14,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 15,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 16,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 17,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 18,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 19,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    }
+  ]
+}

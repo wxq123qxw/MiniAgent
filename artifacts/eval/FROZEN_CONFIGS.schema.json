@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://p2-miniagent.local/schemas/frozen_configs.schema.json",
+  "title": "FROZEN_CONFIGS",
+  "description": "冻结配置白名单。评测器在读 locked 切分或官方 125 之前必须校验「配置哈希 ∈ allowed[]」，每次访问追加一条带时间戳的 artifacts/eval/locked_access.log。该文件在冻结时点才生成；**文件缺失时评测器必须拒绝访问**（§5.5 / §20.5）。",
+  "type": "object",
+  "required": [
+    "frozen_configs_version",
+    "created_at",
+    "hash_algorithm",
+    "canonical_json",
+    "config_hash_definition",
+    "allowed"
+  ],
+  "properties": {
+    "frozen_configs_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "hash_algorithm": {
+      "const": "sha256"
+    },
+    "canonical_json": {
+      "type": "string",
+      "description": "规范化 JSON 的口径说明（json.dumps(sort_keys=True, ensure_ascii=False)）。"
+    },
+    "config_hash_definition": {
+      "type": "string"
+    },
+    "preregistration_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "docs/预注册.md 的 sha256；缺此项白名单无效。"
+    },
+    "locked_set_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "artifacts/eval/LOCKED.sha256 的内容哈希。"
+    },
+    "allowed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "config_id",
+          "track",
+          "framework",
+          "task",
+          "eval_set",
+          "split",
+          "config_sha256",
+          "harness_contract_sha256",
+          "toolset_sha256",
+          "tools_sha256_by_role",
+          "system_prompt_sha256",
+          "seeds",
+          "frozen_at"
+        ],
+        "properties": {
+          "config_id": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "eval_set": {
+            "type": "string"
+          },
+          "split": {
+            "type": "string"
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "harness_contract_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "toolset_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "tools_sha256_by_role": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "system_prompt_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "frozen_at": {
+            "type": "string"
+          },
+          "preregistered_comparison": {
+            "type": "string"
+          },
+          "compliance": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

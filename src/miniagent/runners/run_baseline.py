@@ -1,0 +1,501 @@
+"""B0 / B1 基线运行器（无工具、无 agent、无校验重试循环）。
+
+B0 = 官方 prompt **逐字节**（`prompt_lib` 的 `style="baseline"`），无 few-shot；
+B1 = B0 + P1 冻结的 5 条 task1 few-shot 范例（`vendor/p1/configs/fewshot_task1.json`）。
+
+**关于「单次直答」的口径（重要）**：P1 的零样本基线并不是「只发一次 HTTP 请求」，
+而是「一次主调用 + 字段级补齐」：主调用 temperature=0.2 / max_tokens=520，
+若 `choose_id` 缺失则用 temperature=0.0 / max_tokens=16 追问一次，
+若某个词/句仍为空则分别用 max_tokens=128 / 256 追问一次（`vendor/p1/src/infer.py`）。
+S0 验收要求 B0 复现 P1 的 dev-31 Task1 0.5668，因此默认 `--repair p1` 复刻这条阶梯，
+并把**实际 LLM 调用次数**如实记进 `items.jsonl`（B0 也会花调用，不是「1 次」）。
+`--repair none` 给出纯单次调用变体，仅作诊断，不进主矩阵。
+
+task2 的 B1 与 B0 等价：P1 的 `configs/fewshot_task2.json` 缺失，`load_fewshot_task2()` 恒返回 []。
+
+产物（评测器依赖，方案 §7.10 / §11.4）：
+    runs/<id>/config.json  predictions.json  items.jsonl  summary.json  records/  items/
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import shutil
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+# --- vendor P1：只在本模块插入 sys.path，避免全局名字污染（tests/conftest.py 故意不做这件事）
+# 同时禁止在 vendor 里写 .pyc：vendor 必须保持逐字节干净（scripts/verify_vendor.py 会校验）
+sys.dont_write_bytecode = True
+_ROOT = Path(__file__).resolve().parents[3]  # src/miniagent/runners/x.py → 项目根
+_P1_SRC = _ROOT / "vendor" / "p1" / "src"
+if str(_P1_SRC) not in sys.path:
+    sys.path.insert(0, str(_P1_SRC))
+
+from common import extract_json_object  # noqa: E402
+from prompt_lib import (  # noqa: E402
+    OFFICIAL_SYSTEM_PROMPT,
+    TASK2_SYSTEM_PROMPT,
+    build_task1_messages,
+    build_task2_messages,
+    load_fewshot_task1,
+    load_fewshot_task2,
+)
+
+from miniagent.llm.minimal import MinimalChat, deepseek_price  # noqa: E402
+from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes  # noqa: E402
+from miniagent.runners.resolved_config import (  # noqa: E402
+    build_resolved_config,
+    canonical_json,
+    sha256_text,
+)
+
+LETTERS = ("A", "B", "C", "D")
+
+
+def build_client(
+    track: str, seed: int | None, concurrency: int, model: str | None
+) -> tuple[MinimalChat, dict[str, Any]]:
+    """返回 (客户端, 采样配置)。两轨的差异必须显式记录在 config.json 里。"""
+    if track == "A":
+        base = os.environ.get("P2_VLLM_BASE_URL", "http://127.0.0.1:8000/v1")
+        mdl = model or os.environ.get("P2_VLLM_MODEL", "qwen2.5-7b")
+        client = MinimalChat(
+            base_url=base,
+            model=mdl,
+            api_key=os.environ.get("P2_VLLM_API_KEY", "EMPTY"),
+            concurrency=concurrency,
+            timeout=120.0,
+            retries=3,
+            thinking=False,
+            seed=seed,
+        )
+        sampling = {"temperature": 0.2, "max_tokens": 520, "seed": seed, "thinking": "n/a"}
+        return client, sampling
+    if track == "B":
+        key = os.environ.get("DEEPSEEK_API_KEY")
+        if not key:
+            raise SystemExit("[run_baseline] 缺少环境变量 DEEPSEEK_API_KEY（凭证只能走环境变量）")
+        mdl = model or "deepseek-v4-pro"
+        client = MinimalChat(
+            base_url="https://api.deepseek.com",
+            model=mdl,
+            api_key=key,
+            concurrency=concurrency,
+            timeout=300.0,
+            retries=3,
+            thinking=False,
+            seed=None,
+            price=deepseek_price(mdl),
+        )
+        # max_tokens 放宽到 1024：DeepSeek 输出更长，520 会截断（截断会被记进 items.jsonl）
+        sampling = {"temperature": 0.0, "max_tokens": 1024, "seed": None, "thinking": "disabled"}
+        return client, sampling
+    raise SystemExit(f"[run_baseline] 未知 track={track!r}（只支持 A / B）")
+
+
+# ---------------------------------------------------------------- P1 字段级补齐
+async def _ask_choice(client: MinimalChat, item: dict[str, Any], acc: dict[str, Any]) -> str:
+    payload = {"title": item.get("title", ""), "content": item.get("content", ""), "choose": item.get("choose", {})}
+    msgs = [
+        {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": "判断下面这首诗表达的情感，最符合的选项是哪一个？只输出 A、B、C 或 D 一个字母。\n\n"
+            + json.dumps(payload, ensure_ascii=False, indent=2),
+        },
+    ]
+    try:
+        res = await client.chat(msgs, temperature=0.0, max_tokens=16)
+    except Exception as exc:  # noqa: BLE001
+        acc["failures"].append({"level": "ask_choice", "error": str(exc)[:200]})
+        return ""
+    _accumulate(acc, res)
+    for ch in res.text.strip():
+        if ch.upper() in LETTERS:
+            return ch.upper()
+    return ""
+
+
+async def _ask_word(client: MinimalChat, item: dict[str, Any], word: str, acc: dict[str, Any]) -> str:
+    payload = {"title": item.get("title", ""), "content": item.get("content", ""), "word": word}
+    msgs = [
+        {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": "解释下面古诗中这个词的含义，只输出释义本身，一句话。\n\n"
+            + json.dumps(payload, ensure_ascii=False, indent=2),
+        },
+    ]
+    try:
+        res = await client.chat(msgs, temperature=0.2, max_tokens=128)
+    except Exception as exc:  # noqa: BLE001
+        acc["failures"].append({"level": "ask_word", "word": word, "error": str(exc)[:200]})
+        return ""
+    _accumulate(acc, res)
+    out = res.text.strip().split("\n")[0].strip()
+    return out.strip('"').strip()
+
+
+async def _ask_sent(client: MinimalChat, item: dict[str, Any], sent: str, acc: dict[str, Any]) -> str:
+    payload = {"title": item.get("title", ""), "content": item.get("content", ""), "sent": sent}
+    msgs = [
+        {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": "把下面这句古诗翻译成白话文，只输出译文本身。\n\n"
+            + json.dumps(payload, ensure_ascii=False, indent=2),
+        },
+    ]
+    try:
+        res = await client.chat(msgs, temperature=0.2, max_tokens=256)
+    except Exception as exc:  # noqa: BLE001
+        acc["failures"].append({"level": "ask_sent", "sent": sent, "error": str(exc)[:200]})
+        return ""
+    _accumulate(acc, res)
+    return res.text.strip().split("\n")[0].strip()
+
+
+def _accumulate(acc: dict[str, Any], res: Any) -> None:
+    u = res.usage
+    acc["llm_calls"] += 1
+    acc["prompt_tokens"] += u.prompt_tokens
+    acc["completion_tokens"] += u.completion_tokens
+    acc["cached_tokens"] += u.cached_tokens
+    acc["cost_usd"] += u.cost_usd
+    acc["latency_ms"] += u.latency_ms
+    acc["retries"] += u.retries
+    if u.finish_reason == "length":
+        acc["truncated_calls"] += 1
+
+
+def _new_acc() -> dict[str, Any]:
+    return {
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0,
+        "retries": 0,
+        "truncated_calls": 0,
+        "failures": [],
+    }
+
+
+# ---------------------------------------------------------------- task1 / task2
+async def fill_task1(
+    client: MinimalChat,
+    item: dict[str, Any],
+    *,
+    fewshot: bool,
+    repair: str,
+    max_tokens: int,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    acc = _new_acc()
+    exemplars = load_fewshot_task1() if fewshot else None
+    messages = build_task1_messages(item, exemplars=exemplars, style="baseline")
+
+    raw = ""
+    finish_reason = ""
+    try:
+        res = await client.chat(messages, temperature=0.2, max_tokens=max_tokens)
+        raw = res.text
+        finish_reason = res.usage.finish_reason
+        _accumulate(acc, res)
+    except Exception as exc:  # noqa: BLE001
+        acc["failures"].append({"level": "main", "error": str(exc)[:300]})
+
+    parsed = extract_json_object(raw) or {}
+    record: dict[str, Any] = {
+        "idx": item.get("idx"),
+        "ans_qa_words": {},
+        "ans_qa_sents": {},
+        "choose_id": "",
+    }
+    words = parsed.get("ans_qa_words")
+    if isinstance(words, dict):
+        record["ans_qa_words"] = {k: str(v) for k, v in words.items()}
+    sents = parsed.get("ans_qa_sents")
+    if isinstance(sents, dict):
+        record["ans_qa_sents"] = {k: str(v) for k, v in sents.items()}
+    choose = parsed.get("choose_id")
+    if isinstance(choose, str) and choose.strip().upper() in LETTERS:
+        record["choose_id"] = choose.strip().upper()
+
+    parse_ok = bool(parsed)
+    if repair == "p1":
+        if not record["choose_id"]:
+            sub = await _ask_choice(client, item, acc)
+            if sub:
+                record["choose_id"] = sub
+            else:
+                acc["failures"].append({"level": "field_choose_id", "raw": raw[:400]})
+        for w in item.get("qa_words", []):
+            if not str(record["ans_qa_words"].get(w, "")).strip():
+                sub = await _ask_word(client, item, w, acc)
+                if sub:
+                    record["ans_qa_words"][w] = sub
+                else:
+                    acc["failures"].append({"level": "field_word", "word": w, "raw": raw[:400]})
+        for s in item.get("qa_sents", []):
+            if not str(record["ans_qa_sents"].get(s, "")).strip():
+                sub = await _ask_sent(client, item, s, acc)
+                if sub:
+                    record["ans_qa_sents"][s] = sub
+                else:
+                    acc["failures"].append({"level": "field_sent", "sent": s, "raw": raw[:400]})
+
+    # 只保留被问到的键（与 P1 一致，避免多余键影响提交结构）
+    record["ans_qa_words"] = {w: record["ans_qa_words"].get(w, "") for w in item.get("qa_words", [])}
+    record["ans_qa_sents"] = {s: record["ans_qa_sents"].get(s, "") for s in item.get("qa_sents", [])}
+
+    acc["parse_ok"] = parse_ok
+    acc["finish_reason"] = finish_reason
+    acc["has_content"] = bool(record["choose_id"]) or any(
+        str(v).strip() for v in record["ans_qa_words"].values()
+    ) or any(str(v).strip() for v in record["ans_qa_sents"].values())
+    return record, acc
+
+
+async def fill_task2(
+    client: MinimalChat, item: dict[str, Any], *, max_tokens: int
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    acc = _new_acc()
+    messages = build_task2_messages(item, exemplars=load_fewshot_task2(), with_lexicon=False)
+    raw = ""
+    finish_reason = ""
+    try:
+        res = await client.chat(messages, temperature=0.2, max_tokens=max_tokens)
+        raw = res.text
+        finish_reason = res.usage.finish_reason
+        _accumulate(acc, res)
+    except Exception as exc:  # noqa: BLE001
+        acc["failures"].append({"level": "main", "error": str(exc)[:300]})
+
+    parsed = extract_json_object(raw) or {}
+    flag = parsed.get("flag")
+    if flag not in (0, 1):
+        m = raw.strip()
+        if "0" in m and "1" not in m:
+            flag = 0
+        elif "1" in m:
+            flag = 1
+        else:
+            flag = 0
+            acc["failures"].append({"level": "flag_parse", "raw": raw[:400]})
+    answer = str(parsed.get("answer", "") or "")
+    if not answer.strip():
+        answer = raw.strip() if flag == 1 and "{" not in raw else ""
+
+    acc["parse_ok"] = bool(parsed)
+    acc["finish_reason"] = finish_reason
+    acc["has_content"] = bool(answer.strip()) or flag == 0
+    return {"idx": item.get("idx"), "flag": int(flag), "answer": answer}, acc
+
+
+# ---------------------------------------------------------------- 主流程
+def percentile(values: list[float], q: float) -> float:
+    if not values:
+        return 0.0
+    s = sorted(values)
+    k = (len(s) - 1) * q
+    lo, hi = int(k), min(int(k) + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (k - lo)
+
+
+async def main_async(args: argparse.Namespace) -> int:
+    # 经 gold accessor 读取：会写 gold_access.log，且受 locked 守卫约束
+    raw = load_eval_set(args.eval_set, split=args.split)
+    task = raw["task"]
+    if args.task and args.task != task:
+        raise SystemExit(f"[run_baseline] --task={args.task} 与评测集 task={task} 不一致")
+    items = agent_items(raw)  # 已按 split 物化；这里只做「只暴露 agent 可见字段」
+    if args.limit:
+        items = items[: args.limit]
+
+    out = Path(args.out)
+    if args.fresh and out.exists():
+        shutil.rmtree(out)
+    (out / "records").mkdir(parents=True, exist_ok=True)
+    (out / "items").mkdir(parents=True, exist_ok=True)
+
+    client, sampling = build_client(args.track, args.seed, args.concurrency, args.model)
+    ids = await client.assert_model_available()
+    print(f"[run_baseline] 后端模型可用：{args.track} / {sampling} / 服务端模型 {ids}")
+
+    fewshot = args.config == "B1"
+    sys_prompt = TASK2_SYSTEM_PROMPT if task == "task2" else OFFICIAL_SYSTEM_PROMPT
+    # 静态前缀哈希：system 消息（+ B1 的 few-shot 范例），用于口径追溯
+    prefix = sys_prompt
+    if fewshot and task == "task1":
+        for ex in load_fewshot_task1():
+            prefix += "\n" + ex["user"] + "\n" + ex["assistant"]
+
+    # 哈希载荷由共享构造器生成（方案 §20.1 / 审计 P1-3）：两套框架必须共用同一个
+    # 构造器，否则 config_sha256 会因实现细节不同而不同，冻结白名单与公平性断言失效。
+    # n_items / limit 是运行规模，不属于配置身份，**不进哈希**。
+    resolved = build_resolved_config(
+        config_id=args.config,
+        track=args.track,
+        framework="none",
+        task=task,
+        eval_set=raw["eval_set"],
+        split=args.split or "all",
+        seeds=[args.seed] if args.seed is not None else [],
+        sampling=sampling,
+        system_prompt_sha256={"baseline": sha256_text(prefix)},
+        extra={
+            "repair": args.repair,
+            "prompt_mode": "fewshot" if fewshot else "zero_shot",
+        },
+    )
+    resolved["n_items"] = len(items)
+    resolved["limit"] = args.limit
+    (out / "config.json").write_text(
+        json.dumps(resolved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    todo = []
+    for it in items:
+        rec_p = out / "records" / f"{it['idx']}.json"
+        itm_p = out / "items" / f"{it['idx']}.json"
+        if args.resume and rec_p.exists() and itm_p.exists():
+            continue
+        todo.append(it)
+    print(f"[run_baseline] 共 {len(items)} 条，待跑 {len(todo)} 条（resume={args.resume}）")
+
+    sem = asyncio.Semaphore(args.concurrency)
+    done = 0
+
+    async def one(it: dict[str, Any]) -> None:
+        nonlocal done
+        async with sem:
+            if task == "task1":
+                rec, acc = await fill_task1(
+                    client, it, fewshot=fewshot, repair=args.repair, max_tokens=sampling["max_tokens"]
+                )
+            else:
+                rec, acc = await fill_task2(client, it, max_tokens=sampling["max_tokens"])
+        # 只在终态写 shard（P1 踩坑 #3：失败轮写空 shard 会让续跑复用假结果）
+        (out / "records" / f"{it['idx']}.json").write_text(
+            json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        item_meta = {
+            "idx": it["idx"],
+            "termination": "ok" if acc["has_content"] else "empty_record",
+            "llm_calls": acc["llm_calls"],
+            "tool_calls": 0,
+            "prompt_tokens": acc["prompt_tokens"],
+            "completion_tokens": acc["completion_tokens"],
+            "cached_tokens": acc["cached_tokens"],
+            "cost_usd": round(acc["cost_usd"], 8),
+            "latency_ms": acc["latency_ms"],
+            "retries": acc["retries"],
+            "truncated_calls": acc["truncated_calls"],
+            "parse_ok": acc["parse_ok"],
+            "finish_reason": acc["finish_reason"],
+            "degraded": not acc["has_content"],
+            "failures": acc["failures"],
+        }
+        (out / "items" / f"{it['idx']}.json").write_text(
+            json.dumps(item_meta, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        done += 1
+        if done % 10 == 0 or done == len(todo):
+            print(f"[run_baseline] 进度 {done}/{len(todo)}")
+
+    started = time.monotonic()
+    await asyncio.gather(*(one(it) for it in todo))
+    wall = time.monotonic() - started
+    await client.aclose()
+
+    # ---------------------------------------------------------------- 汇总
+    records: list[dict[str, Any]] = []
+    metas: list[dict[str, Any]] = []
+    for it in items:
+        rec_p = out / "records" / f"{it['idx']}.json"
+        itm_p = out / "items" / f"{it['idx']}.json"
+        if not (rec_p.exists() and itm_p.exists()):
+            continue
+        records.append(json.loads(rec_p.read_text(encoding="utf-8")))
+        metas.append(json.loads(itm_p.read_text(encoding="utf-8")))
+    records.sort(key=lambda r: r.get("idx", 0))
+    metas.sort(key=lambda m: m.get("idx", 0))
+
+    preds = {"task1": [], "task2": []}
+    preds[task] = records
+    (out / "predictions.json").write_text(
+        json.dumps(preds, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    with (out / "items.jsonl").open("w", encoding="utf-8") as f:
+        for m in metas:
+            f.write(json.dumps(m, ensure_ascii=False) + "\n")
+
+    lat = [float(m["latency_ms"]) for m in metas]
+    term: dict[str, int] = {}
+    for m in metas:
+        term[m["termination"]] = term.get(m["termination"], 0) + 1
+    summary = {
+        "run_id": out.name,
+        "config_sha256": resolved["config_sha256"],
+        "config_id": args.config,
+        "track": args.track,
+        "task": task,
+        "eval_set": raw["eval_set"],
+        "split": args.split or "all",
+        "split_sizes": split_sizes(raw),
+        "n_items": len(metas),
+        "wall_seconds": round(wall, 2),
+        "llm_calls_total": sum(m["llm_calls"] for m in metas),
+        "llm_calls_mean": round(sum(m["llm_calls"] for m in metas) / max(len(metas), 1), 3),
+        "prompt_tokens": sum(m["prompt_tokens"] for m in metas),
+        "completion_tokens": sum(m["completion_tokens"] for m in metas),
+        "cached_tokens": sum(m["cached_tokens"] for m in metas),
+        "cost_usd": round(sum(m["cost_usd"] for m in metas), 6),
+        "latency_ms_p50": round(percentile(lat, 0.50), 1),
+        "latency_ms_p95": round(percentile(lat, 0.95), 1),
+        "retries_total": sum(m["retries"] for m in metas),
+        "truncated_calls": sum(m["truncated_calls"] for m in metas),
+        "parse_ok_rate": round(sum(1 for m in metas if m["parse_ok"]) / max(len(metas), 1), 4),
+        "termination_counts": term,
+        "compliance": (
+            "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+            if args.track == "A"
+            else "副轨：闭源 DeepSeek，不作为竞赛提交"
+        ),
+    }
+    (out / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"[run_baseline] 完成：{out}")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="B0/B1 基线运行器（无工具、无 agent）")
+    ap.add_argument("--track", required=True, choices=["A", "B"])
+    ap.add_argument("--config", required=True, choices=["B0", "B1"])
+    ap.add_argument("--task", choices=["task1", "task2"], help="可省略，由评测集决定")
+    ap.add_argument("--eval-set", required=True)
+    ap.add_argument("--split", default=None, help="dev / locked / all；省略表示全量")
+    ap.add_argument("--seed", type=int, default=20261101)
+    ap.add_argument("--concurrency", type=int, default=16)
+    ap.add_argument("--model", default=None, help="覆盖模型名（调试用）")
+    ap.add_argument("--repair", choices=["p1", "none"], default="p1", help="p1=复刻 P1 字段级补齐")
+    ap.add_argument("--limit", type=int, default=0, help="只跑前 N 条（冒烟）")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--fresh", action="store_true", help="清空 out 目录重跑")
+    ap.add_argument("--resume", action="store_true", help="跳过已有终态分片的 item")
+    args = ap.parse_args()
+    return asyncio.run(main_async(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

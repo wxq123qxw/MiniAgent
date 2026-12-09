@@ -1,0 +1,172 @@
+{
+  "eval_set": "eval_task2_p1dev",
+  "task": "task2",
+  "version": "1.0",
+  "seed": 20261101,
+  "splits": {
+    "all": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "records": [
+    {
+      "idx": 0,
+      "que": "无端嫁得金龟婿，辜负香衾事早朝。",
+      "flag": 1,
+      "answer": "金龟婿：佩带金龟（即作官）的丈夫。《新唐书·车服志》：“天授二年，改佩鱼皆为龟，其后三品以上龟袋饰以金。”",
+      "source": "train_task2"
+    },
+    {
+      "idx": 1,
+      "que": "何当共剪西窗烛，却话巴山夜雨时。",
+      "flag": 1,
+      "answer": "剪西窗烛：剪烛，剪去燃焦的烛芯，使灯光明亮。这里形容深夜秉烛长谈。“西窗话雨”“西窗剪烛”用作成语，所指也不限于夫妇，有时也用以写朋友间的思念之情。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 2,
+      "que": "繁华事散逐香尘，流水无情草自春。",
+      "flag": 1,
+      "answer": "香尘：石崇为教练家中舞妓步法，以沉香屑铺象牙床上，使她们践踏，无迹者赐以珍珠。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 3,
+      "que": "休问梁园旧宾客，茂陵秋雨病相如。",
+      "flag": 1,
+      "answer": "梁园：梁孝王在梁地大兴土木，以睢阳为中心，根据自然景色，修建了一个很大的花园，称东苑，也叫菟园，后人称为梁园。",
+      "source": "train_task2"
+    },
+    {
+      "idx": 4,
+      "que": "倚高寒、愁生故国",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 5,
+      "que": "不会得青青如此",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 6,
+      "que": "传闻至此回",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 7,
+      "que": "秋云暗几重",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 8,
+      "que": "洗手作羹汤",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 9,
+      "que": "静夜四无邻",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 10,
+      "que": "蜡炬成灰泪始干",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 11,
+      "que": "日日花前常病酒",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 12,
+      "que": "处处伴愁颜",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 13,
+      "que": "算人间没个并刀",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 14,
+      "que": "一夜乡心五处同",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 15,
+      "que": "寂寞溪桥畔",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 16,
+      "que": "晚年唯好静",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 17,
+      "que": "都是曾听伊处",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 18,
+      "que": "月斜楼上五更钟",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    },
+    {
+      "idx": 19,
+      "que": "斑骓只系垂杨岸",
+      "flag": 0,
+      "answer": "",
+      "source": "curated_negative"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "toolset_id": "task1_trackA",
+  "version": "1.0",
+  "track": "A",
+  "task": "task1",
+  "framework_agnostic": true,
+  "plan_source": "plan §4.2 / §7.4 / §7.5 / §7.8 / §20.2",
+  "compliance": {
+    "official_submission_eligible": true,
+    "uses_closed_source_model": false,
+    "uses_query_time_retrieval": false,
+    "uses_vector_db": false,
+    "notes": "主轨硬约束（§1.2）：禁止 RAG、禁止闭源模型、模型 ≤10B。本文件默认角色清单中没有任何检索类工具。"
+  },
+  "tool_catalog": {
+    "poem_structure": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "content: str",
+      "returns": "{clauses:[{text,chars}], sentences:[...], line_lengths:[...], rhyme_chars:[...], has_parallel_pairs:bool}",
+      "note": "纯规则：按 ，。；？！、 分子句、统计字数、末字韵脚、相邻句等长判对仗；无外部知识。"
+    },
+    "notes_write": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "params": "section: enum(plan|draft|issues), content: str",
+      "returns": "{ok, section, chars}",
+      "note": "草稿本，写进 state 而非上下文；非文件系统副作用。"
+    },
+    "notes_read": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "section: str",
+      "returns": "{section, content}",
+      "note": "读回草稿；默认未启用，见 variants.VARIANT_NOTES_READ。"
+    },
+    "selfcheck": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "kind: enum(word|sent|emotion), question: str, answer: str",
+      "returns": "{ok, issues:[...], hints:[...]}",
+      "note": "确定性自检：复述问题、拒答词、长度区间、多余标点/编号、与问题字符重合度。"
+    },
+    "emotion_check": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "options: dict[str,str], answer_letter: str",
+      "returns": "{ok, issues}",
+      "note": "校验字母 ∈ ABCD、选项非空、答案与选项一致。"
+    },
+    "submit_answer": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "terminal": true,
+      "params": "task1: {idx:int, ans_qa_words:dict[str,str], ans_qa_sents:dict[str,str], choose_id:str}",
+      "returns": "{accepted:bool, violations:[...]}",
+      "note": "终端工具：只做该段自身的 schema 级校验；accepted=false → violations 回灌，accepted=true → 立即以 ok 终止。"
+    },
+    "validate_task1_output": {
+      "permission": "verifier",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "item_json: str, record_json: str",
+      "returns": "{ok, violations:[...], coverage:{...}}",
+      "note": "复用 P1 校验器 + P2 追加规则；仅 verifier 可见，solver 不可见（避免模型自我打分）。"
+    },
+    "budget_probe": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "无",
+      "returns": "{llm_calls_left, tool_calls_left, tokens_left, cost_left, elapsed_s}",
+      "note": "让模型自我节制；默认未启用，见 variants.VARIANT_BUDGET_PROBE。"
+    },
+    "write_submission": {
+      "permission": "finalizer",
+      "side_effects": "write",
+      "idempotent": false,
+      "timeout_s": 30.0,
+      "params": "path: str, payload: str",
+      "returns": "{ok, path, bytes}",
+      "note": "写提交文件；路径必须 Path.resolve() 后 is_relative_to(sandbox)。非 LLM 角色使用。"
+    }
+  },
+  "roles": {
+    "planner": {
+      "role_kind": "deterministic_router",
+      "llm_role": false,
+      "tools": [],
+      "reason": "Supervisor 的路由是确定性规则函数，不调 LLM（§7.8）；可选的 LLM 路由器仅作为单独消融 ABL_LLM_ROUTER。"
+    },
+    "solver_words": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"],
+      "note": "§4.2 的角色清单；≤4 个工具以缓解 7B 工具调用不可靠（R1）。"
+    },
+    "solver_sents": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"],
+      "note": "§4.2 的角色清单。"
+    },
+    "solver_emotion": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "emotion_check", "submit_answer"],
+      "note": "§4.2 的角色清单；solver 侧不可见 validate_task1_output。"
+    },
+    "assembler": {
+      "role_kind": "pure_code",
+      "llm_role": false,
+      "tools": [],
+      "reason": "纯代码合并三段结果为 {idx, ans_qa_words, ans_qa_sents, choose_id}；缺段用空串占位并标记 missing_parts。"
+    },
+    "verifier": {
+      "role_kind": "verifier",
+      "llm_role": false,
+      "tools": ["validate_task1_output"],
+      "note": "合并后整体校验 + 跨段一致性；只把出错那一段的上下文与反馈回灌给对应 solver（≤2 次/段）。"
+    },
+    "finalizer": {
+      "role_kind": "harness",
+      "llm_role": false,
+      "tools": ["write_submission"],
+      "note": "由 runner 执行，不出现在任何模型的 tools 数组中。"
+    }
+  },
+  "variants": {
+    "VARIANT_NOTES_READ": {
+      "default": false,
+      "kind": "toolset_variant",
+      "adds": {"solver_words": ["notes_read"], "solver_sents": ["notes_read"]},
+      "reason": "§7.5 把 notes_read 列为 solver 权限工具，§4.2 的角色清单未列出；默认关闭以保持每角色 ≤4 个工具。"
+    },
+    "VARIANT_BUDGET_PROBE": {
+      "default": false,
+      "kind": "toolset_variant",
+      "adds": {"solver_words": ["budget_probe"], "solver_sents": ["budget_probe"], "solver_emotion": ["budget_probe"]},
+      "reason": "同上；§7.5 列为 solver 权限工具但 §4.2 未列出。"
+    },
+    "VARIANT_LEXICON_LOOKUP": {
+      "default": false,
+      "kind": "flagged_ablation",
+      "flagged_ablation": true,
+      "adds": {"solver_words": ["lexicon_lookup"]},
+      "compliance": {
+        "official_submission_eligible": false,
+        "leakage_risk": "训练集静态词典；须按 dev/locked 交叉拟合，locked 命中率须 ≈0（§5.5）"
+      },
+      "reason": "主轨默认禁用 lexicon_lookup（§7.5），只在消融臂 ABL_LEXICON_LOOKUP 启用。"
+    }
+  },
+  "excluded_tools": {
+    "kb_search": "副轨专属检索工具，主轨禁用（违反禁止 RAG）。",
+    "experience_search": "副轨专属，P3 预留；主轨不实现。",
+    "allusion_hints": "task2 专用；task1 不提供。"
+  },
+  "notes": [
+    "本文件是「角色 → 可见工具」的唯一真源；§4.2 流程图与 §7.5 表格都必须由它生成或校验。",
+    "权限按 permission 过滤：越权调用返回 PERMISSION_DENIED；工具永不抛异常，一律转 observation 回灌。",
+    "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希，而不是对本文件求哈希（§7.5 / §8.3）。"
+  ]
+}

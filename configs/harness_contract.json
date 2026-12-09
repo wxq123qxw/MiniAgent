@@ -1,0 +1,117 @@
+{
+  "contract_version": "1.0",
+  "hash_algorithm": "sha256",
+  "canonical_json": {"sort_keys": true, "ensure_ascii": false, "separators": [",", ":"]},
+  "config_ref": "configs/tracks.yaml",
+  "freeze_note": "本文件里的 <sha256:...> 是占位符，由 scripts/freeze_contract.py 在冻结时按实际内容计算并回写；冻结后本文件的规范化 JSON sha256 写进每次 run 的 summary.json 的 harness_contract_sha256。",
+  "model": {"trackA": "qwen2.5-7b", "trackB": "deepseek-v4-pro"},
+  "model_notes": {
+    "trackA": "vLLM 服务 Qwen2.5-7B-Instruct（served-model-name=qwen2.5-7b），7.6B，开源 ≤10B，主轨合规。",
+    "trackB": "DeepSeek 闭源，仅副轨，所有副轨产物必须标注「不作为竞赛提交」；deepseek-flash 只在消融 ABL_FLASH 中使用。",
+    "startup_assertion": "LLMClient 启动时 GET {base_url}/models 断言模型名在列表中，不在则立即失败。"
+  },
+  "sampling": {
+    "trackA": {
+      "temperature": 0.2,
+      "seed": "per-run",
+      "seed_values": [20261101, 20261102, 20261103],
+      "max_tokens": 512,
+      "thinking": "n/a"
+    },
+    "trackB": {
+      "thinking": "disabled",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": "none",
+      "seed_note": "DeepSeek API 无 seed 参数；按 §6.4 改为 3 次重复并报告 API 侧非确定性。"
+    }
+  },
+  "system_prompt_sha256": {
+    "solver_words": "<sha256:configs/prompts/solver_words.md + 经验规则块 渲染后的最终 system 消息字节>",
+    "solver_sents": "<sha256:configs/prompts/solver_sents.md + 经验规则块 渲染后的最终 system 消息字节>",
+    "solver_emotion": "<sha256:configs/prompts/solver_emotion.md + 经验规则块 渲染后的最终 system 消息字节>",
+    "solver_task2": "<sha256:configs/prompts/solver_task2.md + 经验规则块 渲染后的最终 system 消息字节>"
+  },
+  "system_prompt_sha256_note": "只登记真正调 LLM 的四个 solver 角色。planner（确定性路由）与 verifier（确定性校验）在默认配置下 llm_role=false，不发请求，因此不登记；只有在 ABL_LLM_ROUTER / ABL_LLM_VERIFIER 变体里才追加对应哈希。",
+  "tools_sha256_by_role": {
+    "task1_trackA": {
+      "solver_words": "<sha256:实际发给 solver_words 的那份 tools 数组>",
+      "solver_sents": "<sha256:实际发给 solver_sents 的那份 tools 数组>",
+      "solver_emotion": "<sha256:实际发给 solver_emotion 的那份 tools 数组>"
+    },
+    "task2_trackA": {
+      "solver_task2": "<sha256:实际发给 solver_task2 的那份 tools 数组>"
+    },
+    "task1_trackB": {
+      "solver_words": "<sha256:...>",
+      "solver_sents": "<sha256:...>",
+      "solver_emotion": "<sha256:...>"
+    },
+    "task2_trackB": {
+      "solver_task2": "<sha256:...>"
+    }
+  },
+  "toolset_sha256": {
+    "task1_trackA": "<sha256:configs/toolsets/task1_trackA.json 的规范化 JSON>",
+    "task2_trackA": "<sha256:configs/toolsets/task2_trackA.json 的规范化 JSON>",
+    "task1_trackB": "<sha256:configs/toolsets/task1_trackB.json 的规范化 JSON>",
+    "task2_trackB": "<sha256:configs/toolsets/task2_trackB.json 的规范化 JSON>"
+  },
+  "tools_sha256_note": "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希（权限过滤后每个角色一份），不是对 toolsets 配置文件求哈希；toolset_sha256 只标识配置版本，不用于公平性断言。",
+  "tool_choice": {
+    "default": "auto",
+    "final_step": {"type": "function", "function": {"name": "submit_answer"}},
+    "final_step_rule": "当 budget.llm_calls_left <= 1 时，下一次请求的 tool_choice 必须设为具名 submit_answer；预算提示只能作为 role=\"user\" 消息追加，禁止改写 system prompt。",
+    "no_tools_configs": "B0/B1/B2/B3 等无工具臂：不发送 tools 数组且 tool_choice=\"none\"。",
+    "vllm_requirement": "Track A 的 vLLM 必须以 --enable-auto-tool-choice --tool-call-parser hermes 启动，否则具名/required 的 tool_choice 直接 400。"
+  },
+  "max_llm_calls": {"task1": 12, "task2": 8},
+  "max_llm_calls_note": "「最大步数」= LLM 调用次数。LangGraph 侧必须使用 item 级全局 LLM 调用计数器；recursion_limit 仅兜底设为 4*max_llm_calls（task1=48 / task2=32）。契约测试：构造必然超限的 item，断言两套框架都恰好在第 12 / 第 8 次调用后停止。",
+  "max_validator_retries": 2,
+  "retry_policy": {
+    "attempts": 3,
+    "backoff": "exp+jitter",
+    "retry_on": ["429", "5xx", "timeout", "connection"],
+    "non_retryable": ["400", "401", "403"],
+    "non_retryable_note": "400 视为 harness bug（schema / 工具配对 / 模型名错误），不重试、立即失败并把请求体写入 trace。",
+    "circuit_breaker": {"consecutive_failures": 5, "open_seconds": 60, "half_open_probe": 1},
+    "retry_span_attrs": ["error.type", "retry_attempt"]
+  },
+  "token_accounting": "api_usage_field",
+  "token_accounting_detail": {
+    "source": "response.usage：prompt_tokens / completion_tokens / prompt_cache_hit_tokens / prompt_cache_miss_tokens",
+    "aggregation": "按调用求和；缓存命中 token 单列，不与 prompt_tokens 相加。",
+    "trackA_precheck": "transformers.AutoTokenizer（Qwen2.5 本地分词器，offline）精确计数。",
+    "trackB_precheck": "tiktoken(cl100k) 近似；调用后用 API usage 校正并记录估算误差。",
+    "cost": "DeepSeek 默认一律按峰时价保守计价（记录每次调用 UTC 时间戳以便重算）；vLLM cost_usd=0 并记 gpu_seconds。"
+  },
+  "concurrency": {"trackA": 16, "trackB": 32},
+  "budget": {
+    "max_tool_calls": 24,
+    "max_prompt_tokens": 200000,
+    "max_cost_usd": 1.0,
+    "max_wall_seconds": 300,
+    "warn_ratio": 0.8,
+    "degrade_ladder": ["warn(0.8)", "tighten_max_tokens", "force_submit_answer", "switch_smaller_model", "terminate_degraded"]
+  },
+  "langgraph_guardrails": {
+    "recursion_limit": "4 * max_llm_calls（兜底，不是预算）",
+    "tool_error_template": "ToolNode 必须自定义错误处理器，输出与 miniagent 逐字节相同的 [TOOL_ERROR:<kind>] 模板，不得使用默认 \"Error: ...\" 文本。",
+    "response_format": "禁用 create_agent 的 response_format（可能多一次 LLM 调用）；结构化输出统一走 submit_answer。",
+    "create_deep_agent": "禁止使用（预装摘要/记忆/子 agent，会污染对照）。",
+    "state_schema": "TypedDict + Annotated[list, add_messages]；并行分支写同一 key 必须声明 reducer，否则 InvalidUpdateError。",
+    "role_message_isolation": "LG2 必须按角色分桶（如 state[\"role_messages\"][role]），assembler/verifier 不得看到 solver 历史；禁用单一共享全局历史。",
+    "checkpointer": "计时对照关闭 checkpointer，durability 统一 \"exit\"；另做一组开 InMemorySaver 的延迟对照。",
+    "router_coverage": "每个条件边 router 必须对 path_map 全覆盖，单测穷举。"
+  },
+  "locked_eval_policy": {
+    "protected_eval_sets": ["eval_task1_testlike:locked", "task2_official_125"],
+    "allowlist_file": "artifacts/eval/FROZEN_CONFIGS.json",
+    "access_log": "artifacts/eval/locked_access.log",
+    "rule": "读取 locked 或官方 125 之前必须校验 config_sha256 ∈ 白名单；不在白名单 → 拒绝并非零退出（禁止用 || echo 吞掉失败）。",
+    "config_hash_definition": "sha256 over canonical JSON of the resolved run config = {config_id, track, framework, task, eval_set, split, seeds, toolset_sha256, tools_sha256_by_role, system_prompt_sha256, sampling, max_llm_calls, tool_choice, extra}。`extra` 承载配置特有的字段（如基线的 repair / prompt_mode）；两套框架对同一逻辑配置必须构造出**完全相同**的 payload。运行规模（n_items / limit）**不属于**配置身份，不得进哈希。",
+    "log_format": "每行一个 JSON 对象，键序固定：ts, event, actor, eval_set, split, config_id, track, framework, config_sha256, allowlist_file, decision, run_id, n_records；UTF-8、追加写、单行不换行。",
+    "decision_values": ["allow", "deny"],
+    "gold_import_guard": "task2_labels.json / task2_answer_refs.json 只允许 eval 包读取；agent 侧 import 图禁止出现 miniagent.eval，且每次金标读取写日志。"
+  }
+}

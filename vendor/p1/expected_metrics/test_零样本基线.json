@@ -1,0 +1,101 @@
+{
+  "pred_file": "preds/final_zero_shot/predictions.json",
+  "device": "cpu",
+  "split": "test",
+  "sacrebleu_version": "2.6.0",
+  "aggregation_regression": [
+    {
+      "name": "CCL25 baseline Qwen2.5-7B zero-shot",
+      "taskB_recomputed": 0.5637,
+      "taskB_published": 0.564,
+      "total_recomputed": 0.6674,
+      "total_published": 0.667
+    },
+    {
+      "name": "CCL25 rank7 Qwen2.5-14B QLoRA",
+      "taskB_recomputed": 0.582,
+      "taskB_published": 0.582,
+      "total_recomputed": 0.7145,
+      "total_published": 0.7147
+    }
+  ],
+  "task1": {
+    "available": false,
+    "reason": "官方 test_task1.json 不含 ans_qa_words / ans_qa_sents / choose_id，参考答案由主办方私有持有，本地无法评测 task1；task1 的结论性分数来自验证集（轨道 A）。",
+    "n_predictions": 327
+  },
+  "task2": {
+    "counts": {
+      "total": 125,
+      "answers_compared": 63,
+      "n_ref_from_annotation_proxy": 63
+    },
+    "coverage": {
+      "n_predictions": 125,
+      "n_gold_records": 125,
+      "n_matched_records": 125
+    },
+    "flag_acc": 0.648,
+    "flag_precision": 1.0,
+    "flag_recall": 0.5888,
+    "flag_f1": 0.7412,
+    "answer_bertscore": 0.6153,
+    "answer_bertscore_detail": {
+      "f1": 0.6153,
+      "precision": 0.5763,
+      "recall": 0.6625,
+      "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.19.0)",
+      "n": 63
+    },
+    "flag_detail": {
+      "accuracy": 0.648,
+      "macro_f1": 0.5956,
+      "per_class": {
+        "0": {
+          "precision": 0.2903,
+          "recall": 1.0,
+          "f1": 0.45,
+          "support": 18
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5888,
+          "f1": 0.7412,
+          "support": 107
+        }
+      },
+      "confusion_matrix": {
+        "0": {
+          "0": 18
+        },
+        "1": {
+          "1": 63,
+          "0": 44
+        }
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "total": 125
+    },
+    "Task2_score": 0.6317,
+    "gold_source": "artifacts/task2_labels.json（125 条人工标注）",
+    "answer_ref_source": "人工标注 reason 作参考答案代理（官方参考答案私有；绝对值与轨道 A 不可比，仅用于系统间横向对比）",
+    "trackB_flag_on_125": {
+      "n_all": 125,
+      "n_without_uncertain": 118,
+      "flag_acc_all": 0.648,
+      "flag_acc_without_uncertain": 0.6864
+    }
+  },
+  "summary": {
+    "Task1_score": null,
+    "Task1_unavailable_reason": "官方 test_task1.json 不含 ans_qa_words / ans_qa_sents / choose_id，参考答案由主办方私有持有，本地无法评测 task1；task1 的结论性分数来自验证集（轨道 A）。",
+    "Task2_score": 0.6317,
+    "flag_acc": 0.648,
+    "answer_bertscore": 0.6153,
+    "Score_2task": null,
+    "Score_2task_unavailable_reason": "task1 无金标，无法聚合"
+  }
+}

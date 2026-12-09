@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p2-miniagent"
+version = "0.1.0"
+description = "P2 MiniAgent：自研 Agent 运行时 + 多智能体编排 + 全链路可观测（古诗词理解评测载体）"
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=2.0",
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "pyyaml>=6.0",
+  "sacrebleu>=2.4",
+  "bert-score>=0.3.12",
+  "jieba>=0.42",
+  "tiktoken>=0.7",
+  "zstandard>=0.22",
+  "rank-bm25>=0.2",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+langgraph = ["langgraph==1.2.25", "langchain-openai>=1.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

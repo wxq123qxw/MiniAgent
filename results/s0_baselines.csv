@@ -1,0 +1,4 @@
+run_id,config_id,track,framework,task,eval_set,split,seed,n_items,format_success,pass_at_0.5,pass_at_0.4,pass_at_0.6,strict_pass,task1_score,task2_score,flag_acc,flag_precision,flag_recall,flag_f1,answer_bertscore,answers_compared,mean_llm_calls,mean_tool_calls,mean_tokens,mean_prompt_tokens,mean_completion_tokens,mean_cached_tokens,mean_cost_usd,latency_p50_ms,latency_p95_ms,tool_call_accuracy,degraded_rate,failure_modes
+B0_A_task1_p1dev,B0,A,,task1,eval_task1_p1dev,all,,31,1.0,0.870968,0.870968,0.677419,0.483871,0.5768,,,,,,,,1.0323,0.0,736.77,630.97,105.81,0.0,0.0,8000.0,10054.0,,0.0,"{""ok"": 31}"
+B0_A_task2_p1dev,B0,A,,task2,eval_task2_p1dev,all,,20,1.0,,,,,,0.7355,0.85,1.0,0.25,0.4,0.6211,1,1.0,0.0,375.55,346.25,29.3,0.0,0.0,2264.0,2609.3,,0.0,"{""ok"": 20}"
+B1_A_task1_p1dev,B1,A,,task1,eval_task1_p1dev,all,,31,1.0,0.903226,0.903226,0.645161,0.387097,0.5921,,,,,,,,1.0,0.0,4299.48,4196.1,103.39,0.0,0.0,8155.0,9727.0,,0.0,"{""ok"": 31}"

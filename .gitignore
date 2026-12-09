@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+runs/**/content/
+runs/**/states/
+web/node_modules/
+web/dist/
+.pytest_cache/
+.ruff_cache/
+*.log
+tmp/
+
+# 审计轨迹必须入库（方案 §5.5 / §20.5），不能被上面的 *.log 规则吞掉
+!artifacts/eval/gold_access.log
+!artifacts/eval/locked_access.log

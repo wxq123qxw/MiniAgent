@@ -1,0 +1,43 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit_answer",
+    "strict": true,
+    "description": "提交 task1 最终答案（终端工具）。idx 整数；ans_qa_words/ans_qa_sents 为 [{key,value}] 数组，key 是问句原文、value 是对应释义；choose_id 为 A/B/C/D。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "idx": {"type": "integer", "description": "题目编号"},
+        "ans_qa_words": {
+          "type": "array",
+          "description": "字词问句→释义；key 必须与本题 qa_words 逐字一致",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {"type": "string", "description": "问句原文"},
+              "value": {"type": "string", "description": "该问句的释义"}
+            },
+            "required": ["key", "value"],
+            "additionalProperties": false
+          }
+        },
+        "ans_qa_sents": {
+          "type": "array",
+          "description": "诗句问句→释义；key 必须与本题 qa_sents 逐字一致",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {"type": "string", "description": "问句原文"},
+              "value": {"type": "string", "description": "该问句的释义"}
+            },
+            "required": ["key", "value"],
+            "additionalProperties": false
+          }
+        },
+        "choose_id": {"type": "string", "enum": ["A", "B", "C", "D"], "description": "情感选项字母"}
+      },
+      "required": ["idx", "ans_qa_words", "ans_qa_sents", "choose_id"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "n_bootstrap": 1000,
+  "seed": 20261102,
+  "unit": {
+    "task1_poems": 31,
+    "task2_records": 20
+  },
+  "groups": {
+    "零样本": {
+      "mean": 0.5967,
+      "ci95": [
+        0.4563,
+        0.694
+      ]
+    },
+    "LoRA A": {
+      "mean": 0.648,
+      "ci95": [
+        0.4849,
+        0.7608
+      ]
+    },
+    "LoRA B": {
+      "mean": 0.737,
+      "ci95": [
+        0.5389,
+        0.7979
+      ]
+    },
+    "LoRA C": {
+      "mean": 0.6913,
+      "ci95": [
+        0.5152,
+        0.7506
+      ]
+    }
+  },
+  "pairwise": {
+    "零样本 - LoRA A": {
+      "mean_diff": -0.0512,
+      "ci95": [
+        -0.0909,
+        -0.0074
+      ],
+      "p_left_greater": 0.003
+    },
+    "零样本 - LoRA B": {
+      "mean_diff": -0.1402,
+      "ci95": [
+        -0.3024,
+        -0.0134
+      ],
+      "p_left_greater": 0.006
+    },
+    "零样本 - LoRA C": {
+      "mean_diff": -0.0946,
+      "ci95": [
+        -0.2469,
+        -0.0143
+      ],
+      "p_left_greater": 0.0
+    },
+    "LoRA A - LoRA B": {
+      "mean_diff": -0.089,
+      "ci95": [
+        -0.2689,
+        0.0194
+      ],
+      "p_left_greater": 0.193
+    },
+    "LoRA A - LoRA C": {
+      "mean_diff": -0.0434,
+      "ci95": [
+        -0.2161,
+        0.0213
+      ],
+      "p_left_greater": 0.51
+    },
+    "LoRA B - LoRA C": {
+      "mean_diff": 0.0456,
+      "ci95": [
+        -0.0199,
+        0.2647
+      ],
+      "p_left_greater": 0.769
+    }
+  }
+}
