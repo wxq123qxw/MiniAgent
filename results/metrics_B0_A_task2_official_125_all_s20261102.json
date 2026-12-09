@@ -1,0 +1,1182 @@
+{
+  "run_id": "B0_A_task2_official_125_all_s20261102",
+  "run_dir": "E:/B/P2_MiniAgent/runs/s4/B0_A_task2_official_125_all_s20261102",
+  "device": "cpu",
+  "sacrebleu_version": "2.6.0",
+  "aggregation_regression": [
+    {
+      "name": "CCL25 baseline Qwen2.5-7B zero-shot",
+      "taskB_recomputed": 0.5637,
+      "taskB_published": 0.564,
+      "total_recomputed": 0.6674,
+      "total_published": 0.667
+    },
+    {
+      "name": "CCL25 rank7 Qwen2.5-14B QLoRA",
+      "taskB_recomputed": 0.582,
+      "taskB_published": 0.582,
+      "total_recomputed": 0.7145,
+      "total_published": 0.7147
+    }
+  ],
+  "meta": {
+    "run_id": "B0_A_task2_official_125_all_s20261102",
+    "config_sha256": "f3669a6987dd19c4309a5e19b528db7f362980425f345c321c859d85cdcb3914",
+    "config_id": "B0",
+    "track": "A",
+    "task": "task2",
+    "eval_set": "task2_official_125",
+    "split": "all",
+    "split_sizes": {
+      "all": 125
+    },
+    "n_items": 125,
+    "wall_seconds": 29.22,
+    "llm_calls_total": 125,
+    "llm_calls_mean": 1.0,
+    "prompt_tokens": 44147,
+    "completion_tokens": 5067,
+    "cached_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_ms_p50": 3187.0,
+    "latency_ms_p95": 5800.4,
+    "retries_total": 0,
+    "truncated_calls": 0,
+    "parse_ok_rate": 0.992,
+    "termination_counts": {
+      "ok": 124,
+      "empty_record": 1
+    },
+    "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库",
+    "run_dir": "E:/B/P2_MiniAgent/runs/s4/B0_A_task2_official_125_all_s20261102"
+  },
+  "excluded_idx": [],
+  "task2": {
+    "counts": {
+      "total": 125,
+      "answers_compared": 64,
+      "n_ref_from_annotation_proxy": 64
+    },
+    "coverage": {
+      "n_predictions": 125,
+      "n_gold_records": 125,
+      "n_matched_records": 125
+    },
+    "flag_acc": 0.648,
+    "flag_precision": 0.9846,
+    "flag_recall": 0.5981,
+    "flag_f1": 0.7442,
+    "answer_bertscore": 0.6153,
+    "answer_bertscore_detail": {
+      "f1": 0.6153,
+      "precision": 0.5796,
+      "recall": 0.6582,
+      "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+      "n": 64
+    },
+    "flag_detail": {
+      "accuracy": 0.648,
+      "macro_f1": 0.59,
+      "per_class": {
+        "0": {
+          "precision": 0.2833,
+          "recall": 0.9444,
+          "f1": 0.4359,
+          "support": 18
+        },
+        "1": {
+          "precision": 0.9846,
+          "recall": 0.5981,
+          "f1": 0.7442,
+          "support": 107
+        }
+      },
+      "confusion_matrix": {
+        "0": {
+          "0": 17,
+          "1": 1
+        },
+        "1": {
+          "1": 64,
+          "0": 43
+        }
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "total": 125
+    },
+    "Task2_score": 0.6317,
+    "gold_source": "vendor/p1 的人工 flag 标注（125 条）+ 答案参考答案代理",
+    "item_metrics": {
+      "n_items": 125,
+      "format_success": 0.992,
+      "format_success_l1b": 0.992,
+      "flag_accuracy": 0.648
+    },
+    "items": [
+      {
+        "idx": 0,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 1,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 2,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 3,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 4,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 5,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 6,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 7,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 8,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 9,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 10,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 11,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 12,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 13,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 14,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 15,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 16,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 17,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 18,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 19,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 20,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 21,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 22,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 23,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 24,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 25,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 26,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 27,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 28,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 29,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 30,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 31,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 32,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 33,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 34,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 35,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 36,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 37,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 38,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 39,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 40,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 41,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 42,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 43,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 44,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 45,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 46,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 47,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 48,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 49,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 50,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 51,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 52,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 53,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 54,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 55,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 56,
+        "flag_item": 1.0,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "flag=1 但 answer 为空"
+        ],
+        "l1b_problems": [
+          "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+        ]
+      },
+      {
+        "idx": 57,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 58,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 59,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 60,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 61,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 62,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 63,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 64,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 65,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 66,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 67,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 68,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 69,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 70,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 71,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 72,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 73,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 74,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 75,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 76,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 77,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 78,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 79,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 80,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 81,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 82,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 83,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 84,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 85,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 86,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 87,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 88,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 89,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 90,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 91,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 92,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 93,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 94,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 95,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 96,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 97,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 98,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 99,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 100,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 101,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 102,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 103,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 104,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 105,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 106,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 107,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 108,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 109,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 110,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 111,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 112,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 113,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 114,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 115,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 116,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 117,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 118,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 119,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 120,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 121,
+        "flag_item": 0.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 122,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 123,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      },
+      {
+        "idx": 124,
+        "flag_item": 1.0,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": []
+      }
+    ],
+    "flag_metrics_all": {
+      "flag_acc": 0.648,
+      "flag_precision": 0.9846,
+      "flag_recall": 0.5981,
+      "flag_f1": 0.7442,
+      "macro_f1": 0.59,
+      "n": 125,
+      "confusion_matrix": {
+        "0": {
+          "0": 17,
+          "1": 1
+        },
+        "1": {
+          "1": 64,
+          "0": 43
+        }
+      }
+    },
+    "flag_metrics_without_uncertain": {
+      "flag_acc": 0.6864,
+      "flag_precision": 0.9846,
+      "flag_recall": 0.64,
+      "flag_f1": 0.7758,
+      "macro_f1": 0.6273,
+      "n": 118,
+      "confusion_matrix": {
+        "0": {
+          "0": 17,
+          "1": 1
+        },
+        "1": {
+          "1": 64,
+          "0": 36
+        }
+      }
+    },
+    "trackB_flag_on_125": {
+      "n_all": 125,
+      "n_without_uncertain": 118,
+      "flag_acc_all": 0.648,
+      "flag_acc_without_uncertain": 0.6864
+    },
+    "trivial_baselines": {
+      "n": 125,
+      "all_ones_flag_acc": 0.856,
+      "all_zeros_flag_acc": 0.144,
+      "n_flag1": 107,
+      "n_flag0": 18
+    },
+    "answers_compared": 64,
+    "answer_bertscore_scope": "金标 flag=1 ∧ 预测 flag=1 ∧ 存在参考答案 的交集；被跳过的条目不记 0（分母由 agent 自己的 flag 决策决定，存在选择性偏差）"
+  },
+  "bert_fingerprint": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+  "summary": {
+    "Task2_score": 0.6317,
+    "flag_acc": 0.648,
+    "answer_bertscore": 0.6153
+  }
+}

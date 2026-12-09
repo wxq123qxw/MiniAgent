@@ -1,0 +1,39 @@
+{
+  "config_id": "B0N",
+  "track": "A",
+  "framework": "none",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "seeds": [
+    20261101,
+    20261102,
+    20261103,
+    20261104,
+    20261105,
+    20261106
+  ],
+  "toolset_sha256": null,
+  "tools_sha256_by_role": {},
+  "system_prompt_sha256": {
+    "baseline": "58444b8335c602f374ffd8aa1fab4e3e813177a96329ddb272189e71f20bd1e1"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "max_tokens": 520,
+    "seed": 20261101,
+    "thinking": "n/a",
+    "n": 6
+  },
+  "max_llm_calls": null,
+  "tool_choice": null,
+  "extra": {
+    "n": 6,
+    "prompt_mode": "zero_shot",
+    "repair": "none",
+    "aggregation": "vote+validator"
+  },
+  "config_sha256": "bca04e1b7bb7f455de1e1ab4972363840ade33733c8f9ea448a9fd009c86340f",
+  "n_items": 104,
+  "limit": 0
+}

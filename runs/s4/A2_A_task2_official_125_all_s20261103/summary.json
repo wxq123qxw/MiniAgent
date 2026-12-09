@@ -1,0 +1,35 @@
+{
+  "run_id": "A2_A_task2_official_125_all_s20261103",
+  "config_sha256": "53d6c81eb324939d11494b12e25e2cf8cda50d6355aaf5f8a16f62b6bf56c85f",
+  "config_id": "A2",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "track": "A",
+  "task": "task2",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "split_sizes": {
+    "all": 125
+  },
+  "n_items": 125,
+  "n_failed_items": 0,
+  "wall_seconds": 62.78,
+  "llm_calls_total": 204,
+  "llm_calls_mean": 1.632,
+  "tool_calls_total": 233,
+  "prompt_tokens": 325244,
+  "completion_tokens": 10720,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 7031.0,
+  "latency_ms_p95": 9243.6,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 125
+  },
+  "degraded_items": 0,
+  "errors": [],
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

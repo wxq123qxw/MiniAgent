@@ -1,0 +1,47 @@
+{
+  "config_id": "A3",
+  "track": "A",
+  "framework": "miniagent",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "seeds": [
+    20261103
+  ],
+  "toolset_sha256": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
+  "tools_sha256_by_role": {
+    "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+    "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+    "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+  },
+  "system_prompt_sha256": {
+    "solver_words": "bd83276b40eb3661f73ffa53974a0fe8b1eec9afeebcb792d39b9517f32c68c9",
+    "solver_sents": "412b00ff8b6936963c6f38d947e382c5514ed4022e2c3ae348b77a2dd5f5d0bc",
+    "solver_emotion": "4a7467e2059b081afc352f0a1d58d257f8130297f59fa6d303bafc4fc1d0aef5"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "max_tokens": 512,
+    "seed": 20261103,
+    "thinking": "n/a"
+  },
+  "max_llm_calls": 12,
+  "tool_choice": {
+    "default": "auto",
+    "final_step": {
+      "type": "function",
+      "function": {
+        "name": "submit_answer"
+      }
+    }
+  },
+  "extra": {
+    "runner": "run_agent",
+    "toolset_id": "task1_trackA",
+    "long_term_rules": true,
+    "prefix_cache_protocol": "seed_derived_order+drift_control"
+  },
+  "config_sha256": "362859218de52e3dd909694fc6f19c67ecf0beb10a509259ba9070437427881a",
+  "n_items": 104,
+  "limit": 0
+}

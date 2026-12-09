@@ -1,0 +1,1012 @@
+{
+  "run_id": "B0_A_task2_official_125_all_s20261102_drift",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "task1": null,
+  "task2": [
+    {
+      "idx": 0,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 1,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 2,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 3,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 4,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 5,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 6,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 7,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 8,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 9,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 10,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 11,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 12,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 13,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 14,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 15,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 16,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 17,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 18,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 19,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 20,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 21,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 22,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 23,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 24,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 25,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 26,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 27,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 28,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 29,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 30,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 31,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 32,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 33,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 34,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 35,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 36,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 37,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 38,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 39,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 40,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 41,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 42,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 43,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 44,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 45,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 46,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 47,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 48,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 49,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 50,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 51,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 52,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 53,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 54,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 55,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 56,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 57,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 58,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 59,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 60,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 61,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 62,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 63,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 64,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 65,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 66,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 67,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 68,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 69,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 70,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 71,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 72,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 73,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 74,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 75,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 76,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 77,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 78,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 79,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 80,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 81,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 82,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 83,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 84,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 85,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 86,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 87,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 88,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 89,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 90,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 91,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 92,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 93,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 94,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 95,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 96,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 97,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 98,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 99,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 100,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 101,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 102,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 103,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 104,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 105,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 106,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 107,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 108,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 109,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 110,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 111,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 112,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 113,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 114,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 115,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 116,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 117,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 118,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 119,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 120,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 121,
+      "flag_item": 0.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 122,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 123,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    },
+    {
+      "idx": 124,
+      "flag_item": 1.0,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": []
+    }
+  ]
+}

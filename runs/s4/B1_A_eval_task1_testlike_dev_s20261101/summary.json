@@ -1,0 +1,30 @@
+{
+  "run_id": "B1_A_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "47f9150194e4704790d6c47bd19e3901fcd80e05f4269d2b1fb8222b9e201d65",
+  "config_id": "B1",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "wall_seconds": 38.3,
+  "llm_calls_total": 61,
+  "llm_calls_mean": 1.356,
+  "prompt_tokens": 191180,
+  "completion_tokens": 6771,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 11843.0,
+  "latency_ms_p95": 16637.0,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 45
+  },
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

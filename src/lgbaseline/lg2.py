@@ -887,10 +887,15 @@ class LG2Runner:
                 notes.append(f"llm_error: {type(exc).__name__}: {exc}")
                 return finish(ok=False, termination="llm_error", record=last_record)
 
-            self._add_usage(usage, response)
-            budget.prompt_tokens += int(usage["prompt_tokens"])
-            budget.completion_tokens += int(usage["completion_tokens"])
-            budget.cached_tokens += int(usage["cached_tokens"])
+            # 记账：``delta`` = **本次**调用的 usage。
+            # item 级 ``budget`` 只能累加 delta（各次调用之和）；
+            # 若在这里加角色级累计值 ``usage``，第 k 次调用会把「前 k 次之和」
+            # 再加一遍 → 三角累加（token 计数被放大）。角色级累计值 ``usage``
+            # 本身语义不变（用于 ``role_usage`` / 落盘）。
+            delta = self._add_usage(usage, response)
+            budget.prompt_tokens += int(delta["prompt_tokens"])
+            budget.completion_tokens += int(delta["completion_tokens"])
+            budget.cached_tokens += int(delta["cached_tokens"])
 
             ai_message = (
                 response if isinstance(response, AIMessage) else AIMessage(content=str(response))
@@ -1079,8 +1084,19 @@ class LG2Runner:
         return _maybe_await(bound.ainvoke(messages))
 
     @staticmethod
-    def _add_usage(usage: dict[str, int], response: Any) -> None:
-        """把本次调用的 usage 累加进本角色的计数（缺 usage 时按 0 计）。"""
+    def _add_usage(usage: dict[str, int], response: Any) -> dict[str, int]:
+        """把本次调用的 usage 累加进本角色的计数（缺 usage 时按 0 计）。
+
+        **返回本次调用的增量**（delta），供 **item 级** ``budget`` 记账使用。
+
+        .. warning::
+            **坑（勿改回）**：``usage`` 是**角色级累计值**（本角色历次调用之和），
+            而 item 级的 ``budget`` 必须记「**本次调用**的 usage」。
+            若把角色级累计值直接加进 item 级 budget，第 k 次调用加进 budget 的
+            却是「前 k 次之和」→ **三角累加**（token 计数被放大成 O(k²)）。
+            因此这里返回 delta：角色级累计语义不变，item 级 budget 得到
+            「各次调用 usage 之和」。
+        """
         meta = getattr(response, "usage_metadata", None) or {}
         if not isinstance(meta, Mapping):
             meta = {}
@@ -1088,9 +1104,15 @@ class LG2Runner:
         cached = 0
         if isinstance(details, Mapping):
             cached = int(details.get("cache_read") or 0)
-        usage["prompt_tokens"] += int(meta.get("input_tokens") or 0)
-        usage["completion_tokens"] += int(meta.get("output_tokens") or 0)
-        usage["cached_tokens"] += cached
+        delta = {
+            "prompt_tokens": int(meta.get("input_tokens") or 0),
+            "completion_tokens": int(meta.get("output_tokens") or 0),
+            "cached_tokens": cached,
+        }
+        usage["prompt_tokens"] += delta["prompt_tokens"]
+        usage["completion_tokens"] += delta["completion_tokens"]
+        usage["cached_tokens"] += delta["cached_tokens"]
+        return delta
 
     # ------------------------------------------------------------------ 其它
     @staticmethod

@@ -1,0 +1,29 @@
+{
+  "run_id": "B0_A_task2_official_125_all_s20261101_drift",
+  "config_sha256": "57e48830b688ca53525005fcb8ecda132951c55e8774481c46b1b0c9e09a6962",
+  "config_id": "B0",
+  "track": "A",
+  "task": "task2",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "split_sizes": {
+    "all": 125
+  },
+  "n_items": 125,
+  "wall_seconds": 29.2,
+  "llm_calls_total": 125,
+  "llm_calls_mean": 1.0,
+  "prompt_tokens": 44147,
+  "completion_tokens": 4982,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 2468.0,
+  "latency_ms_p95": 5528.2,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 125
+  },
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

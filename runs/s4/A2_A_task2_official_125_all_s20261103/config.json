@@ -1,0 +1,43 @@
+{
+  "config_id": "A2",
+  "track": "A",
+  "framework": "miniagent",
+  "task": "task2",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "seeds": [
+    20261103
+  ],
+  "toolset_sha256": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
+  "tools_sha256_by_role": {
+    "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
+  },
+  "system_prompt_sha256": {
+    "solver_task2": "9b22ec7c840541d69520076ebb8d83c4e54d5c3ae260d388c3697c69fc5803bc"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "max_tokens": 512,
+    "seed": 20261103,
+    "thinking": "n/a"
+  },
+  "max_llm_calls": 8,
+  "tool_choice": {
+    "default": "auto",
+    "final_step": {
+      "type": "function",
+      "function": {
+        "name": "submit_answer"
+      }
+    }
+  },
+  "extra": {
+    "runner": "run_agent",
+    "toolset_id": "task2_trackA",
+    "long_term_rules": false,
+    "prefix_cache_protocol": "seed_derived_order+drift_control"
+  },
+  "config_sha256": "53d6c81eb324939d11494b12e25e2cf8cda50d6355aaf5f8a16f62b6bf56c85f",
+  "n_items": 125,
+  "limit": 0
+}

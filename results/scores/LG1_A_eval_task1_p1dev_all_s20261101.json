@@ -1,0 +1,645 @@
+{
+  "run_id": "LG1_A_eval_task1_p1dev_all_s20261101",
+  "eval_set": "eval_task1_p1dev",
+  "split": "all",
+  "task1": [
+    {
+      "idx": 0,
+      "word_item": 0.354903,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.118301,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少句条: 身无彩凤双飞翼",
+        "缺少句条: 隔座送钩春酒暖"
+      ],
+      "l1b_problems": [
+        "ans_qa_sents 缺少键: ['身无彩凤双飞翼', '隔座送钩春酒暖']"
+      ],
+      "word_scores": [
+        0.307761,
+        0.402044
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 1,
+      "word_item": 0.452621,
+      "sent_item": 0.553513,
+      "emo_item": 1.0,
+      "poem_item": 0.668711,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.540146,
+        0.365095
+      ],
+      "sent_scores": [
+        0.514872,
+        0.592154
+      ]
+    },
+    {
+      "idx": 2,
+      "word_item": 0.416534,
+      "sent_item": 0.494392,
+      "emo_item": 0.0,
+      "poem_item": 0.303642,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.388883,
+        0.444185
+      ],
+      "sent_scores": [
+        0.654295,
+        0.334488
+      ]
+    },
+    {
+      "idx": 3,
+      "word_item": 0.424556,
+      "sent_item": 0.638181,
+      "emo_item": 0.0,
+      "poem_item": 0.354246,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.368294,
+        0.39527,
+        0.510103
+      ],
+      "sent_scores": [
+        0.638181
+      ]
+    },
+    {
+      "idx": 4,
+      "word_item": 0.344821,
+      "sent_item": 0.335011,
+      "emo_item": 1.0,
+      "poem_item": 0.559944,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.494425,
+        0.2448,
+        0.295237
+      ],
+      "sent_scores": [
+        0.348484,
+        0.321538
+      ]
+    },
+    {
+      "idx": 5,
+      "word_item": 0.413402,
+      "sent_item": 0.542432,
+      "emo_item": 1.0,
+      "poem_item": 0.651945,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.273875,
+        0.484565,
+        0.481766
+      ],
+      "sent_scores": [
+        0.542432
+      ]
+    },
+    {
+      "idx": 6,
+      "word_item": 0.307215,
+      "sent_item": 0.530229,
+      "emo_item": 1.0,
+      "poem_item": 0.612481,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.29914,
+        0.31529
+      ],
+      "sent_scores": [
+        0.530229
+      ]
+    },
+    {
+      "idx": 7,
+      "word_item": 0.320203,
+      "sent_item": 0.396276,
+      "emo_item": 1.0,
+      "poem_item": 0.572159,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.30826,
+        0.332145
+      ],
+      "sent_scores": [
+        0.396276
+      ]
+    },
+    {
+      "idx": 8,
+      "word_item": 0.0,
+      "sent_item": 0.474286,
+      "emo_item": 1.0,
+      "poem_item": 0.491429,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 深林",
+        "缺少词条: 啸（xiào）"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['啸（xiào）', '深林']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.474286
+      ]
+    },
+    {
+      "idx": 10,
+      "word_item": 0.481604,
+      "sent_item": 0.363893,
+      "emo_item": 1.0,
+      "poem_item": 0.615166,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.507671,
+        0.577647,
+        0.359494
+      ],
+      "sent_scores": [
+        0.29786,
+        0.429927
+      ]
+    },
+    {
+      "idx": 12,
+      "word_item": 0.0,
+      "sent_item": 0.787723,
+      "emo_item": 1.0,
+      "poem_item": 0.595908,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 黄鹂",
+        "缺少词条: 春",
+        "缺少词条: 寂寞"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['寂寞', '春', '黄鹂']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.814671,
+        0.760776
+      ]
+    },
+    {
+      "idx": 13,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 柔蓝",
+        "缺少词条: 萦",
+        "缺少词条: 窈窕",
+        "缺少句条: 欹眠似听朝鸡早",
+        "缺少句条: 忽忆故人今总老"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['柔蓝', '窈窕', '萦']",
+        "ans_qa_sents 缺少键: ['忽忆故人今总老', '欹眠似听朝鸡早']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 14,
+      "word_item": 0.331415,
+      "sent_item": 0.711056,
+      "emo_item": 0.0,
+      "poem_item": 0.34749,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.27504,
+        0.295514,
+        0.423692
+      ],
+      "sent_scores": [
+        1.0,
+        0.422111
+      ]
+    },
+    {
+      "idx": 15,
+      "word_item": 0.0,
+      "sent_item": 0.486177,
+      "emo_item": 1.0,
+      "poem_item": 0.495392,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 风荷举",
+        "缺少词条: 沉香",
+        "缺少词条: 旅"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['旅', '沉香', '风荷举']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.486177
+      ]
+    },
+    {
+      "idx": 16,
+      "word_item": 0.0,
+      "sent_item": 0.369491,
+      "emo_item": 0.0,
+      "poem_item": 0.123164,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 强乐",
+        "缺少词条: 黯黯"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['强乐', '黯黯']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.370046,
+        0.368936
+      ]
+    },
+    {
+      "idx": 17,
+      "word_item": 0.0,
+      "sent_item": 0.378611,
+      "emo_item": 1.0,
+      "poem_item": 0.459537,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 徊徨",
+        "缺少词条: 月皎"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['徊徨', '月皎']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.336075,
+        0.421147
+      ]
+    },
+    {
+      "idx": 18,
+      "word_item": 0.631496,
+      "sent_item": 0.355945,
+      "emo_item": 1.0,
+      "poem_item": 0.66248,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.262992,
+        1.0
+      ],
+      "sent_scores": [
+        0.355945
+      ]
+    },
+    {
+      "idx": 19,
+      "word_item": 0.356376,
+      "sent_item": 0.449723,
+      "emo_item": 0.0,
+      "poem_item": 0.268699,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.355754,
+        0.356997
+      ],
+      "sent_scores": [
+        0.449723
+      ]
+    },
+    {
+      "idx": 20,
+      "word_item": 0.275834,
+      "sent_item": 0.288601,
+      "emo_item": 0.0,
+      "poem_item": 0.188145,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.297246,
+        0.272542,
+        0.257713
+      ],
+      "sent_scores": [
+        0.288601
+      ]
+    },
+    {
+      "idx": 21,
+      "word_item": 0.528033,
+      "sent_item": 0.586752,
+      "emo_item": 0.0,
+      "poem_item": 0.371595,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.470784,
+        0.585282
+      ],
+      "sent_scores": [
+        0.508276,
+        0.665227
+      ]
+    },
+    {
+      "idx": 22,
+      "word_item": 0.411382,
+      "sent_item": 0.381992,
+      "emo_item": 1.0,
+      "poem_item": 0.597791,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.299976,
+        0.522789
+      ],
+      "sent_scores": [
+        0.381992
+      ]
+    },
+    {
+      "idx": 23,
+      "word_item": 0.497201,
+      "sent_item": 0.572029,
+      "emo_item": 1.0,
+      "poem_item": 0.689744,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.725173,
+        0.41934,
+        0.347092
+      ],
+      "sent_scores": [
+        0.572029
+      ]
+    },
+    {
+      "idx": 24,
+      "word_item": 0.492573,
+      "sent_item": 0.279703,
+      "emo_item": 0.0,
+      "poem_item": 0.257425,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.521682,
+        0.463464
+      ],
+      "sent_scores": [
+        0.279703
+      ]
+    },
+    {
+      "idx": 25,
+      "word_item": 0.0,
+      "sent_item": 0.476045,
+      "emo_item": 1.0,
+      "poem_item": 0.492015,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 桃花流水",
+        "缺少词条: 蓑衣",
+        "缺少词条: 西塞山"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['桃花流水', '蓑衣', '西塞山']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.476045
+      ]
+    },
+    {
+      "idx": 26,
+      "word_item": 0.0,
+      "sent_item": 0.509945,
+      "emo_item": 1.0,
+      "poem_item": 0.503315,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 衰",
+        "缺少词条: 蜀江",
+        "缺少词条: 上头"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['上头', '蜀江', '衰']"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.509945
+      ]
+    },
+    {
+      "idx": 27,
+      "word_item": 0.454338,
+      "sent_item": 0.416192,
+      "emo_item": 1.0,
+      "poem_item": 0.62351,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.608618,
+        0.300057
+      ],
+      "sent_scores": [
+        0.416192
+      ]
+    },
+    {
+      "idx": 28,
+      "word_item": 0.318511,
+      "sent_item": 0.515498,
+      "emo_item": 1.0,
+      "poem_item": 0.611336,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.263618,
+        0.260027,
+        0.431887
+      ],
+      "sent_scores": [
+        0.515498
+      ]
+    },
+    {
+      "idx": 29,
+      "word_item": 0.645389,
+      "sent_item": 0.456948,
+      "emo_item": 1.0,
+      "poem_item": 0.700779,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.290777,
+        1.0
+      ],
+      "sent_scores": [
+        0.456948
+      ]
+    },
+    {
+      "idx": 30,
+      "word_item": 0.39395,
+      "sent_item": 0.437874,
+      "emo_item": 1.0,
+      "poem_item": 0.610608,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.423754,
+        0.364147
+      ],
+      "sent_scores": [
+        0.437874
+      ]
+    },
+    {
+      "idx": 31,
+      "word_item": 0.387547,
+      "sent_item": 0.361282,
+      "emo_item": 1.0,
+      "poem_item": 0.582943,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.348685,
+        0.42641
+      ],
+      "sent_scores": [
+        0.361282
+      ]
+    },
+    {
+      "idx": 32,
+      "word_item": 0.304004,
+      "sent_item": 0.476553,
+      "emo_item": 0.0,
+      "poem_item": 0.260186,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.315259,
+        0.316532,
+        0.28022
+      ],
+      "sent_scores": [
+        0.469534,
+        0.483572
+      ]
+    }
+  ],
+  "task2": null
+}

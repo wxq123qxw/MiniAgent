@@ -1,0 +1,2459 @@
+{
+  "run_id": "B0N_A_eval_task1_testlike_locked_s20261102",
+  "run_dir": "E:/B/P2_MiniAgent/runs/s4/B0N_A_eval_task1_testlike_locked_s20261102",
+  "device": "cpu",
+  "sacrebleu_version": "2.6.0",
+  "aggregation_regression": [
+    {
+      "name": "CCL25 baseline Qwen2.5-7B zero-shot",
+      "taskB_recomputed": 0.5637,
+      "taskB_published": 0.564,
+      "total_recomputed": 0.6674,
+      "total_published": 0.667
+    },
+    {
+      "name": "CCL25 rank7 Qwen2.5-14B QLoRA",
+      "taskB_recomputed": 0.582,
+      "taskB_published": 0.582,
+      "total_recomputed": 0.7145,
+      "total_published": 0.7147
+    }
+  ],
+  "meta": {
+    "run_id": "B0N_A_eval_task1_testlike_locked_s20261102",
+    "config_sha256": "be04a65848a9d19f162e50b6b83da4c3b9f1d7247cddbe0c1d5ccb44b5aad26b",
+    "config_id": "B0N",
+    "track": "A",
+    "task": "task1",
+    "n": 6,
+    "eval_set": "eval_task1_testlike",
+    "split": "locked",
+    "split_sizes": {
+      "dev": 45,
+      "locked": 104
+    },
+    "n_items": 104,
+    "wall_seconds": 3535.38,
+    "llm_calls_total": 624,
+    "llm_calls_mean": 6.0,
+    "prompt_tokens": 395754,
+    "completion_tokens": 92415,
+    "cached_tokens": 0,
+    "cost_usd": 0.0,
+    "termination_counts": {
+      "ok": 104
+    },
+    "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库",
+    "run_dir": "E:/B/P2_MiniAgent/runs/s4/B0N_A_eval_task1_testlike_locked_s20261102"
+  },
+  "excluded_idx": [],
+  "task1": {
+    "counts": {
+      "words": 300,
+      "sentences": 209,
+      "emotion": 104
+    },
+    "coverage": {
+      "n_predictions": 104,
+      "n_gold_records": 104,
+      "n_matched_records": 104
+    },
+    "bleu_words": 0.0984,
+    "bleu_sents": 0.1371,
+    "sim_words": 0.6921,
+    "sim_sents": 0.6154,
+    "emo_acc": 0.7692,
+    "word_score": 0.3953,
+    "sent_score": 0.3762,
+    "signatures": {
+      "bleu_words": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bleu_sents": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+      "bert_words": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+      "bert_sents": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)"
+    },
+    "detail": {
+      "bertscore_words": {
+        "f1": 0.6921,
+        "precision": 0.6873,
+        "recall": 0.7037,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+        "n": 300
+      },
+      "bertscore_sents": {
+        "f1": 0.6154,
+        "precision": 0.6076,
+        "recall": 0.6245,
+        "hash": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+        "n": 209
+      },
+      "emotion": {
+        "accuracy": 0.7692,
+        "macro_f1": 0.768,
+        "per_class": {
+          "A": {
+            "precision": 0.8182,
+            "recall": 0.6667,
+            "f1": 0.7347,
+            "support": 27
+          },
+          "B": {
+            "precision": 0.7143,
+            "recall": 0.8,
+            "f1": 0.7547,
+            "support": 25
+          },
+          "C": {
+            "precision": 0.7917,
+            "recall": 0.76,
+            "f1": 0.7755,
+            "support": 25
+          },
+          "D": {
+            "precision": 0.7667,
+            "recall": 0.8519,
+            "f1": 0.807,
+            "support": 27
+          }
+        },
+        "confusion_matrix": {
+          "A": {
+            "D": 5,
+            "A": 18,
+            "B": 2,
+            "C": 2
+          },
+          "B": {
+            "B": 20,
+            "A": 2,
+            "C": 2,
+            "D": 1
+          },
+          "C": {
+            "C": 19,
+            "B": 4,
+            "A": 1,
+            "D": 1
+          },
+          "D": {
+            "D": 23,
+            "C": 1,
+            "A": 1,
+            "B": 2
+          }
+        },
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "total": 104
+      },
+      "word_key_token_f1": 0.3585,
+      "sentence_semantic_coverage": 0.4412,
+      "rouge_words": {
+        "rouge1": 0.2578,
+        "rouge2": 0.0766,
+        "rougeL": 0.2497
+      },
+      "rouge_sents": {
+        "rouge1": 0.2357,
+        "rouge2": 0.078,
+        "rougeL": 0.2236
+      },
+      "chrf_words": {
+        "score": 0.1097,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 300
+      },
+      "chrfpp_words": {
+        "score": 0.0988,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 300
+      },
+      "chrf_sents": {
+        "score": 0.1317,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "n": 209
+      },
+      "chrfpp_sents": {
+        "score": 0.1136,
+        "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+        "n": 209
+      },
+      "ter_sents": {
+        "score": 0.9952,
+        "signature": "nrefs:1|case:lc|tok:tercom|norm:no|punct:yes|asian:no|version:2.6.0",
+        "n": 209
+      }
+    },
+    "sensitivity": {
+      "bleu_words_jieba": {
+        "score": 0.0984,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:zh|smooth:exp|version:2.6.0",
+        "n": 300
+      },
+      "bleu_words_word_level": {
+        "score": 0.0434,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 300
+      },
+      "bleu_sents_word_level": {
+        "score": 0.0529,
+        "signature": "nrefs:1|case:mixed|eff:yes|tok:none|smooth:exp|version:2.6.0",
+        "n": 209
+      },
+      "sim_words_rescaled": 0.3196,
+      "sim_sents_rescaled": 0.1499
+    },
+    "Task1_score": 0.5136,
+    "item_metrics": {
+      "n_items": 104,
+      "tau_primary": 0.5,
+      "primary_effect_sizes": [
+        "mean_poem_item",
+        "mean_word_item",
+        "mean_sent_item"
+      ],
+      "format_success": 0.75,
+      "format_success_l1b": 0.75,
+      "mean_word_item": 0.416098,
+      "mean_sent_item": 0.370253,
+      "mean_emo_item": 0.769231,
+      "mean_poem_item": 0.518527,
+      "n_word_questions": 300,
+      "n_sent_questions": 209,
+      "word_success_at_0.4": 0.416667,
+      "sent_success_at_0.4": 0.54067,
+      "emo_success": 0.769231,
+      "success_at_0.4": 0.567308,
+      "success_at_0.4_l1b": 0.567308,
+      "pass_at_0.4": 0.567308,
+      "pass_at_0.4_l1b": 0.567308,
+      "success_at_0.5": 0.557692,
+      "success_at_0.5_l1b": 0.557692,
+      "pass_at_0.5": 0.557692,
+      "pass_at_0.5_l1b": 0.557692,
+      "success_at_0.55": 0.538462,
+      "success_at_0.55_l1b": 0.538462,
+      "pass_at_0.55": 0.538462,
+      "pass_at_0.55_l1b": 0.538462,
+      "success_at_0.6": 0.365385,
+      "success_at_0.6_l1b": 0.365385,
+      "pass_at_0.6": 0.365385,
+      "pass_at_0.6_l1b": 0.365385,
+      "success_at_0.65": 0.144231,
+      "success_at_0.65_l1b": 0.144231,
+      "pass_at_0.65": 0.144231,
+      "pass_at_0.65_l1b": 0.144231,
+      "success_at_0.7": 0.048077,
+      "success_at_0.7_l1b": 0.048077,
+      "pass_at_0.7": 0.048077,
+      "pass_at_0.7_l1b": 0.048077,
+      "strict_pass": 0.240385,
+      "strict_pass_l1b": 0.240385
+    },
+    "items": [
+      {
+        "idx": 0,
+        "word_item": 0.362714,
+        "sent_item": 0.181741,
+        "emo_item": 0.0,
+        "poem_item": 0.181485,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 鸡鸣紫陌曙光寒，莺啭皇州春色阑。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[鸡鸣紫陌曙光寒，莺啭皇州春色阑。] 为空"
+        ],
+        "word_scores": [
+          0.38503,
+          0.340398
+        ],
+        "sent_scores": [
+          0.363481,
+          0.0
+        ]
+      },
+      {
+        "idx": 1,
+        "word_item": 0.363593,
+        "sent_item": 0.0,
+        "emo_item": 1.0,
+        "poem_item": 0.454531,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 碧文圆顶夜深缝。扇裁月魄羞难掩，车走雷声语未通",
+          "空句条: 曾是寂寥金烬暗，断无消息石榴红。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[曾是寂寥金烬暗，断无消息石榴红。] 为空",
+          "ans_qa_sents[碧文圆顶夜深缝。扇裁月魄羞难掩，车走雷声语未通] 为空"
+        ],
+        "word_scores": [
+          0.370961,
+          0.398533,
+          0.321285
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 2,
+        "word_item": 0.341224,
+        "sent_item": 0.371909,
+        "emo_item": 1.0,
+        "poem_item": 0.571044,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.317872,
+          0.41904,
+          0.286759
+        ],
+        "sent_scores": [
+          0.3693,
+          0.374519
+        ]
+      },
+      {
+        "idx": 3,
+        "word_item": 0.417069,
+        "sent_item": 0.418668,
+        "emo_item": 1.0,
+        "poem_item": 0.611913,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.43557,
+          0.307084,
+          0.508554
+        ],
+        "sent_scores": [
+          0.428539,
+          0.408797
+        ]
+      },
+      {
+        "idx": 5,
+        "word_item": 0.300004,
+        "sent_item": 0.43316,
+        "emo_item": 1.0,
+        "poem_item": 0.577722,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.329002,
+          0.264905,
+          0.306106
+        ],
+        "sent_scores": [
+          0.456938,
+          0.409382
+        ]
+      },
+      {
+        "idx": 7,
+        "word_item": 0.409087,
+        "sent_item": 0.473114,
+        "emo_item": 1.0,
+        "poem_item": 0.6274,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.413883,
+          0.404291
+        ],
+        "sent_scores": [
+          0.368261,
+          0.577968
+        ]
+      },
+      {
+        "idx": 10,
+        "word_item": 0.302432,
+        "sent_item": 0.388078,
+        "emo_item": 1.0,
+        "poem_item": 0.563503,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.261757,
+          0.307376,
+          0.338164
+        ],
+        "sent_scores": [
+          0.3333,
+          0.442856
+        ]
+      },
+      {
+        "idx": 12,
+        "word_item": 0.390027,
+        "sent_item": 0.397233,
+        "emo_item": 0.0,
+        "poem_item": 0.26242,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.460899,
+          0.363239,
+          0.345942
+        ],
+        "sent_scores": [
+          0.405894,
+          0.388572
+        ]
+      },
+      {
+        "idx": 13,
+        "word_item": 0.632226,
+        "sent_item": 0.0,
+        "emo_item": 1.0,
+        "poem_item": 0.544075,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: (身后意 一作：身后事)衣裳已施行看尽，针线犹存未忍开。",
+          "空句条: (身后意 一作：身后事)衣裳已施行看尽"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[(身后意 一作：身后事)衣裳已施行看尽] 为空",
+          "ans_qa_sents[(身后意 一作：身后事)衣裳已施行看尽，针线犹存未忍开。] 为空"
+        ],
+        "word_scores": [
+          0.471862,
+          0.424816,
+          1.0
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 14,
+        "word_item": 0.409507,
+        "sent_item": 0.374989,
+        "emo_item": 1.0,
+        "poem_item": 0.594832,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.33116,
+          0.367659,
+          0.529703
+        ],
+        "sent_scores": [
+          0.359941,
+          0.390036
+        ]
+      },
+      {
+        "idx": 15,
+        "word_item": 0.338611,
+        "sent_item": 0.376117,
+        "emo_item": 1.0,
+        "poem_item": 0.571576,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.336353,
+          0.320497,
+          0.358982
+        ],
+        "sent_scores": [
+          0.409365,
+          0.342869
+        ]
+      },
+      {
+        "idx": 16,
+        "word_item": 0.328104,
+        "sent_item": 0.483587,
+        "emo_item": 1.0,
+        "poem_item": 0.603897,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.302733,
+          0.293756,
+          0.387824
+        ],
+        "sent_scores": [
+          0.546495,
+          0.420678
+        ]
+      },
+      {
+        "idx": 17,
+        "word_item": 0.387146,
+        "sent_item": 0.187278,
+        "emo_item": 1.0,
+        "poem_item": 0.524808,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 夜深前殿按歌声。(湿 一作：尽)红颜未老恩先断，斜倚薰笼坐到明"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[夜深前殿按歌声。(湿 一作：尽)红颜未老恩先断，斜倚薰笼坐到明] 为空"
+        ],
+        "word_scores": [
+          0.409366,
+          0.311389,
+          0.440684
+        ],
+        "sent_scores": [
+          0.374557,
+          0.0
+        ]
+      },
+      {
+        "idx": 22,
+        "word_item": 0.354485,
+        "sent_item": 0.344869,
+        "emo_item": 1.0,
+        "poem_item": 0.566451,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.358039,
+          0.357135,
+          0.34828
+        ],
+        "sent_scores": [
+          0.365341,
+          0.324398
+        ]
+      },
+      {
+        "idx": 23,
+        "word_item": 0.37516,
+        "sent_item": 0.493609,
+        "emo_item": 1.0,
+        "poem_item": 0.622923,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.423072,
+          0.39552,
+          0.306887
+        ],
+        "sent_scores": [
+          0.402769,
+          0.58445
+        ]
+      },
+      {
+        "idx": 24,
+        "word_item": 0.410437,
+        "sent_item": 0.216795,
+        "emo_item": 1.0,
+        "poem_item": 0.54241,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 昨夜风开露井桃，未央前殿月轮高。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[昨夜风开露井桃，未央前殿月轮高。] 为空"
+        ],
+        "word_scores": [
+          0.471339,
+          0.364203,
+          0.395768
+        ],
+        "sent_scores": [
+          0.0,
+          0.43359
+        ]
+      },
+      {
+        "idx": 25,
+        "word_item": 0.355881,
+        "sent_item": 0.532146,
+        "emo_item": 1.0,
+        "poem_item": 0.629342,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.479062,
+          0.307944,
+          0.280638
+        ],
+        "sent_scores": [
+          0.565688,
+          0.498603
+        ]
+      },
+      {
+        "idx": 26,
+        "word_item": 0.334945,
+        "sent_item": 0.241962,
+        "emo_item": 1.0,
+        "poem_item": 0.525636,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 黄竹歌声动地哀。 八骏日行三万里"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[黄竹歌声动地哀。 八骏日行三万里] 为空"
+        ],
+        "word_scores": [
+          0.400033,
+          0.337602,
+          0.267199
+        ],
+        "sent_scores": [
+          0.0,
+          0.483924
+        ]
+      },
+      {
+        "idx": 27,
+        "word_item": 0.54639,
+        "sent_item": 0.436676,
+        "emo_item": 1.0,
+        "poem_item": 0.661022,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.505755,
+          0.39566,
+          0.737756
+        ],
+        "sent_scores": [
+          0.44042,
+          0.432932
+        ]
+      },
+      {
+        "idx": 28,
+        "word_item": 0.359105,
+        "sent_item": 0.2227,
+        "emo_item": 1.0,
+        "poem_item": 0.527268,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 娉娉袅袅十三余，豆蔻梢头二月初。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[娉娉袅袅十三余，豆蔻梢头二月初。] 为空"
+        ],
+        "word_scores": [
+          0.27391,
+          0.430214,
+          0.373191
+        ],
+        "sent_scores": [
+          0.4454,
+          0.0
+        ]
+      },
+      {
+        "idx": 29,
+        "word_item": 0.352298,
+        "sent_item": 0.376669,
+        "emo_item": 1.0,
+        "poem_item": 0.576322,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.366758,
+          0.337837
+        ],
+        "sent_scores": [
+          0.377456,
+          0.375883
+        ]
+      },
+      {
+        "idx": 31,
+        "word_item": 0.439874,
+        "sent_item": 0.524938,
+        "emo_item": 1.0,
+        "poem_item": 0.654937,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.395843,
+          0.556573,
+          0.367208
+        ],
+        "sent_scores": [
+          0.373372,
+          0.676504
+        ]
+      },
+      {
+        "idx": 32,
+        "word_item": 0.360114,
+        "sent_item": 0.0,
+        "emo_item": 1.0,
+        "poem_item": 0.453371,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 日暮东风怨啼鸟，落花犹似坠楼人。",
+          "空句条: 流水无情草自春。日暮东风怨啼鸟"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[日暮东风怨啼鸟，落花犹似坠楼人。] 为空",
+          "ans_qa_sents[流水无情草自春。日暮东风怨啼鸟] 为空"
+        ],
+        "word_scores": [
+          0.424693,
+          0.295534
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 33,
+        "word_item": 0.383997,
+        "sent_item": 0.423719,
+        "emo_item": 0.0,
+        "poem_item": 0.269239,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.31779,
+          0.353236,
+          0.480964
+        ],
+        "sent_scores": [
+          0.409287,
+          0.438151
+        ]
+      },
+      {
+        "idx": 34,
+        "word_item": 0.552229,
+        "sent_item": 0.0,
+        "emo_item": 1.0,
+        "poem_item": 0.51741,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 乘兴南游不戒严，九重谁省谏书函。",
+          "空句条: 九重谁省谏书函。 春风举国裁宫锦"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[乘兴南游不戒严，九重谁省谏书函。] 为空",
+          "ans_qa_sents[九重谁省谏书函。 春风举国裁宫锦] 为空"
+        ],
+        "word_scores": [
+          0.796626,
+          0.470058,
+          0.390002
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 35,
+        "word_item": 0.311048,
+        "sent_item": 0.188446,
+        "emo_item": 1.0,
+        "poem_item": 0.499831,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空词条: 烟花",
+          "空句条: 马上相逢无纸笔，凭君传语报平安。"
+        ],
+        "l1b_problems": [
+          "ans_qa_words[烟花] 为空",
+          "ans_qa_sents[马上相逢无纸笔，凭君传语报平安。] 为空"
+        ],
+        "word_scores": [
+          0.0,
+          0.645063,
+          0.28808
+        ],
+        "sent_scores": [
+          0.376892,
+          0.0
+        ]
+      },
+      {
+        "idx": 36,
+        "word_item": 0.380587,
+        "sent_item": 0.443416,
+        "emo_item": 1.0,
+        "poem_item": 0.608001,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.393713,
+          0.375855,
+          0.372193
+        ],
+        "sent_scores": [
+          0.409046,
+          0.477785
+        ]
+      },
+      {
+        "idx": 37,
+        "word_item": 0.406933,
+        "sent_item": 0.436193,
+        "emo_item": 1.0,
+        "poem_item": 0.614376,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.459204,
+          0.42779,
+          0.333805
+        ],
+        "sent_scores": [
+          0.474498,
+          0.397889
+        ]
+      },
+      {
+        "idx": 42,
+        "word_item": 0.454754,
+        "sent_item": 0.258099,
+        "emo_item": 1.0,
+        "poem_item": 0.570951,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 客路青山外，行舟绿水前。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[客路青山外，行舟绿水前。] 为空"
+        ],
+        "word_scores": [
+          0.448501,
+          0.468175,
+          0.447587
+        ],
+        "sent_scores": [
+          0.0,
+          0.516198
+        ]
+      },
+      {
+        "idx": 43,
+        "word_item": 0.430214,
+        "sent_item": 0.537663,
+        "emo_item": 0.0,
+        "poem_item": 0.322626,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.516152,
+          0.344277
+        ],
+        "sent_scores": [
+          0.520338,
+          0.554987
+        ]
+      },
+      {
+        "idx": 45,
+        "word_item": 0.515071,
+        "sent_item": 0.450019,
+        "emo_item": 1.0,
+        "poem_item": 0.65503,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.509657,
+          0.520484
+        ],
+        "sent_scores": [
+          0.442113,
+          0.457924
+        ]
+      },
+      {
+        "idx": 47,
+        "word_item": 0.492735,
+        "sent_item": 0.468173,
+        "emo_item": 1.0,
+        "poem_item": 0.653636,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.559716,
+          0.503585,
+          0.414904
+        ],
+        "sent_scores": [
+          0.521244,
+          0.415102
+        ]
+      },
+      {
+        "idx": 48,
+        "word_item": 0.461763,
+        "sent_item": 0.513065,
+        "emo_item": 1.0,
+        "poem_item": 0.658276,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.322337,
+          0.649605,
+          0.413346
+        ],
+        "sent_scores": [
+          0.591689,
+          0.434442
+        ]
+      },
+      {
+        "idx": 49,
+        "word_item": 0.382244,
+        "sent_item": 0.0,
+        "emo_item": 1.0,
+        "poem_item": 0.460748,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 寒山转苍翠，秋水日潺湲。倚杖柴门外",
+          "空句条: 倚杖柴门外，临风听暮蝉。渡头馀落日"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[倚杖柴门外，临风听暮蝉。渡头馀落日] 为空",
+          "ans_qa_sents[寒山转苍翠，秋水日潺湲。倚杖柴门外] 为空"
+        ],
+        "word_scores": [
+          0.595782,
+          0.282384,
+          0.268566
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 50,
+        "word_item": 0.444361,
+        "sent_item": 0.420411,
+        "emo_item": 1.0,
+        "poem_item": 0.621591,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.432057,
+          0.468424,
+          0.432603
+        ],
+        "sent_scores": [
+          0.42155,
+          0.419273
+        ]
+      },
+      {
+        "idx": 51,
+        "word_item": 0.790827,
+        "sent_item": 0.376821,
+        "emo_item": 1.0,
+        "poem_item": 0.722549,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          1.0,
+          0.372482,
+          1.0
+        ],
+        "sent_scores": [
+          0.403901,
+          0.349741
+        ]
+      },
+      {
+        "idx": 52,
+        "word_item": 0.341699,
+        "sent_item": 0.41827,
+        "emo_item": 1.0,
+        "poem_item": 0.586656,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.328863,
+          0.281574,
+          0.414659
+        ],
+        "sent_scores": [
+          0.393133,
+          0.443407
+        ]
+      },
+      {
+        "idx": 54,
+        "word_item": 0.392149,
+        "sent_item": 0.403379,
+        "emo_item": 0.0,
+        "poem_item": 0.265176,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.502335,
+          0.388049,
+          0.286065
+        ],
+        "sent_scores": [
+          0.458868,
+          0.34789
+        ]
+      },
+      {
+        "idx": 55,
+        "word_item": 0.314909,
+        "sent_item": 0.198041,
+        "emo_item": 1.0,
+        "poem_item": 0.504317,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 江静潮初落，林昏瘴不开。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[江静潮初落，林昏瘴不开。] 为空"
+        ],
+        "word_scores": [
+          0.336506,
+          0.248503,
+          0.35972
+        ],
+        "sent_scores": [
+          0.396082,
+          0.0
+        ]
+      },
+      {
+        "idx": 56,
+        "word_item": 0.540946,
+        "sent_item": 0.609313,
+        "emo_item": 1.0,
+        "poem_item": 0.716753,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.387061,
+          0.720964,
+          0.514812
+        ],
+        "sent_scores": [
+          0.679662,
+          0.538964
+        ]
+      },
+      {
+        "idx": 58,
+        "word_item": 0.360067,
+        "sent_item": 0.493883,
+        "emo_item": 1.0,
+        "poem_item": 0.617983,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.38514,
+          0.373993,
+          0.321067
+        ],
+        "sent_scores": [
+          0.466408,
+          0.521358
+        ]
+      },
+      {
+        "idx": 60,
+        "word_item": 0.428706,
+        "sent_item": 0.37432,
+        "emo_item": 1.0,
+        "poem_item": 0.601009,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.348976,
+          0.359494,
+          0.577647
+        ],
+        "sent_scores": [
+          0.390567,
+          0.358074
+        ]
+      },
+      {
+        "idx": 61,
+        "word_item": 0.356272,
+        "sent_item": 0.173254,
+        "emo_item": 1.0,
+        "poem_item": 0.509842,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 烟里丝丝弄碧。隋堤上、曾见几番"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[烟里丝丝弄碧。隋堤上、曾见几番] 为空"
+        ],
+        "word_scores": [
+          0.294052,
+          0.433472,
+          0.341293
+        ],
+        "sent_scores": [
+          0.0,
+          0.346508
+        ]
+      },
+      {
+        "idx": 63,
+        "word_item": 0.406166,
+        "sent_item": 0.564618,
+        "emo_item": 1.0,
+        "poem_item": 0.656928,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.544678,
+          0.234419,
+          0.439403
+        ],
+        "sent_scores": [
+          0.546087,
+          0.583148
+        ]
+      },
+      {
+        "idx": 64,
+        "word_item": 0.410389,
+        "sent_item": 0.383184,
+        "emo_item": 1.0,
+        "poem_item": 0.597858,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.440493,
+          0.380208,
+          0.410466
+        ],
+        "sent_scores": [
+          0.406551,
+          0.359817
+        ]
+      },
+      {
+        "idx": 65,
+        "word_item": 0.41078,
+        "sent_item": 0.40022,
+        "emo_item": 1.0,
+        "poem_item": 0.603667,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.33545,
+          0.526583,
+          0.370308
+        ],
+        "sent_scores": [
+          0.478608,
+          0.321832
+        ]
+      },
+      {
+        "idx": 66,
+        "word_item": 0.447009,
+        "sent_item": 0.500447,
+        "emo_item": 1.0,
+        "poem_item": 0.649152,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.379414,
+          0.384704,
+          0.57691
+        ],
+        "sent_scores": [
+          0.529271,
+          0.471624
+        ]
+      },
+      {
+        "idx": 67,
+        "word_item": 0.386297,
+        "sent_item": 0.184552,
+        "emo_item": 0.0,
+        "poem_item": 0.190283,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 桂影扶疏，谁便道"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[桂影扶疏，谁便道] 为空"
+        ],
+        "word_scores": [
+          0.339283,
+          0.324774,
+          0.494834
+        ],
+        "sent_scores": [
+          0.0,
+          0.369105
+        ]
+      },
+      {
+        "idx": 70,
+        "word_item": 0.385018,
+        "sent_item": 0.402699,
+        "emo_item": 0.0,
+        "poem_item": 0.262572,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.544685,
+          0.286097,
+          0.324273
+        ],
+        "sent_scores": [
+          0.420333,
+          0.385065
+        ]
+      },
+      {
+        "idx": 72,
+        "word_item": 0.37332,
+        "sent_item": 0.523189,
+        "emo_item": 1.0,
+        "poem_item": 0.63217,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.332252,
+          0.352597,
+          0.435111
+        ],
+        "sent_scores": [
+          0.522892,
+          0.523486
+        ]
+      },
+      {
+        "idx": 73,
+        "word_item": 0.366119,
+        "sent_item": 0.375003,
+        "emo_item": 1.0,
+        "poem_item": 0.580374,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.361449,
+          0.370788
+        ],
+        "sent_scores": [
+          0.278679,
+          0.471327
+        ]
+      },
+      {
+        "idx": 74,
+        "word_item": 0.379085,
+        "sent_item": 0.353195,
+        "emo_item": 1.0,
+        "poem_item": 0.577426,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.37462,
+          0.331905,
+          0.43073
+        ],
+        "sent_scores": [
+          0.355581,
+          0.350808
+        ]
+      },
+      {
+        "idx": 75,
+        "word_item": 0.489693,
+        "sent_item": 0.383496,
+        "emo_item": 1.0,
+        "poem_item": 0.624396,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.475613,
+          0.450944,
+          0.542522
+        ],
+        "sent_scores": [
+          0.344003,
+          0.422989
+        ]
+      },
+      {
+        "idx": 76,
+        "word_item": 0.524295,
+        "sent_item": 0.209113,
+        "emo_item": 1.0,
+        "poem_item": 0.577802,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 浊酒一杯家万里，燕然未勒归无计。羌管悠悠霜满地"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[浊酒一杯家万里，燕然未勒归无计。羌管悠悠霜满地] 为空"
+        ],
+        "word_scores": [
+          0.570921,
+          0.417047,
+          0.584916
+        ],
+        "sent_scores": [
+          0.418225,
+          0.0
+        ]
+      },
+      {
+        "idx": 77,
+        "word_item": 0.300622,
+        "sent_item": 0.368397,
+        "emo_item": 1.0,
+        "poem_item": 0.55634,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.363802,
+          0.296085,
+          0.241979
+        ],
+        "sent_scores": [
+          0.402708,
+          0.334086
+        ]
+      },
+      {
+        "idx": 82,
+        "word_item": 0.516762,
+        "sent_item": 0.489934,
+        "emo_item": 1.0,
+        "poem_item": 0.668899,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.85021,
+          0.37547,
+          0.324605
+        ],
+        "sent_scores": [
+          0.417632,
+          0.562236
+        ]
+      },
+      {
+        "idx": 86,
+        "word_item": 0.542226,
+        "sent_item": 0.40851,
+        "emo_item": 1.0,
+        "poem_item": 0.650245,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.858445,
+          0.394802,
+          0.373431
+        ],
+        "sent_scores": [
+          0.395291,
+          0.421729
+        ]
+      },
+      {
+        "idx": 87,
+        "word_item": 0.477247,
+        "sent_item": 0.519862,
+        "emo_item": 0.0,
+        "poem_item": 0.33237,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.388767,
+          0.69067,
+          0.352303
+        ],
+        "sent_scores": [
+          0.589485,
+          0.450239
+        ]
+      },
+      {
+        "idx": 88,
+        "word_item": 0.50618,
+        "sent_item": 0.19088,
+        "emo_item": 1.0,
+        "poem_item": 0.565687,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 月皎惊乌栖不定，更漏将残"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[月皎惊乌栖不定，更漏将残] 为空"
+        ],
+        "word_scores": [
+          0.407724,
+          0.528453,
+          0.582364
+        ],
+        "sent_scores": [
+          0.381761,
+          0.0
+        ]
+      },
+      {
+        "idx": 89,
+        "word_item": 0.322861,
+        "sent_item": 0.315072,
+        "emo_item": 1.0,
+        "poem_item": 0.545978,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.346402,
+          0.343411,
+          0.278772
+        ],
+        "sent_scores": [
+          0.297858,
+          0.332285
+        ]
+      },
+      {
+        "idx": 91,
+        "word_item": 0.451918,
+        "sent_item": 0.470263,
+        "emo_item": 1.0,
+        "poem_item": 0.640727,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.373696,
+          0.504943,
+          0.477116
+        ],
+        "sent_scores": [
+          0.520364,
+          0.420161
+        ]
+      },
+      {
+        "idx": 92,
+        "word_item": 0.425206,
+        "sent_item": 0.411259,
+        "emo_item": 1.0,
+        "poem_item": 0.612155,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.506096,
+          0.39274,
+          0.37678
+        ],
+        "sent_scores": [
+          0.404632,
+          0.417885
+        ]
+      },
+      {
+        "idx": 95,
+        "word_item": 0.331957,
+        "sent_item": 0.323151,
+        "emo_item": 1.0,
+        "poem_item": 0.551703,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.34248,
+          0.321435
+        ],
+        "sent_scores": [
+          0.362031,
+          0.284272
+        ]
+      },
+      {
+        "idx": 96,
+        "word_item": 0.580401,
+        "sent_item": 0.376708,
+        "emo_item": 0.0,
+        "poem_item": 0.319036,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.276203,
+          1.0,
+          0.464999
+        ],
+        "sent_scores": [
+          0.423865,
+          0.329551
+        ]
+      },
+      {
+        "idx": 99,
+        "word_item": 0.297744,
+        "sent_item": 0.20509,
+        "emo_item": 1.0,
+        "poem_item": 0.500945,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 忆昔午桥桥上饮，坐中多是豪英。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[忆昔午桥桥上饮，坐中多是豪英。] 为空"
+        ],
+        "word_scores": [
+          0.275715,
+          0.330129,
+          0.287389
+        ],
+        "sent_scores": [
+          0.0,
+          0.410179
+        ]
+      },
+      {
+        "idx": 102,
+        "word_item": 0.402082,
+        "sent_item": 0.0,
+        "emo_item": 0.0,
+        "poem_item": 0.134027,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 如今才是十三夜，月色已如玉。",
+          "空句条: 不是诚斋无月，隔一林修竹。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[不是诚斋无月，隔一林修竹。] 为空",
+          "ans_qa_sents[如今才是十三夜，月色已如玉。] 为空"
+        ],
+        "word_scores": [
+          0.300081,
+          0.373282,
+          0.532883
+        ],
+        "sent_scores": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 103,
+        "word_item": 0.514015,
+        "sent_item": 0.408779,
+        "emo_item": 1.0,
+        "poem_item": 0.640931,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.69623,
+          0.432652,
+          0.413164
+        ],
+        "sent_scores": [
+          0.415571,
+          0.401987
+        ]
+      },
+      {
+        "idx": 104,
+        "word_item": 0.425284,
+        "sent_item": 0.487837,
+        "emo_item": 0.0,
+        "poem_item": 0.304374,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.332384,
+          0.344406,
+          0.599063
+        ],
+        "sent_scores": [
+          0.425202,
+          0.550471
+        ]
+      },
+      {
+        "idx": 106,
+        "word_item": 0.400447,
+        "sent_item": 0.398651,
+        "emo_item": 0.0,
+        "poem_item": 0.266366,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.480951,
+          0.352909,
+          0.367481
+        ],
+        "sent_scores": [
+          0.501278,
+          0.296025
+        ]
+      },
+      {
+        "idx": 107,
+        "word_item": 0.371898,
+        "sent_item": 0.343404,
+        "emo_item": 1.0,
+        "poem_item": 0.571767,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.372416,
+          0.362092,
+          0.381185
+        ],
+        "sent_scores": [
+          0.402496,
+          0.284312
+        ]
+      },
+      {
+        "idx": 108,
+        "word_item": 0.441782,
+        "sent_item": 0.553684,
+        "emo_item": 0.0,
+        "poem_item": 0.331822,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.596088,
+          0.312062,
+          0.417195
+        ],
+        "sent_scores": [
+          0.706938,
+          0.400431
+        ]
+      },
+      {
+        "idx": 109,
+        "word_item": 0.400621,
+        "sent_item": 0.488433,
+        "emo_item": 1.0,
+        "poem_item": 0.629685,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.398383,
+          0.402859
+        ],
+        "sent_scores": [
+          0.351553,
+          0.625314
+        ]
+      },
+      {
+        "idx": 110,
+        "word_item": 0.448714,
+        "sent_item": 0.227765,
+        "emo_item": 1.0,
+        "poem_item": 0.558826,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 恨君却似江楼月，暂满还亏，暂满还亏"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[恨君却似江楼月，暂满还亏，暂满还亏] 为空"
+        ],
+        "word_scores": [
+          0.695635,
+          0.335377,
+          0.315129
+        ],
+        "sent_scores": [
+          0.45553,
+          0.0
+        ]
+      },
+      {
+        "idx": 112,
+        "word_item": 0.637256,
+        "sent_item": 0.559141,
+        "emo_item": 1.0,
+        "poem_item": 0.732133,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.395771,
+          1.0,
+          0.515998
+        ],
+        "sent_scores": [
+          0.524469,
+          0.593814
+        ]
+      },
+      {
+        "idx": 113,
+        "word_item": 0.324153,
+        "sent_item": 0.424679,
+        "emo_item": 0.0,
+        "poem_item": 0.249611,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.380515,
+          0.272734,
+          0.31921
+        ],
+        "sent_scores": [
+          0.483752,
+          0.365606
+        ]
+      },
+      {
+        "idx": 114,
+        "word_item": 0.388473,
+        "sent_item": 0.393745,
+        "emo_item": 0.0,
+        "poem_item": 0.26074,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.3952,
+          0.432896,
+          0.337323
+        ],
+        "sent_scores": [
+          0.359328,
+          0.428163
+        ]
+      },
+      {
+        "idx": 115,
+        "word_item": 0.310827,
+        "sent_item": 0.419632,
+        "emo_item": 0.0,
+        "poem_item": 0.243486,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.249372,
+          0.37244,
+          0.310669
+        ],
+        "sent_scores": [
+          0.442053,
+          0.397211
+        ]
+      },
+      {
+        "idx": 116,
+        "word_item": 0.439391,
+        "sent_item": 0.473766,
+        "emo_item": 0.0,
+        "poem_item": 0.304386,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.47712,
+          0.441011,
+          0.400042
+        ],
+        "sent_scores": [
+          0.495419,
+          0.452113
+        ]
+      },
+      {
+        "idx": 117,
+        "word_item": 0.337255,
+        "sent_item": 0.422972,
+        "emo_item": 1.0,
+        "poem_item": 0.586742,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.420053,
+          0.31353,
+          0.278182
+        ],
+        "sent_scores": [
+          0.391754,
+          0.454191
+        ]
+      },
+      {
+        "idx": 118,
+        "word_item": 0.333377,
+        "sent_item": 0.278763,
+        "emo_item": 1.0,
+        "poem_item": 0.53738,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 天。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[天。] 为空"
+        ],
+        "word_scores": [
+          0.364919,
+          0.29979,
+          0.335423
+        ],
+        "sent_scores": [
+          0.0,
+          0.557525
+        ]
+      },
+      {
+        "idx": 119,
+        "word_item": 0.38056,
+        "sent_item": 0.455804,
+        "emo_item": 1.0,
+        "poem_item": 0.612121,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.324776,
+          0.534103,
+          0.282803
+        ],
+        "sent_scores": [
+          0.526532,
+          0.385075
+        ]
+      },
+      {
+        "idx": 120,
+        "word_item": 0.420321,
+        "sent_item": 0.387641,
+        "emo_item": 1.0,
+        "poem_item": 0.602654,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.408281,
+          0.438534,
+          0.414148
+        ],
+        "sent_scores": [
+          0.442437,
+          0.332844
+        ]
+      },
+      {
+        "idx": 121,
+        "word_item": 0.316122,
+        "sent_item": 0.48688,
+        "emo_item": 0.0,
+        "poem_item": 0.267667,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.295389,
+          0.367295,
+          0.285682
+        ],
+        "sent_scores": [
+          0.474787,
+          0.498973
+        ]
+      },
+      {
+        "idx": 123,
+        "word_item": 0.410661,
+        "sent_item": 0.253621,
+        "emo_item": 1.0,
+        "poem_item": 0.554761,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 燕子归来愁不语，旧巢无觅处。谁在玉关劳苦？"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[燕子归来愁不语，旧巢无觅处。谁在玉关劳苦？] 为空"
+        ],
+        "word_scores": [
+          0.342257,
+          0.428859,
+          0.460868
+        ],
+        "sent_scores": [
+          0.0,
+          0.507242
+        ]
+      },
+      {
+        "idx": 124,
+        "word_item": 0.323965,
+        "sent_item": 0.333895,
+        "emo_item": 1.0,
+        "poem_item": 0.55262,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.292286,
+          0.359575,
+          0.320035
+        ],
+        "sent_scores": [
+          0.34057,
+          0.327221
+        ]
+      },
+      {
+        "idx": 125,
+        "word_item": 0.378073,
+        "sent_item": 0.309677,
+        "emo_item": 1.0,
+        "poem_item": 0.562584,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.302045,
+          0.463464,
+          0.368712
+        ],
+        "sent_scores": [
+          0.290217,
+          0.329138
+        ]
+      },
+      {
+        "idx": 126,
+        "word_item": 0.10117,
+        "sent_item": 0.104776,
+        "emo_item": 1.0,
+        "poem_item": 0.401982,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空词条: 华胥（xū）",
+          "空词条: 冥冥（míng）",
+          "空句条: 淮南皓月冷千山，冥冥归去无人管。",
+          "空句条: 冥冥归去无人管"
+        ],
+        "l1b_problems": [
+          "ans_qa_words[冥冥（míng）] 为空",
+          "ans_qa_words[华胥（xū）] 为空",
+          "ans_qa_sents[冥冥归去无人管] 为空",
+          "ans_qa_sents[淮南皓月冷千山，冥冥归去无人管。] 为空"
+        ],
+        "word_scores": [
+          0.0,
+          0.0,
+          0.303509
+        ],
+        "sent_scores": [
+          0.314327,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "idx": 127,
+        "word_item": 0.397085,
+        "sent_item": 0.444597,
+        "emo_item": 1.0,
+        "poem_item": 0.613894,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.346553,
+          0.503816,
+          0.340884
+        ],
+        "sent_scores": [
+          0.345242,
+          0.543952
+        ]
+      },
+      {
+        "idx": 128,
+        "word_item": 0.471976,
+        "sent_item": 0.468255,
+        "emo_item": 0.0,
+        "poem_item": 0.313411,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.471976
+        ],
+        "sent_scores": [
+          0.483854,
+          0.452656
+        ]
+      },
+      {
+        "idx": 129,
+        "word_item": 0.34821,
+        "sent_item": 0.299017,
+        "emo_item": 0.0,
+        "poem_item": 0.215742,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.338426,
+          0.35144,
+          0.354763
+        ],
+        "sent_scores": [
+          0.321604,
+          0.276429
+        ]
+      },
+      {
+        "idx": 130,
+        "word_item": 0.47172,
+        "sent_item": 0.434307,
+        "emo_item": 1.0,
+        "poem_item": 0.635342,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.64179,
+          0.357384,
+          0.415984
+        ],
+        "sent_scores": [
+          0.430836,
+          0.437777
+        ]
+      },
+      {
+        "idx": 132,
+        "word_item": 0.82592,
+        "sent_item": 0.41471,
+        "emo_item": 0.0,
+        "poem_item": 0.413543,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.47776,
+          1.0,
+          1.0
+        ],
+        "sent_scores": [
+          0.33457,
+          0.49485
+        ]
+      },
+      {
+        "idx": 133,
+        "word_item": 0.643123,
+        "sent_item": 0.50376,
+        "emo_item": 1.0,
+        "poem_item": 0.715627,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          1.0,
+          0.518956,
+          0.410412
+        ],
+        "sent_scores": [
+          0.460025,
+          0.547494
+        ]
+      },
+      {
+        "idx": 135,
+        "word_item": 0.435753,
+        "sent_item": 0.551817,
+        "emo_item": 1.0,
+        "poem_item": 0.662523,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.5116,
+          0.3518,
+          0.443859
+        ],
+        "sent_scores": [
+          0.665684,
+          0.43795
+        ]
+      },
+      {
+        "idx": 137,
+        "word_item": 0.394056,
+        "sent_item": 0.21203,
+        "emo_item": 1.0,
+        "poem_item": 0.535362,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 争忍不相寻？怨孤衾。换我心，为你心"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[争忍不相寻？怨孤衾。换我心，为你心] 为空"
+        ],
+        "word_scores": [
+          0.381101,
+          0.422232,
+          0.378836
+        ],
+        "sent_scores": [
+          0.42406,
+          0.0
+        ]
+      },
+      {
+        "idx": 138,
+        "word_item": 0.340822,
+        "sent_item": 0.431278,
+        "emo_item": 0.0,
+        "poem_item": 0.257367,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.296551,
+          0.341287,
+          0.384626
+        ],
+        "sent_scores": [
+          0.451241,
+          0.411315
+        ]
+      },
+      {
+        "idx": 141,
+        "word_item": 0.474234,
+        "sent_item": 0.459644,
+        "emo_item": 1.0,
+        "poem_item": 0.644626,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.564847,
+          0.45185,
+          0.406006
+        ],
+        "sent_scores": [
+          0.53005,
+          0.389239
+        ]
+      },
+      {
+        "idx": 142,
+        "word_item": 0.392176,
+        "sent_item": 0.208547,
+        "emo_item": 1.0,
+        "poem_item": 0.533574,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 黄河远上白云间，一片孤城万仞山。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[黄河远上白云间，一片孤城万仞山。] 为空"
+        ],
+        "word_scores": [
+          0.440188,
+          0.452725,
+          0.283615
+        ],
+        "sent_scores": [
+          0.0,
+          0.417094
+        ]
+      },
+      {
+        "idx": 143,
+        "word_item": 0.567569,
+        "sent_item": 0.703185,
+        "emo_item": 1.0,
+        "poem_item": 0.756918,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          1.0,
+          0.303212,
+          0.399494
+        ],
+        "sent_scores": [
+          0.576732,
+          0.829637
+        ]
+      },
+      {
+        "idx": 144,
+        "word_item": 0.288496,
+        "sent_item": 0.346626,
+        "emo_item": 1.0,
+        "poem_item": 0.545041,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.364056,
+          0.232216,
+          0.269216
+        ],
+        "sent_scores": [
+          0.369568,
+          0.323685
+        ]
+      },
+      {
+        "idx": 145,
+        "word_item": 0.46295,
+        "sent_item": 0.407145,
+        "emo_item": 0.0,
+        "poem_item": 0.290032,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.439248,
+          0.358983,
+          0.59062
+        ],
+        "sent_scores": [
+          0.387106,
+          0.427185
+        ]
+      },
+      {
+        "idx": 146,
+        "word_item": 0.335144,
+        "sent_item": 0.68301,
+        "emo_item": 1.0,
+        "poem_item": 0.672718,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.366508,
+          0.303779
+        ],
+        "sent_scores": [
+          0.366021,
+          1.0
+        ]
+      },
+      {
+        "idx": 147,
+        "word_item": 0.359621,
+        "sent_item": 0.422702,
+        "emo_item": 1.0,
+        "poem_item": 0.594108,
+        "l1a": true,
+        "l1b": true,
+        "l1a_problems": [],
+        "l1b_problems": [],
+        "word_scores": [
+          0.325061,
+          0.500095,
+          0.253706
+        ],
+        "sent_scores": [
+          0.428865,
+          0.416539
+        ]
+      },
+      {
+        "idx": 148,
+        "word_item": 0.615672,
+        "sent_item": 0.280621,
+        "emo_item": 0.0,
+        "poem_item": 0.298764,
+        "l1a": false,
+        "l1b": false,
+        "l1a_problems": [
+          "空句条: 君言不得意，归卧南山陲。"
+        ],
+        "l1b_problems": [
+          "ans_qa_sents[君言不得意，归卧南山陲。] 为空"
+        ],
+        "word_scores": [
+          1.0,
+          0.467264,
+          0.379751
+        ],
+        "sent_scores": [
+          0.0,
+          0.561242
+        ]
+      }
+    ]
+  },
+  "bert_fingerprint": "bert-base-chinese_L8_no-idf_version=0.3.12(hug_trans=5.17.0)",
+  "summary": {
+    "Task1_score": 0.5136,
+    "word_score": 0.3953,
+    "sent_score": 0.3762,
+    "emo_acc": 0.7692
+  }
+}

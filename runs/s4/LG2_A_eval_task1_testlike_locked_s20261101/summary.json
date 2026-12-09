@@ -1,0 +1,37 @@
+{
+  "run_id": "LG2_A_eval_task1_testlike_locked_s20261101",
+  "config_sha256": "fdacc68c1805b555cdf11e6f899153a331723d83ac065828ebea421ea8ab05dd",
+  "config_id": "LG2",
+  "framework": "langgraph",
+  "backend": "langgraph",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 104,
+  "n_failed_items": 0,
+  "wall_seconds": 233.12,
+  "llm_calls_total": 537,
+  "llm_calls_mean": 5.163,
+  "tool_calls_total": 1204,
+  "prompt_tokens": 1743654,
+  "completion_tokens": 78032,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p95": 0.0,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 0.9615,
+  "termination_counts": {
+    "ok": 100,
+    "max_llm_calls": 4
+  },
+  "degraded_items": 4,
+  "errors": [],
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

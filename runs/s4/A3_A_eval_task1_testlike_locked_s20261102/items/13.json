@@ -1,0 +1,1 @@
+{"idx": 13, "termination": "validator_exhausted", "llm_calls": 11, "tool_calls": 4, "prompt_tokens": 31937, "completion_tokens": 1368, "cached_tokens": 0, "cost_usd": 0.0, "latency_ms": 108840, "retries": 0, "truncated_calls": 0, "parse_ok": false, "finish_reason": "stop", "degraded": true, "failures": [{"level": "verifier", "error": "缺少句条: (身后意 一作：身后事)衣裳已施行看尽，针线犹存未忍开。"}]}

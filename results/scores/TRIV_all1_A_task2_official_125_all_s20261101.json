@@ -1,0 +1,1508 @@
+{
+  "run_id": "TRIV_all1_A_task2_official_125_all_s20261101",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "task1": null,
+  "task2": [
+    {
+      "idx": 0,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 1,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 2,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 3,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 4,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 5,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 6,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 7,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 8,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 9,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 10,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 11,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 12,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 13,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 14,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 15,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 16,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 17,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 18,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 19,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 20,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 21,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 22,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 23,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 24,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 25,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 26,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 27,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 28,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 29,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 30,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 31,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 32,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 33,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 34,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 35,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 36,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 37,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 38,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 39,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 40,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 41,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 42,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 43,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 44,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 45,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 46,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 47,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 48,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 49,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 50,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 51,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 52,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 53,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 54,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 55,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 56,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 57,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 58,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 59,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 60,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 61,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 62,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 63,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 64,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 65,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 66,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 67,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 68,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 69,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 70,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 71,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 72,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 73,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 74,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 75,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 76,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 77,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 78,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 79,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 80,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 81,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 82,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 83,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 84,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 85,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 86,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 87,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 88,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 89,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 90,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 91,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 92,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 93,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 94,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 95,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 96,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 97,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 98,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 99,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 100,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 101,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 102,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 103,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 104,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 105,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 106,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 107,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 108,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 109,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 110,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 111,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 112,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 113,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 114,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 115,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 116,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 117,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 118,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 119,
+      "flag_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 120,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 121,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 122,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 123,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    },
+    {
+      "idx": 124,
+      "flag_item": 1.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "flag=1 但 answer 为空"
+      ],
+      "l1b_problems": [
+        "flag=1 但 answer 不符合 '<典故名>：<释义>' 格式: ''"
+      ]
+    }
+  ]
+}

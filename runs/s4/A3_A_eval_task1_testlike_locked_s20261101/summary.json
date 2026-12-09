@@ -1,0 +1,38 @@
+{
+  "run_id": "A3_A_eval_task1_testlike_locked_s20261101",
+  "config_sha256": "3bae08e369e79a0d3103d5bd3c7bb61bb0165d032f88fe792ef19a78b7f4bb8d",
+  "config_id": "A3",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 104,
+  "n_failed_items": 0,
+  "wall_seconds": 283.7,
+  "llm_calls_total": 549,
+  "llm_calls_mean": 5.279,
+  "tool_calls_total": 649,
+  "prompt_tokens": 1372312,
+  "completion_tokens": 51193,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 39021.5,
+  "latency_ms_p95": 65610.4,
+  "retries_total": 11,
+  "truncated_calls": 0,
+  "parse_ok_rate": 0.9615,
+  "termination_counts": {
+    "ok": 100,
+    "max_tool_calls": 2,
+    "max_llm_calls": 2
+  },
+  "degraded_items": 4,
+  "errors": [],
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

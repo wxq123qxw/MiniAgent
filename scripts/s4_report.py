@@ -317,7 +317,32 @@ def _write_csv(rows: Sequence[dict[str, Any]], path: Path) -> Path:
     return path
 
 
-def _write_md(rows: Sequence[dict[str, Any]], path: Path, title: str) -> Path:
+#: 计划比较里**已知无法计算**的项及其原因（预注册 §6 次比较）。这些项不是"没跑"，
+#: 而是**两侧没有共同评测集**，``compare()`` 返回 None 被丢弃——必须显式披露。
+UNCOMPUTABLE_KNOWN: dict[str, str] = {
+    "B1 vs B0": "S4 矩阵 manifest 里 B0 只跑了 locked 与 task2_official_125（locked 白名单限制），"
+    "未跑 dev/p1dev；B1 只跑 dev/p1dev → 两侧无共同 (eval_set, split)，无法配对。",
+    "B2 vs B0": "同上：B0 未跑 dev/p1dev，B2 只跑 dev/p1dev → 无共同评测集。",
+    "A1 vs B0": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
+}
+
+#: LG2 成本口径不可用的原因（另一 worker 正在修 ``src/lgbaseline/lg2.py``，本脚本不改该目录）。
+LG2_COST_DEFECT = (
+    "LG2 的 item 级 budget 记账把**角色级累计 usage**重复累加（三角累加）→ "
+    "prompt/completion token 被放大；token/成本数字不可用。"
+)
+LG2_TOOLCALLS_MISMATCH = (
+    "tool_calls 两侧口径不同：MiniAgent 只取每角色**最后一次**尝试，LG2 取 item 级累计（实测约 2.0 倍）"
+    "→ tool_calls 列**不可比**。"
+)
+
+
+def _write_md(
+    rows: Sequence[dict[str, Any]],
+    path: Path,
+    title: str,
+    extra_sections: Sequence[str] = (),
+) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     cols: list[str] = []
@@ -328,8 +353,356 @@ def _write_md(rows: Sequence[dict[str, Any]], path: Path, title: str) -> Path:
     lines = [f"# {title}", "", "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for row in rows:
         lines.append("| " + " | ".join(str(row.get(c, "")) for c in cols) + " |")
+    for section in extra_sections:
+        lines.append("")
+        lines.append(section)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
+
+
+#: S4 item 分与 P1 语料级聚合的口径差异（§11.6 的 P1 锚点 0.5668 / 0.6175 不可直接比）。
+CALIBER_STATEMENT = (
+    "**口径声明**：S4 的 item 分是**逐条（item 级）**计算的 BLEU 与 BERTScore F1 的均值组合"
+    "（task1 的 `poem_item`），**不是** P1 的**语料级**聚合"
+    "（`vendor/p1/src/score.py:379-381` 的 `Task1_score = (word_score + sent_score + emo_acc)/3`，"
+    "其中 BLEU 走 `compute_bleu` 的 corpus_score）。"
+    "因此 **S4 的数字不能与 §11.6 的 P1 锚点（0.5668 / 0.6175）直接比较**。"
+)
+
+
+def _fmt_scopes(scopes: Sequence[tuple[str, str]]) -> str:
+    return "、".join(f"{ev}:{sp}" for ev, sp in scopes) if scopes else "（无）"
+
+
+def _uncomputable_comparisons(
+    entries: Sequence[Entry],
+    comparisons: Sequence[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """列出**预注册了、但一条都没算出来**的次比较（`compare()` 返回 None 被静默丢弃的那些）。"""
+    produced: set[str] = {str(r.get("comparison")) for r in comparisons}
+    out: list[dict[str, Any]] = []
+    planned: list[tuple[str, str, str]] = [
+        (a_id, b_id, "") for a_id, b_id in (*PLANNED_MAIN, *PLANNED_SECONDARY)
+    ] + list(PLANNED_TASK2)
+    for a_id, b_id, b_variant in planned:
+        label = f"{a_id} vs {b_id}" + (f"({b_variant})" if b_variant else "")
+        if label in produced:
+            continue
+        a_scopes = sorted(
+            {
+                (e.eval_set, e.split)
+                for e in entries
+                if e.role == "main" and e.config_id == a_id and e.variant == ""
+            }
+        )
+        b_scopes = sorted(
+            {
+                (e.eval_set, e.split)
+                for e in entries
+                if e.role == "main" and e.config_id == b_id and e.variant == b_variant
+            }
+        )
+        out.append(
+            {
+                "comparison": label,
+                "reason": UNCOMPUTABLE_KNOWN.get(
+                    label,
+                    f"{a_id} 只跑在 {_fmt_scopes(a_scopes)}；{b_id} 只跑在 {_fmt_scopes(b_scopes)}；"
+                    "两侧无共同 (eval_set, split)，compare() 返回 None。",
+                ),
+                "a_scopes": [f"{ev}:{sp}" for ev, sp in a_scopes],
+                "b_scopes": [f"{ev}:{sp}" for ev, sp in b_scopes],
+            }
+        )
+    return out
+
+
+def _unscored_runs(entries: Sequence[Entry], results_dir: Path) -> list[dict[str, Any]]:
+    """列出**没有 scores/metrics 产物**的 run（本次未产出分数）。"""
+    out: list[dict[str, Any]] = []
+    for e in entries:
+        if e.role != "main":
+            continue
+        run_id = e.run_dir.name
+        has_scores = (results_dir / "scores" / f"{run_id}.json").exists()
+        has_metrics = (results_dir / f"metrics_{run_id}.json").exists()
+        if has_scores and has_metrics:
+            continue
+        if e.config_id.startswith("ABL_"):
+            reason = (
+                "本次未产出分数：消融配置不在预注册 §6 的计划比较清单里，"
+                "因此本轮没有任何配对比较会调用它打分（run 本身已跑完并有 items.jsonl 成本指标）。"
+            )
+        elif e.config_id == "B1":
+            reason = (
+                "本次未产出分数：B1 唯一的预注册对照 `B1 vs B0` 不可计算"
+                "（B0 未跑 dev/p1dev），故 B1 未进入任何可计算的比较，未触发打分。"
+            )
+        elif e.config_id == "TRIV":
+            reason = (
+                "本次未产出分数：TRIV 只在 task2_official_125 上参与预注册比较"
+                "（`A2 vs TRIV(all1/all0)`），dev100 / p1dev 的 TRIV 变体无对照方，未触发打分。"
+            )
+        else:
+            reason = "本次未产出分数：该 run 未进入任何可计算的配对比较，因此未触发打分。"
+        out.append(
+            {
+                "config_id": e.config_id,
+                "eval_set": e.eval_set,
+                "split": e.split,
+                "seed": e.seed,
+                "variant": e.variant,
+                "run_id": run_id,
+                "has_scores": has_scores,
+                "has_metrics": has_metrics,
+                "reason": reason,
+            }
+        )
+    return out
+
+
+def _effect_vs_noise_floor(
+    comparisons: Sequence[dict[str, Any]],
+    floors: Sequence[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """方案 §9：对**显著**比较给出「效应量 |abs_diff| vs 噪声底 mean_item_spread」的判定。"""
+    by_scope = {(str(f["eval_set"]), str(f["split"])): f for f in floors}
+    out: list[dict[str, Any]] = []
+    for row in comparisons:
+        if not row.get("significant"):
+            continue
+        floor = by_scope.get((str(row["eval_set"]), str(row["split"])))
+        if floor is None:
+            noise = None
+            verdict = "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+        else:
+            noise = floor["mean_item_spread"]
+            verdict = (
+                "大于噪声底" if abs(float(row["abs_diff"])) > float(noise) else "不大于噪声底"
+            )
+        out.append(
+            {
+                "comparison": row["comparison"],
+                "eval_set": row["eval_set"],
+                "split": row["split"],
+                "abs_diff": row["abs_diff"],
+                "noise_floor_mean_item_spread": noise,
+                "verdict": verdict,
+            }
+        )
+    return out
+
+
+def build_disclosures(
+    *,
+    entries: Sequence[Entry],
+    comparisons: Sequence[dict[str, Any]],
+    floors: Sequence[dict[str, Any]],
+    drifts: Sequence[dict[str, Any]],
+    contracts: Sequence[dict[str, Any]],
+    uncomputable: Sequence[dict[str, Any]],
+    unscored: Sequence[dict[str, Any]],
+    effect_vs_noise: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    """把 8 条独立审计要求的披露汇总成一份结构化结果（供 summary.json 与 md 小节共用）。"""
+    # D5：噪声底里 max_item_spread 达到 1.0（有条目跨 seed 完全翻转）必须显式标注。
+    noise_flags = [
+        {
+            "eval_set": f["eval_set"],
+            "split": f["split"],
+            "max_item_spread": f["max_item_spread"],
+            "mean_item_spread": f["mean_item_spread"],
+            "note": (
+                f"{f['eval_set']} 的 max_item_spread = {f['max_item_spread']}"
+                "（有条目跨 seed 完全翻转）→ 该评测集上的 item 级噪声底不能视为「小幅抖动」，"
+                "跨 seed 结论受此限制。"
+            ),
+        }
+        for f in floors
+        if float(f.get("max_item_spread", 0)) >= 1.0
+    ]
+
+    # D6：漂移。
+    drift_significant = [d for d in drifts if d.get("significant")]
+    drift_max = max((abs(float(d["abs_diff"])) for d in drifts), default=None)
+    drift_vs_main = [
+        {
+            "comparison": r["comparison"],
+            "eval_set": r["eval_set"],
+            "main_abs_diff": r["abs_diff"],
+            "drift_max_abs_diff": drift_max,
+            "drift_over_main_ratio": (
+                round(drift_max / abs(float(r["abs_diff"])), 4)
+                if drift_max is not None and float(r["abs_diff"])
+                else None
+            ),
+        }
+        for r in comparisons
+        if r.get("significant")
+    ]
+
+    lg2_score = next((r for r in comparisons if r.get("comparison") == "A2 vs LG2"), None)
+    if lg2_score is not None:
+        lg2_score_txt = (
+            f"{lg2_score['abs_diff']:+.4f}，CI95 [{lg2_score['ci95_diff'][0]:.4f}, "
+            f"{lg2_score['ci95_diff'][1]:.4f}]"
+        )
+    else:
+        lg2_score_txt = "本次未算出"
+
+    # D7：LG2 成本口径不可用。
+    lg2_contract_note = {
+        "n_seeds": len(contracts),
+        "gate_passed_all_seeds": all(bool(c.get("passed")) for c in contracts) if contracts else None,
+        "calls_equal_flags": [bool(c.get("calls_equal")) for c in contracts],
+        "token_ratios_unusable": [c.get("token_ratio") for c in contracts],
+        "lg2_cost_numbers_usable": False,
+        "lg2_token_columns_usable": False,
+        "tool_calls_column_comparable": False,
+        "statement": (
+            "§8.2 契约门禁在 3 个 seed 上**未通过**（`passed=false`），且其 **token 判据受记账缺陷污染**"
+            f"（{LG2_COST_DEFECT}）→ **该门禁对本次 LG2 运行不可裁定**。"
+            f"（{LG2_TOOLCALLS_MISMATCH}）"
+            "`calls_equal=false` 则是**真实差异**（逐 item 轨迹分叉，总量 537 vs 547 接近），"
+            "不受记账缺陷影响。"
+        ),
+        "a2_vs_lg2_score_comparison_note": (
+            f"`A2 vs LG2` 的**分数**比较（{lg2_score_txt}）"
+            "**仅作参考，不构成拓扑受控的框架对照结论**：§8.2 的等价性前提在本次运行上未被证实。"
+            "LG2 的 token / 成本数字**不可用**。"
+        ),
+    }
+
+    return {
+        "caliber_statement": CALIBER_STATEMENT,
+        "uncomputable_comparisons": list(uncomputable),
+        "unscored_runs": list(unscored),
+        "effect_vs_noise_floor": list(effect_vs_noise),
+        "noise_floor_flags": noise_flags,
+        "drift_disclosure": {
+            "n_groups": len(drifts),
+            "n_significant": len(drift_significant),
+            "significant_groups": drift_significant,
+            "drift_max_abs_diff": drift_max,
+            "drift_vs_main_effects": drift_vs_main,
+            "statement": (
+                f"漂移对照共 {len(drifts)} 组，其中 **{len(drift_significant)} 组显著**"
+                + (
+                    "（"
+                    + "、".join(
+                        f"seed {d['seed']} {d['eval_set']}:{d['split']} abs_diff={d['abs_diff']} "
+                        f"CI95={d['ci95_diff']}"
+                        for d in drift_significant
+                    )
+                    + "）"
+                    if drift_significant
+                    else ""
+                )
+                + (f"；最大漂移 {drift_max}" if drift_max is not None else "")
+                + "（量级对比见 drift_vs_main_effects）。"
+            ),
+        },
+        "lg2_contract_disclosure": lg2_contract_note,
+        "p1dev_clean29_missing": {
+            "missing_measure": "clean-29（剔除 idx 2、8）",
+            "affected_comparisons": [
+                f"{r['comparison']}@{r['eval_set']}" for r in comparisons
+                if r["eval_set"] == "eval_task1_p1dev"
+            ],
+            "statement": (
+                "**p1dev 只报了全 31 条，未给 clean-29**：方案 §3 要求任何用到 P1 few-shot 的配置"
+                "在 p1dev 上同时给「全 31 条（标注 contaminated）」与「clean-29（剔除 idx 2/8）」，"
+                "主结论用 clean-29。本次 S4 的 p1dev 比较（"
+                + "、".join(
+                    f"{r['comparison']}@{r['eval_set']}（n_items={r['n_items']}）"
+                    for r in comparisons
+                    if r["eval_set"] == "eval_task1_p1dev"
+                )
+                + "）**全部是全 31 条口径，clean-29 口径本次未产出**；"
+                "故 p1dev 上的任何结论都不能作为主结论（主结论只应取 locked / task2_official_125）。"
+            ),
+        },
+    }
+
+
+def _disclosure_sections(disclosures: dict[str, Any]) -> list[str]:
+    """把披露渲染成 md 的「披露与限制」小节（每个元素是一个整块文本）。"""
+    blocks: list[str] = ["## 披露与限制（独立审计要求）"]
+
+    # D1
+    d1 = [
+        "### D1 不可计算的预注册次比较",
+        "下列**预注册**次比较本次**无法计算**（`compare()` 返回 None，被静默丢弃），"
+        "在此显式列出而非静默：",
+    ]
+    for u in disclosures["uncomputable_comparisons"]:
+        d1.append(f"- **{u['comparison']}** — {u['reason']}")
+    blocks.append("\n\n".join(d1))
+
+    # D2
+    d2 = [
+        "### D2 未打分的 run（无 metrics/scores 产物）",
+        "下列 run 在 `results/` 里**没有分数产物**（`results/metrics_<run_id>.json` / "
+        "`results/scores/<run_id>.json`）：",
+    ]
+    for u in disclosures["unscored_runs"]:
+        d2.append(
+            f"- `{u['run_id']}`（{u['config_id']} @ {u['eval_set']}:{u['split']}，"
+            f"seed {u['seed']}）— {u['reason']}"
+        )
+    blocks.append("\n\n".join(d2))
+
+    # D3
+    blocks.append(
+        "### D3 p1dev 缺 clean-29 口径\n\n" + disclosures["p1dev_clean29_missing"]["statement"]
+    )
+
+    # D4
+    d4 = [
+        "### D4 效应量 vs 噪声底（方案 §9）",
+        "对每条**显著**比较，判定效应量 |abs_diff| 与对应 (eval_set, split) 噪声底的关系：",
+    ]
+    for e in disclosures["effect_vs_noise_floor"]:
+        noise = e["noise_floor_mean_item_spread"]
+        noise_txt = f"{noise}" if noise is not None else "（无）"
+        d4.append(
+            f"- **{e['comparison']}** @ {e['eval_set']}:{e['split']} — "
+            f"|abs_diff|={abs(e['abs_diff']):.6f}，噪声底 mean_item_spread={noise_txt} → **{e['verdict']}**"
+        )
+    blocks.append("\n\n".join(d4))
+
+    # D5
+    d5 = ["### D5 噪声底标注"]
+    if disclosures["noise_floor_flags"]:
+        for f in disclosures["noise_floor_flags"]:
+            d5.append(f"- **{f['eval_set']}** — {f['note']}")
+    else:
+        d5.append("- 本次无 max_item_spread ≥ 1.0 的评测集。")
+    blocks.append("\n\n".join(d5))
+
+    # D6
+    d6 = ["### D6 漂移", disclosures["drift_disclosure"]["statement"]]
+    for m in disclosures["drift_disclosure"]["drift_vs_main_effects"]:
+        d6.append(
+            f"- 最大漂移 {m['drift_max_abs_diff']} vs 主效应 {m['comparison']}"
+            f"（{m['eval_set']}，abs_diff={m['main_abs_diff']}）→ 比值 {m['drift_over_main_ratio']}"
+        )
+    blocks.append("\n\n".join(d6))
+
+    # D7
+    blocks.append(
+        "### D7 LG2 的成本口径不可用（§8.2 契约门禁不可裁定）\n\n"
+        + disclosures["lg2_contract_disclosure"]["statement"]
+        + "\n\n"
+        + disclosures["lg2_contract_disclosure"]["a2_vs_lg2_score_comparison_note"]
+        + "\n\n"
+        + "- 因此 `results/s4_process.csv` 中 **LG2 行的 prompt/completion token 列不可用**、"
+        "**tool_calls 列不可比**（已在该文件里逐行标注）。"
+    )
+
+    # D8
+    blocks.append("### D8 口径声明\n\n" + disclosures["caliber_statement"])
+    return blocks
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -384,16 +757,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             continue
         metrics = _process_metrics(e.run_dir)
         if metrics:
-            process_rows.append(
-                {
-                    "config_id": e.config_id,
-                    "track": e.track,
-                    "eval_set": e.eval_set,
-                    "split": e.split,
-                    "seed": e.seed,
-                    **metrics,
-                }
-            )
+            row = {
+                "config_id": e.config_id,
+                "track": e.track,
+                "eval_set": e.eval_set,
+                "split": e.split,
+                "seed": e.seed,
+                **metrics,
+            }
+            if e.config_id == "LG2":
+                # 只**新增**标注列，不改动任何已算出的统计量。
+                row["cost_metrics_note"] = (
+                    "token/成本不可用（LG2 记账缺陷：角色级累计 usage 被重复累加）；"
+                    "tool_calls 与 MiniAgent 口径不同，不可比"
+                )
+            process_rows.append(row)
 
     # ---- 噪声底 / 漂移 / 契约
     floors: list[dict[str, Any]] = []
@@ -401,8 +779,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         floor = noise_floor(entries, eval_set=eval_set, split=split, track="A", results_dir=results_dir)
         if floor is not None:
             floors.append(floor)
+    # 集合遍历顺序不确定 → 排序固定，保证多次重跑的 summary.json 逐字节一致。
+    floors.sort(key=lambda f: (str(f["split"]), str(f["eval_set"])))
     drifts = drift_report(entries, results_dir=results_dir)
     contracts = contract_gate(entries, results_dir=results_dir)
+
+    # ---- 披露（独立审计要求；不改动任何已算出的统计量）
+    uncomputable = _uncomputable_comparisons(entries, comparisons)
+    unscored = _unscored_runs(entries, results_dir)
+    effect_vs_noise = _effect_vs_noise_floor(comparisons, floors)
+    disclosures = build_disclosures(
+        entries=entries,
+        comparisons=comparisons,
+        floors=floors,
+        drifts=drifts,
+        contracts=contracts,
+        uncomputable=uncomputable,
+        unscored=unscored,
+        effect_vs_noise=effect_vs_noise,
+    )
 
     # ---- 落盘
     out_prefix.parent.mkdir(parents=True, exist_ok=True)
@@ -417,11 +812,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             rows,
             out_prefix.with_name(out_prefix.name + "_comparisons.md"),
             "S4 计划比较（配对 bootstrap；CI 跨 0 = 未观察到显著差异）",
+            extra_sections=_disclosure_sections(disclosures),
         )
     if process_rows:
         _write_csv(process_rows, out_prefix.with_name(out_prefix.name + "_process.csv"))
+    # 契约 json：只**新增**披露字段，判定值（passed / calls_equal / token_ratio 等）一律保持原样。
+    contract_out = [
+        {
+            **c,
+            "disclosure": (
+                "token_ratio 与 token 数受 LG2 记账缺陷污染 → 不可用；"
+                "tool_calls 两侧口径不同 → 不可比；calls_equal=false 为真实差异。"
+                "该门禁对本次 LG2 运行不可裁定。"
+            ),
+        }
+        for c in contracts
+    ]
     (out_prefix.with_name(out_prefix.name + "_contract.json")).write_text(
-        json.dumps(contracts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(contract_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (out_prefix.with_name(out_prefix.name + "_drift.json")).write_text(
         json.dumps(drifts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -433,6 +841,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         "contract_all_passed": all(c["passed"] for c in contracts) if contracts else None,
         "noise_floors": floors,
         "drift_max_abs_diff": max((abs(d["abs_diff"]) for d in drifts), default=None),
+        # ---- 以下为新增披露字段（不改动上面任何已算出的统计量）
+        "uncomputable_comparisons": disclosures["uncomputable_comparisons"],
+        "unscored_runs": disclosures["unscored_runs"],
+        "effect_vs_noise_floor": disclosures["effect_vs_noise_floor"],
+        "noise_floor_flags": disclosures["noise_floor_flags"],
+        "drift_disclosure": disclosures["drift_disclosure"],
+        "lg2_contract_disclosure": disclosures["lg2_contract_disclosure"],
+        "p1dev_clean29_missing": disclosures["p1dev_clean29_missing"],
+        "caliber_statement": disclosures["caliber_statement"],
+        "disclosures": disclosures,
     }
     (out_prefix.with_name(out_prefix.name + "_summary.json")).write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

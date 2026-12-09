@@ -1,0 +1,1 @@
+{"idx": 1, "termination": "max_llm_calls", "llm_calls": 12, "tool_calls": 21, "prompt_tokens": 79935, "completion_tokens": 4239, "cached_tokens": 0, "cost_usd": 0.0, "latency_ms": 0, "retries": 0, "truncated_calls": 0, "parse_ok": false, "finish_reason": "", "degraded": true, "failures": [{"level": "verifier", "error": "缺少句条: 曾是寂寥金烬暗，断无消息石榴红。"}]}

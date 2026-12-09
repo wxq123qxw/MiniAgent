@@ -1,0 +1,26 @@
+{
+  "run_id": "B0N_A_eval_task1_testlike_locked_s20261103",
+  "config_sha256": "991f502f564137d77a53b6788109d3bc7dc7499be6cb47d2654281ed21c23fbd",
+  "config_id": "B0N",
+  "track": "A",
+  "task": "task1",
+  "n": 6,
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 104,
+  "wall_seconds": 3585.58,
+  "llm_calls_total": 624,
+  "llm_calls_mean": 6.0,
+  "prompt_tokens": 395754,
+  "completion_tokens": 92572,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "termination_counts": {
+    "ok": 104
+  },
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 20261101,
+    "eval_set": "eval_task1_testlike",
+    "split": "locked",
+    "track": "A",
+    "main_run": "B0_A_eval_task1_testlike_locked_s20261101",
+    "drift_run": "B0_A_eval_task1_testlike_locked_s20261101_drift",
+    "abs_diff": -0.00123,
+    "ci95_diff": [
+      -0.003265,
+      0.000593
+    ],
+    "significant": false
+  },
+  {
+    "seed": 20261101,
+    "eval_set": "task2_official_125",
+    "split": "None",
+    "track": "A",
+    "main_run": "B0_A_task2_official_125_all_s20261101",
+    "drift_run": "B0_A_task2_official_125_all_s20261101_drift",
+    "abs_diff": 0.008,
+    "ci95_diff": [
+      0.0,
+      0.024
+    ],
+    "significant": false
+  },
+  {
+    "seed": 20261102,
+    "eval_set": "eval_task1_testlike",
+    "split": "locked",
+    "track": "A",
+    "main_run": "B0_A_eval_task1_testlike_locked_s20261102",
+    "drift_run": "B0_A_eval_task1_testlike_locked_s20261102_drift",
+    "abs_diff": 0.000876,
+    "ci95_diff": [
+      -0.000751,
+      0.002741
+    ],
+    "significant": false
+  },
+  {
+    "seed": 20261102,
+    "eval_set": "task2_official_125",
+    "split": "None",
+    "track": "A",
+    "main_run": "B0_A_task2_official_125_all_s20261102",
+    "drift_run": "B0_A_task2_official_125_all_s20261102_drift",
+    "abs_diff": 0.024,
+    "ci95_diff": [
+      0.0,
+      0.056
+    ],
+    "significant": false
+  },
+  {
+    "seed": 20261103,
+    "eval_set": "eval_task1_testlike",
+    "split": "locked",
+    "track": "A",
+    "main_run": "B0_A_eval_task1_testlike_locked_s20261103",
+    "drift_run": "B0_A_eval_task1_testlike_locked_s20261103_drift",
+    "abs_diff": -0.001547,
+    "ci95_diff": [
+      -0.003102,
+      -0.000185
+    ],
+    "significant": true
+  },
+  {
+    "seed": 20261103,
+    "eval_set": "task2_official_125",
+    "split": "None",
+    "track": "A",
+    "main_run": "B0_A_task2_official_125_all_s20261103",
+    "drift_run": "B0_A_task2_official_125_all_s20261103_drift",
+    "abs_diff": 0.016,
+    "ci95_diff": [
+      0.0,
+      0.04
+    ],
+    "significant": false
+  }
+]

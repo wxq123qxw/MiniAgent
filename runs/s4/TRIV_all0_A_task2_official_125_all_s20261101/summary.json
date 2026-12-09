@@ -1,0 +1,25 @@
+{
+  "run_id": "TRIV_all0_A_task2_official_125_all_s20261101",
+  "config_sha256": "f7fed5a7bfb61fc2c9fb79dae1c8d0e9748832b70a51fb5a1adf7a8a85571841",
+  "config_id": "TRIV",
+  "variant": "all0",
+  "track": "A",
+  "task": "task2",
+  "eval_set": "task2_official_125",
+  "split": "all",
+  "split_sizes": {
+    "all": 125
+  },
+  "n_items": 125,
+  "wall_seconds": 0.88,
+  "llm_calls_total": 0,
+  "llm_calls_mean": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "termination_counts": {
+    "ok": 125
+  },
+  "compliance": "平凡基线：不调模型、无检索、无向量库"
+}

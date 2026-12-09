@@ -1,0 +1,29 @@
+{
+  "config_id": "TRIV",
+  "track": "A",
+  "framework": "none",
+  "task": "task2",
+  "eval_set": "eval_task2_p1dev",
+  "split": "all",
+  "seeds": [],
+  "toolset_sha256": null,
+  "tools_sha256_by_role": {},
+  "system_prompt_sha256": {
+    "trivial": "22eb1010281040fbe289e91ce303edd13bf299896e7f6d7cddbe8ed79484d0d4"
+  },
+  "sampling": {
+    "temperature": null,
+    "max_tokens": 0,
+    "seed": null,
+    "thinking": "n/a"
+  },
+  "max_llm_calls": null,
+  "tool_choice": null,
+  "extra": {
+    "variant": "all1",
+    "llm_calls": 0
+  },
+  "config_sha256": "025da2957d7ed269feda829104de67e213b345413704c061bdee771f75080eda",
+  "n_items": 20,
+  "limit": 0
+}

@@ -9,6 +9,7 @@ web/dist/
 .pytest_cache/
 .ruff_cache/
 *.log
+runs/*.err
 tmp/
 
 # 审计轨迹必须入库（方案 §5.5 / §20.5），不能被上面的 *.log 规则吞掉

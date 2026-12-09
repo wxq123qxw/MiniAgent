@@ -1,0 +1,31 @@
+{
+  "config_id": "B1",
+  "track": "A",
+  "framework": "none",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "seeds": [
+    20261101
+  ],
+  "toolset_sha256": null,
+  "tools_sha256_by_role": {},
+  "system_prompt_sha256": {
+    "baseline": "1ee5656d3d8765ac661865140817e891dc1d9f2ad66545161a01fbea3d80de1d"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "max_tokens": 520,
+    "seed": 20261101,
+    "thinking": "n/a"
+  },
+  "max_llm_calls": null,
+  "tool_choice": null,
+  "extra": {
+    "repair": "p1",
+    "prompt_mode": "fewshot"
+  },
+  "config_sha256": "47f9150194e4704790d6c47bd19e3901fcd80e05f4269d2b1fb8222b9e201d65",
+  "n_items": 45,
+  "limit": 0
+}

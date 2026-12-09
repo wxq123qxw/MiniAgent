@@ -1,0 +1,24 @@
+{
+  "run_id": "B2_A_eval_task1_p1dev_all_s20261101",
+  "config_sha256": "f69fa45d5723e14f675011c812f79ebe4cdd3681147433ff958b3c849428cfc2",
+  "config_id": "B2",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_p1dev",
+  "split": "all",
+  "split_sizes": {
+    "all": 31
+  },
+  "n_items": 31,
+  "wall_seconds": 23.41,
+  "llm_calls_total": 93,
+  "llm_calls_mean": 3.0,
+  "prompt_tokens": 102706,
+  "completion_tokens": 3817,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "termination_counts": {
+    "ok": 31
+  },
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+}

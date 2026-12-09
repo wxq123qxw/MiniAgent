@@ -351,6 +351,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     failures: list[str] = []
+
+    def _write_manifest() -> None:
+        """每条都落盘——**包括跳过的已完成条目**。
+
+        踩坑：最初只在「真正执行」的条目之后写 manifest，续跑时已完成的条目
+        `continue` 掉不写，导致最后一次 resume 之后 manifest 只剩 30/47 条，
+        s4_report 因此只给 28 个 run 打了分（多种子比较被截成单 seed）。
+        """
+        (out_root / "manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
     for index, e in enumerate(entries, start=1):
         out_dir = _run_dir(out_root, e)
         # 整轮已完成则跳过（单次命令最长 1 小时，矩阵需要分段续跑）
@@ -369,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
                     "cached": True,
                 }
             )
+            _write_manifest()
             continue
         cmd = _command_for(e, out_dir, args.concurrency)
         if args.fresh:
@@ -389,9 +402,8 @@ def main(argv: list[str] | None = None) -> int:
                 "wall_seconds": round(time.monotonic() - started, 2),
             }
         )
-        (out_root / "manifest.json").write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        _write_manifest()
+    _write_manifest()
 
     print(f"[matrix] 完成 {len(entries)} 条，失败 {len(failures)} 条")
     for f in failures:
