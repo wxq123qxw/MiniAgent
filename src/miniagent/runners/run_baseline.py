@@ -385,6 +385,9 @@ async def main_async(args: argparse.Namespace) -> int:
     # 最后才带 guard 去读记录——locked 守卫靠 config_sha256 放行，顺序不能反。
     meta = load_eval_set_meta(args.eval_set)
     task = str(meta["task"])
+    # B1 = B0 + P1 冻结的 task1 few-shot 范例；fill_task1 需要这个开关。
+    # （重构把前缀拼装搬进 baseline_resolved_config 时漏掉了它，导致 B0/B1 的 task1 全崩。）
+    fewshot = args.config == "B1"
     if args.task and args.task != task:
         raise SystemExit(f"[run_baseline] --task={args.task} 与评测集 task={task} 不一致")
 
