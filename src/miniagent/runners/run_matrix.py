@@ -236,6 +236,14 @@ def build_plan(
     return entries, skipped
 
 
+def _manifest_run_dir(path: Path) -> str:
+    """manifest 里的 run_dir：优先写相对项目根的 POSIX 路径，落在根外则原样写绝对路径。"""
+    try:
+        return str(path.resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        return str(path.resolve()).replace("\\", "/")
+
+
 def _run_dir(out_root: Path, e: dict[str, Any]) -> Path:
     split = e["split"] or "all"
     variant = f"_{e['variant']}" if e.get("variant") else ""
@@ -310,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     out_root = Path(args.out)
+    if not out_root.is_absolute():
+        out_root = ROOT / out_root
+    out_root = out_root.resolve()
     out_root.mkdir(parents=True, exist_ok=True)
     manifest = {
         "matrix_version": matrix.get("matrix_version"),
@@ -343,7 +354,7 @@ def main(argv: list[str] | None = None) -> int:
             manifest["entries"].append(
                 {
                     **{k: v for k, v in e.items() if k != "b0n_n"},
-                    "run_dir": str(out_dir.relative_to(ROOT)).replace("\\", "/"),
+                    "run_dir": _manifest_run_dir(out_dir),
                     "exit_code": 0,
                     "wall_seconds": 0.0,
                     "cached": True,
@@ -364,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest["entries"].append(
             {
                 **{k: v for k, v in e.items() if k != "b0n_n"},
-                "run_dir": str(out_dir.relative_to(ROOT)).replace("\\", "/"),
+                "run_dir": _manifest_run_dir(out_dir),
                 "exit_code": proc.returncode,
                 "wall_seconds": round(time.monotonic() - started, 2),
             }
