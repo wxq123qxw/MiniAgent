@@ -46,6 +46,31 @@ def scan() -> list[dict]:
     return items
 
 
+def stray_artifacts(expected: list[dict]) -> tuple[list[str], list[str]]:
+    """返回 (清单外的目录, 解释器产物)，两者都会破坏「vendor 逐字节未改」。
+
+    过去本脚本只扫文件、并主动跳过 ``__pycache__``，于是 P1 ``common.py`` 模块级 mkdir
+    留下的空目录、以及 import 写出的 ``.pyc`` 都完全不可见——S1 审计查出的正是这两类
+    （``vendor/p1/{logs,reports,runs}`` 三个空目录 + ``src/__pycache__`` 里 4 个 ``.pyc``）。
+    """
+    expected_dirs: set[str] = set()
+    for it in expected:
+        parent = Path(it["path"]).parent
+        while parent != Path(".") and parent.parts:
+            expected_dirs.add(parent.as_posix())
+            parent = parent.parent
+
+    stray_dirs: list[str] = []
+    interpreter_junk: list[str] = []
+    for p in sorted(VENDOR.rglob("*")):
+        rel = p.relative_to(ROOT).as_posix()
+        if "__pycache__" in p.parts or p.suffix == ".pyc":
+            interpreter_junk.append(rel)
+        elif p.is_dir() and rel not in expected_dirs:
+            stray_dirs.append(rel)
+    return stray_dirs, interpreter_junk
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="重新生成 MANIFEST.json")
@@ -74,6 +99,12 @@ def main() -> int:
     for path in exp_map:
         if path not in cur_map:
             problems.append(f"文件缺失：{path}")
+
+    stray_dirs, junk = stray_artifacts(expected)
+    for d in stray_dirs:
+        problems.append(f"清单外的目录（应为 import 副作用残留）：{d}")
+    for f in junk:
+        problems.append(f"解释器产物污染 vendor：{f}")
 
     if problems:
         print("[verify_vendor] 校验失败：", file=sys.stderr)

@@ -47,6 +47,8 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, Iterator, Sequence
 
+from miniagent.vendor_guard import vendor_import_guard
+
 __all__ = [
     "PROJECT_ROOT",
     "VENDOR_P1_ROOT",
@@ -110,29 +112,13 @@ def _is_vendor_module(module: ModuleType) -> bool:
 
 @contextlib.contextmanager
 def _redirect_vendor_mkdir() -> Iterator[None]:
-    """import P1 期间把 ``vendor/p1`` 下的 mkdir 重定向到临时目录。
+    """import P1 期间把副作用关进笼子（mkdir 重定向 + 禁写 ``.pyc``）。
 
-    ``common.py`` 在模块级无条件 ``mkdir`` 七个目录。不重定向的话，import 一次
-    就会在 ``vendor/p1/`` 下留下 ``reports/runs/logs/docs`` 四个空目录，破坏
-    「vendor 逐字节未改」的前提。
+    实现已下沉到 :mod:`miniagent.vendor_guard`（四个加载点共用同一份护栏）；
+    本函数只保留名字，避免改动调用点。
     """
-
-    original = Path.mkdir
-    vendor_root = VENDOR_P1_ROOT.resolve()
-    sink = Path(tempfile.gettempdir()) / "p2_p1_vendor_mkdir"
-
-    def patched(self: Path, *args: Any, **kwargs: Any) -> Any:
-        try:
-            rel = self.resolve().relative_to(vendor_root)
-        except (ValueError, OSError):
-            return original(self, *args, **kwargs)
-        return original(sink / rel, *args, **kwargs)
-
-    Path.mkdir = patched  # type: ignore[method-assign]
-    try:
+    with vendor_import_guard():
         yield
-    finally:
-        Path.mkdir = original  # type: ignore[method-assign]
 
 
 def _import_p1(name: str) -> ModuleType:

@@ -1,11 +1,16 @@
 # P2 实验矩阵（方案 §9.1 / §9.2 / §20.6）
 # 本文件是「跑哪些配置、跑几个 seed、能不能碰 locked」的**唯一真源**。
-matrix_version: "1.0"
+#
+# **2026-12-09 节流指令覆盖**（用户明确要求，覆盖方案 §9 的规模）：
+#   - 主配置（A2/A3/B0/B0N/LG2/TRIV）在 locked + 官方125 上跑 3 seed；
+#   - B1/B2/B3/A1/LG1 只在 dev 上跑 1 seed；
+#   - 消融从 21 个砍到 6 个，其余在报告里写「未跑（受额度限制）」；
+#   - 禁止手工浏览上百条 item：脚本出表，主会话只读 ≤50 行汇总。
+matrix_version: "1.1"
 
 defaults:
   seeds_main: [20261101, 20261102, 20261103]
-  seeds_ablation: [20261101]
-  seeds_ablation_3: [20261101, 20261102, 20261103]   # 仅 3 个最关键消融
+  seeds_secondary: [20261101]
   eval_sets_dev_only: [eval_task1_testlike:dev, eval_task2_dev100, eval_task1_p1dev, eval_task2_p1dev]
   eval_sets_locked: [eval_task1_testlike:locked, task2_official_125]
   notes: "locked 暴露面压缩：只有白名单里的配置能碰 locked 与官方 125（§9.1）。"
@@ -30,17 +35,15 @@ configs:
     eval_sets: [eval_task1_testlike:dev, eval_task1_testlike:locked, eval_task2_dev100, eval_task1_p1dev, eval_task2_p1dev, task2_official_125]
     touches_locked: true
     touches_official_125: true
-    compliance: "两轨分别标注；A 合规、B 不作为竞赛提交"
 
   - id: B1
     desc: B0 + P1 冻结的 5 条 task1 few-shot（task2 无 few-shot 文件，等价于 B0）
     tracks: [A, B]
     framework: none
-    seed_policy: main
-    eval_sets: [eval_task1_testlike:dev, eval_task2_dev100, eval_task1_p1dev, eval_task2_p1dev]
+    seed_policy: secondary
+    eval_sets: [eval_task1_testlike:dev, eval_task1_p1dev]
     touches_locked: false
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: B0N
     desc: 计算量对齐对照——用与 A2 相同的 token 预算做 N 次单次直答，情感/flag 多数投票、词句按校验器择优
@@ -52,37 +55,33 @@ configs:
     eval_sets: [eval_task1_testlike:dev, eval_task1_testlike:locked, eval_task1_p1dev]
     touches_locked: true
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: B2
     desc: 三段分解（词/句/情各一次调用），无工具、无校验 —— 隔离「分解」的收益
     tracks: [A, B]
     framework: miniagent
-    seed_policy: main
+    seed_policy: secondary
     eval_sets: [eval_task1_testlike:dev, eval_task1_p1dev]
     touches_locked: false
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: B3
     desc: B2 + 确定性校验 + 失败重试（≤2）—— 隔离「校验重试」的收益
     tracks: [A, B]
     framework: miniagent
-    seed_policy: main
+    seed_policy: secondary
     eval_sets: [eval_task1_testlike:dev, eval_task1_p1dev]
     touches_locked: false
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: A1
     desc: 单 Agent ReAct（全工具集，一次 agent 解决三问）
     tracks: [A, B]
     framework: miniagent
-    seed_policy: main
-    eval_sets: [eval_task1_testlike:dev, eval_task2_dev100, eval_task1_p1dev, eval_task2_p1dev]
+    seed_policy: secondary
+    eval_sets: [eval_task1_testlike:dev, eval_task1_p1dev]
     touches_locked: false
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: A2
     desc: Supervisor 多智能体（分角色 solver + 确定性 Verifier + 回灌）—— 主配置
@@ -92,7 +91,6 @@ configs:
     eval_sets: [eval_task1_testlike:dev, eval_task1_testlike:locked, eval_task2_dev100, eval_task1_p1dev, eval_task2_p1dev, task2_official_125]
     touches_locked: true
     touches_official_125: true
-    compliance: "同 B0"
 
   - id: A3
     desc: A2 + 记忆（经验规则表 + 上下文压缩 + 草稿本）
@@ -102,17 +100,15 @@ configs:
     eval_sets: [eval_task1_testlike:dev, eval_task1_testlike:locked, eval_task1_p1dev]
     touches_locked: true
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: LG1
     desc: LangGraph langchain.agents.create_agent（同 A1 的工具与 prompt）
     tracks: [A, B]
     framework: langgraph
-    seed_policy: main
+    seed_policy: secondary
     eval_sets: [eval_task1_testlike:dev, eval_task1_p1dev]
     touches_locked: false
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: LG2
     desc: LangGraph 自建 StateGraph（同 A2 拓扑 + 按角色分桶的 messages）—— 拓扑受控对照
@@ -122,7 +118,6 @@ configs:
     eval_sets: [eval_task1_testlike:dev, eval_task1_testlike:locked, eval_task1_p1dev]
     touches_locked: true
     touches_official_125: false
-    compliance: "同 B0"
 
   - id: TRIV
     desc: task2 平凡基线：全 flag=1 / 全 flag=0
@@ -132,47 +127,39 @@ configs:
     eval_sets: [task2_official_125, eval_task2_dev100, eval_task2_p1dev]
     touches_locked: false
     touches_official_125: true
-    compliance: "无模型调用；报告必须列出（flag_acc 0.856 / 0.144）"
 
 ablations:
   base: A2
-  seed_policy_default: ablation
-  seed_policy_three_seed: [ABL_NO_VERIFIER, ABL_TOOL_CHOICE_AUTO_FINAL, ABL_RETRIEVAL_ON]
-  three_seed_reason: "关 Verifier 直接检验「两层校验」的价值；最终步 tool_choice 决定终止可靠性；检索是副轨唯一的不合规臂——三者最可能改变结论。"
-  ids:
+  seed_policy_default: secondary
+  # 节流指令：只跑这 6 个，其余在报告里写「未跑（受额度限制）」
+  run:
     - ABL_NO_VERIFIER
     - ABL_NO_RETRY
+    - ABL_TOOL_CHOICE_AUTO_FINAL
+    - ABL_MAX_CALLS_6
+    - ABL_THINKING_HIGH
+    - ABL_FLASH
+  not_run:
     - ABL_NO_TOOL_ERROR_FEEDBACK
     - ABL_NO_CONTEXT_COMPRESSION
     - ABL_NO_NOTES
     - ABL_TOOL_CHOICE_REQUIRED
-    - ABL_TOOL_CHOICE_AUTO_FINAL
-    - ABL_MAX_CALLS_6
     - ABL_MAX_CALLS_20
     - ABL_SEED_FIXED_OFF
     - ABL_TEMP_0
     - ABL_THINKING_LOW
-    - ABL_THINKING_HIGH
     - ABL_THINKING_MAX
-    - ABL_FLASH
     - ABL_STRICT_TOOLS
     - ABL_LLM_ROUTER
     - ABL_LLM_VERIFIER
-    - ABL_RETRIEVAL_ON          # flagged：违反禁止 RAG，不作为竞赛提交
-    - ABL_LEXICON_LOOKUP        # flagged：须交叉拟合，locked 命中率 ≈0
-    - ABL_ALLUSION_HINTS_TOOL   # flagged：静态触发词表查询，边界情形
-    - ABL_EXPERIENCE_MEMORY     # flagged：向量检索，仅副轨
+    - ABL_RETRIEVAL_ON
+    - ABL_LEXICON_LOOKUP
+    - ABL_ALLUSION_HINTS_TOOL
+    - ABL_EXPERIENCE_MEMORY
+  not_run_reason: "受额度限制（2026-12-09 节流指令）；报告必须显式列出未跑项，不得暗示已覆盖。"
   track_only:
-    ABL_THINKING_LOW: [B]
     ABL_THINKING_HIGH: [B]
-    ABL_THINKING_MAX: [B]
     ABL_FLASH: [B]
-    ABL_STRICT_TOOLS: [B]
-    ABL_RETRIEVAL_ON: [B]
-    ABL_EXPERIENCE_MEMORY: [B]
-    ABL_TEMP_0: [A]
-    ABL_SEED_FIXED_OFF: [A]
-  note: "§9.2 的文字描述若与本清单冲突，以本清单为准。"
 
 special_comparisons:
   - id: CMP_AGENT_VS_LORA

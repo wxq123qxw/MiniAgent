@@ -78,12 +78,20 @@ AMBIGUITY_EXCLUDE = "substring_of_emotion"
 
 
 def load_p1() -> tuple[Any, Any]:
-    """import vendor/p1 的 ``common`` 与 ``build_dev_sets``（只读，不修改）。"""
+    """import vendor/p1 的 ``common`` 与 ``build_dev_sets``（只读，不修改）。
+
+    必须走 :func:`miniagent.vendor_guard.vendor_import_guard`：P1 的 ``common.py`` 在模块级
+    无条件 mkdir 七个目录，裸 import 会在 ``vendor/p1`` 下留下空目录——S1 审计期间
+    ``verify_vendor`` 抓到的复现路径正是这一条（清理后跑一次全量测试又长出来）。
+    """
+    from miniagent.vendor_guard import vendor_import_guard
+
     vendor_src = PROJECT_ROOT / "vendor" / "p1" / "src"
     if str(vendor_src) not in sys.path:
         sys.path.insert(0, str(vendor_src))
-    import common  # type: ignore
-    import build_dev_sets  # type: ignore
+    with vendor_import_guard():
+        import common  # type: ignore
+        import build_dev_sets  # type: ignore
 
     return common, build_dev_sets
 

@@ -37,70 +37,79 @@ _P1_SRC = _ROOT / "vendor" / "p1" / "src"
 if str(_P1_SRC) not in sys.path:
     sys.path.insert(0, str(_P1_SRC))
 
-from common import extract_json_object  # noqa: E402
-from prompt_lib import (  # noqa: E402
-    OFFICIAL_SYSTEM_PROMPT,
-    TASK2_SYSTEM_PROMPT,
-    build_task1_messages,
-    build_task2_messages,
-    load_fewshot_task1,
-    load_fewshot_task2,
-)
+# vendor 副作用护栏（mkdir 重定向 + 禁写 .pyc）：P1 的 common.py 在模块级无条件 mkdir 七个目录，
+# 少了这层护栏，import 一次就在 vendor/p1 下留下空目录（S1 审计已查出 logs/reports/runs 三处残留）。
+from miniagent.vendor_guard import vendor_import_guard  # noqa: E402
 
-from miniagent.llm.minimal import MinimalChat, deepseek_price  # noqa: E402
+with vendor_import_guard():
+    from common import extract_json_object  # noqa: E402
+    from prompt_lib import (  # noqa: E402
+        OFFICIAL_SYSTEM_PROMPT,
+        TASK2_SYSTEM_PROMPT,
+        build_task1_messages,
+        build_task2_messages,
+        load_fewshot_task1,
+        load_fewshot_task2,
+    )
+
+from miniagent.llm.client import LLMClient, backend_from_tracks  # noqa: E402
 from miniagent.runners._evalset import agent_items, load_eval_set, split_sizes  # noqa: E402
 from miniagent.runners.resolved_config import (  # noqa: E402
     build_resolved_config,
     canonical_json,
     sha256_text,
 )
+from miniagent.types import Budget  # noqa: E402
 
 LETTERS = ("A", "B", "C", "D")
 
 
+def _baseline_budget() -> Budget:
+    """基线专用的「不降级」预算。
+
+    `LLMClient.complete` 在 `budget.should_warn()` 时会把 max_tokens 压到
+    `backend.warn_max_tokens`（256）。B0 主调用用的是 520，若整个 run 共用一个
+    默认 Budget，第 10 次调用起就会静默换口径，S4 的 B0 就不可比了。
+    基线不做预算降级，因此把五个维度都放到实际不可能触发的量级。
+    """
+    return Budget(
+        max_llm_calls=10**9,
+        max_tool_calls=10**9,
+        max_prompt_tokens=10**12,
+        max_cost_usd=1e9,
+        max_wall_seconds=10**9,
+    )
+
+
 def build_client(
     track: str, seed: int | None, concurrency: int, model: str | None
-) -> tuple[MinimalChat, dict[str, Any]]:
-    """返回 (客户端, 采样配置)。两轨的差异必须显式记录在 config.json 里。"""
+) -> tuple[LLMClient, dict[str, Any]]:
+    """返回 (客户端, 采样配置)。两轨的差异必须显式记录在 config.json 里。
+
+    迁移说明（`minimal.MinimalChat` → `llm.client.LLMClient`）：请求体逐字段一致
+    （model / messages / max_tokens / temperature / seed；基线不带 tools；
+    DeepSeek 显式 `thinking.disabled`），价格表与原 `deepseek_price` 相同。
+    差异只有三处，均在下面显式处理：并发取 CLI 值（覆盖 backend 默认）、
+    预算不降级、重试次数改用 `n_retries` 差分记账。
+    """
+    if track not in ("A", "B"):
+        raise SystemExit(f"[run_baseline] 未知 track={track!r}（只支持 A / B）")
+    backend = backend_from_tracks(track, model)
+    backend.concurrency = concurrency
     if track == "A":
-        base = os.environ.get("P2_VLLM_BASE_URL", "http://127.0.0.1:8000/v1")
-        mdl = model or os.environ.get("P2_VLLM_MODEL", "qwen2.5-7b")
-        client = MinimalChat(
-            base_url=base,
-            model=mdl,
-            api_key=os.environ.get("P2_VLLM_API_KEY", "EMPTY"),
-            concurrency=concurrency,
-            timeout=120.0,
-            retries=3,
-            thinking=False,
-            seed=seed,
-        )
+        client = LLMClient(backend, budget=_baseline_budget(), seed=seed)
         sampling = {"temperature": 0.2, "max_tokens": 520, "seed": seed, "thinking": "n/a"}
         return client, sampling
-    if track == "B":
-        key = os.environ.get("DEEPSEEK_API_KEY")
-        if not key:
-            raise SystemExit("[run_baseline] 缺少环境变量 DEEPSEEK_API_KEY（凭证只能走环境变量）")
-        mdl = model or "deepseek-v4-pro"
-        client = MinimalChat(
-            base_url="https://api.deepseek.com",
-            model=mdl,
-            api_key=key,
-            concurrency=concurrency,
-            timeout=300.0,
-            retries=3,
-            thinking=False,
-            seed=None,
-            price=deepseek_price(mdl),
-        )
-        # max_tokens 放宽到 1024：DeepSeek 输出更长，520 会截断（截断会被记进 items.jsonl）
-        sampling = {"temperature": 0.0, "max_tokens": 1024, "seed": None, "thinking": "disabled"}
-        return client, sampling
-    raise SystemExit(f"[run_baseline] 未知 track={track!r}（只支持 A / B）")
+    if not os.environ.get("DEEPSEEK_API_KEY"):
+        raise SystemExit("[run_baseline] 缺少环境变量 DEEPSEEK_API_KEY（凭证只能走环境变量）")
+    client = LLMClient(backend, budget=_baseline_budget(), seed=None)
+    # max_tokens 放宽到 1024：DeepSeek 输出更长，520 会截断（截断会被记进 items.jsonl）
+    sampling = {"temperature": 0.0, "max_tokens": 1024, "seed": None, "thinking": "disabled"}
+    return client, sampling
 
 
 # ---------------------------------------------------------------- P1 字段级补齐
-async def _ask_choice(client: MinimalChat, item: dict[str, Any], acc: dict[str, Any]) -> str:
+async def _ask_choice(client: LLMClient, item: dict[str, Any], acc: dict[str, Any]) -> str:
     payload = {"title": item.get("title", ""), "content": item.get("content", ""), "choose": item.get("choose", {})}
     msgs = [
         {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
@@ -111,18 +120,18 @@ async def _ask_choice(client: MinimalChat, item: dict[str, Any], acc: dict[str, 
         },
     ]
     try:
-        res = await client.chat(msgs, temperature=0.0, max_tokens=16)
+        res = await client.complete(msgs, temperature=0.0, max_tokens=16)
     except Exception as exc:  # noqa: BLE001
         acc["failures"].append({"level": "ask_choice", "error": str(exc)[:200]})
         return ""
     _accumulate(acc, res)
-    for ch in res.text.strip():
+    for ch in (res.content or "").strip():
         if ch.upper() in LETTERS:
             return ch.upper()
     return ""
 
 
-async def _ask_word(client: MinimalChat, item: dict[str, Any], word: str, acc: dict[str, Any]) -> str:
+async def _ask_word(client: LLMClient, item: dict[str, Any], word: str, acc: dict[str, Any]) -> str:
     payload = {"title": item.get("title", ""), "content": item.get("content", ""), "word": word}
     msgs = [
         {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
@@ -133,16 +142,16 @@ async def _ask_word(client: MinimalChat, item: dict[str, Any], word: str, acc: d
         },
     ]
     try:
-        res = await client.chat(msgs, temperature=0.2, max_tokens=128)
+        res = await client.complete(msgs, temperature=0.2, max_tokens=128)
     except Exception as exc:  # noqa: BLE001
         acc["failures"].append({"level": "ask_word", "word": word, "error": str(exc)[:200]})
         return ""
     _accumulate(acc, res)
-    out = res.text.strip().split("\n")[0].strip()
+    out = (res.content or "").strip().split("\n")[0].strip()
     return out.strip('"').strip()
 
 
-async def _ask_sent(client: MinimalChat, item: dict[str, Any], sent: str, acc: dict[str, Any]) -> str:
+async def _ask_sent(client: LLMClient, item: dict[str, Any], sent: str, acc: dict[str, Any]) -> str:
     payload = {"title": item.get("title", ""), "content": item.get("content", ""), "sent": sent}
     msgs = [
         {"role": "system", "content": OFFICIAL_SYSTEM_PROMPT},
@@ -153,12 +162,12 @@ async def _ask_sent(client: MinimalChat, item: dict[str, Any], sent: str, acc: d
         },
     ]
     try:
-        res = await client.chat(msgs, temperature=0.2, max_tokens=256)
+        res = await client.complete(msgs, temperature=0.2, max_tokens=256)
     except Exception as exc:  # noqa: BLE001
         acc["failures"].append({"level": "ask_sent", "sent": sent, "error": str(exc)[:200]})
         return ""
     _accumulate(acc, res)
-    return res.text.strip().split("\n")[0].strip()
+    return (res.content or "").strip().split("\n")[0].strip()
 
 
 def _accumulate(acc: dict[str, Any], res: Any) -> None:
@@ -168,9 +177,9 @@ def _accumulate(acc: dict[str, Any], res: Any) -> None:
     acc["completion_tokens"] += u.completion_tokens
     acc["cached_tokens"] += u.cached_tokens
     acc["cost_usd"] += u.cost_usd
-    acc["latency_ms"] += u.latency_ms
-    acc["retries"] += u.retries
-    if u.finish_reason == "length":
+    acc["latency_ms"] += res.latency_ms
+    acc["retries"] += res.retries
+    if res.finish_reason == "length":
         acc["truncated_calls"] += 1
 
 
@@ -190,7 +199,7 @@ def _new_acc() -> dict[str, Any]:
 
 # ---------------------------------------------------------------- task1 / task2
 async def fill_task1(
-    client: MinimalChat,
+    client: LLMClient,
     item: dict[str, Any],
     *,
     fewshot: bool,
@@ -204,9 +213,9 @@ async def fill_task1(
     raw = ""
     finish_reason = ""
     try:
-        res = await client.chat(messages, temperature=0.2, max_tokens=max_tokens)
-        raw = res.text
-        finish_reason = res.usage.finish_reason
+        res = await client.complete(messages, temperature=0.2, max_tokens=max_tokens)
+        raw = (res.content or "")
+        finish_reason = res.finish_reason
         _accumulate(acc, res)
     except Exception as exc:  # noqa: BLE001
         acc["failures"].append({"level": "main", "error": str(exc)[:300]})
@@ -264,16 +273,16 @@ async def fill_task1(
 
 
 async def fill_task2(
-    client: MinimalChat, item: dict[str, Any], *, max_tokens: int
+    client: LLMClient, item: dict[str, Any], *, max_tokens: int
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     acc = _new_acc()
     messages = build_task2_messages(item, exemplars=load_fewshot_task2(), with_lexicon=False)
     raw = ""
     finish_reason = ""
     try:
-        res = await client.chat(messages, temperature=0.2, max_tokens=max_tokens)
-        raw = res.text
-        finish_reason = res.usage.finish_reason
+        res = await client.complete(messages, temperature=0.2, max_tokens=max_tokens)
+        raw = (res.content or "")
+        finish_reason = res.finish_reason
         _accumulate(acc, res)
     except Exception as exc:  # noqa: BLE001
         acc["failures"].append({"level": "main", "error": str(exc)[:300]})

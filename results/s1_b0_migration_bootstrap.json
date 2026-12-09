@@ -1,0 +1,70 @@
+{
+  "n_bootstrap": 2000,
+  "seed": 20261102,
+  "n_items": 31,
+  "point_estimate": {
+    "a": 0.587643,
+    "b": 0.585143,
+    "abs_diff": 0.0025,
+    "rel_diff": 0.004273
+  },
+  "ci95": {
+    "a": [
+      0.535379,
+      0.631978
+    ],
+    "b": [
+      0.533077,
+      0.629521
+    ],
+    "diff": [
+      -0.000726,
+      0.007297
+    ]
+  },
+  "p_left_greater": 0.9175,
+  "significant": false,
+  "shared_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "unit": "poem",
+  "a_runs": [
+    "B0_A_task1_p1dev"
+  ],
+  "b_runs": [
+    "B0_A_task1_p1dev_llmclient",
+    "B0_A_task1_p1dev_llmclient2"
+  ],
+  "seed_aggregation": "mean_over_seeds_then_bootstrap",
+  "note": "3 个 seed 先按 item 取均值，再只在 item 维度做配对 bootstrap；不得把 3×N 个观测当成独立样本。CI 跨 0 一律写「未观察到显著差异」。"
+}

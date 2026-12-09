@@ -123,6 +123,9 @@ class LLMResponse:
     latency_ms: int
     model: str
     response_id: str | None = None
+    #: **本次调用**实际发生的重试次数（0 = 一次成功）。
+    #: 不用 `LLMClient.n_retries`（那是跨调用累计值，并发下按 item 差分会串味）。
+    retries: int = 0
 
     @property
     def has_tool_calls(self) -> bool:
