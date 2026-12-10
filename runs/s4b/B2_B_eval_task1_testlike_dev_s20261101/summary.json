@@ -21,5 +21,5 @@
   "termination_counts": {
     "ok": 45
   },
-  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+  "compliance": "副轨：闭源 DeepSeek（deepseek-v4-pro），不作为竞赛提交；不得与 A 轨数字混比"
 }
