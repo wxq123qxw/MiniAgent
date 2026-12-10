@@ -1,0 +1,36 @@
+{
+  "run_id": "ABL_THINKING_HIGH_B_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "46be4a0425666ef23def57193c7a9e2cecca3a5bc400e47daff4c706b89b0589",
+  "config_id": "ABL_THINKING_HIGH",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 77.2,
+  "llm_calls_total": 321,
+  "llm_calls_mean": 7.133,
+  "tool_calls_total": 289,
+  "prompt_tokens": 780154,
+  "completion_tokens": 108467,
+  "cached_tokens": 735616,
+  "cost_usd": 0.520687,
+  "latency_ms_p50": 31106.0,
+  "latency_ms_p95": 40121.2,
+  "retries_total": 0,
+  "truncated_calls": 117,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 45
+  },
+  "degraded_items": 0,
+  "errors": [],
+  "compliance": "副轨：闭源 DeepSeek，不作为竞赛提交"
+}

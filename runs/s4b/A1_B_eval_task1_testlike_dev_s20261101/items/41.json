@@ -1,0 +1,1 @@
+{"idx": 41, "termination": "max_tool_calls", "llm_calls": 4, "tool_calls": 13, "prompt_tokens": 10670, "completion_tokens": 1019, "cached_tokens": 8064, "cost_usd": 0.00782998, "latency_ms": 10640, "retries": 0, "truncated_calls": 0, "parse_ok": false, "finish_reason": "tool_calls", "degraded": true, "failures": [{"level": "agent", "error": "预算超限终止：max_tool_calls"}]}

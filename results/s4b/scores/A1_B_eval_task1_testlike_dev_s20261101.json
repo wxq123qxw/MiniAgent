@@ -1,0 +1,1003 @@
+{
+  "run_id": "A1_B_eval_task1_testlike_dev_s20261101",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "task1": [
+    {
+      "idx": 4,
+      "word_item": 0.375325,
+      "sent_item": 0.365081,
+      "emo_item": 1.0,
+      "poem_item": 0.580135,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.405928,
+        0.369371,
+        0.350676
+      ],
+      "sent_scores": [
+        0.364743,
+        0.365419
+      ]
+    },
+    {
+      "idx": 6,
+      "word_item": 0.501646,
+      "sent_item": 0.447175,
+      "emo_item": 1.0,
+      "poem_item": 0.649607,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.602904,
+        0.418187,
+        0.483846
+      ],
+      "sent_scores": [
+        0.431783,
+        0.462566
+      ]
+    },
+    {
+      "idx": 8,
+      "word_item": 0.41138,
+      "sent_item": 0.42197,
+      "emo_item": 0.0,
+      "poem_item": 0.277783,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.330006,
+        0.401895,
+        0.50224
+      ],
+      "sent_scores": [
+        0.468995,
+        0.374945
+      ]
+    },
+    {
+      "idx": 9,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 烟火迟",
+        "缺少词条: 山中句",
+        "缺少词条: 漠漠",
+        "缺少句条: 海鸥何事更相疑",
+        "缺少句条: 漠漠水田飞白鹭",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['山中句', '漠漠', '烟火迟']",
+        "ans_qa_sents 缺少键: ['海鸥何事更相疑', '漠漠水田飞白鹭']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 11,
+      "word_item": 0.43098,
+      "sent_item": 0.469644,
+      "emo_item": 1.0,
+      "poem_item": 0.633542,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.387578,
+        0.425954,
+        0.479408
+      ],
+      "sent_scores": [
+        0.467441,
+        0.471848
+      ]
+    },
+    {
+      "idx": 18,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 受降城",
+        "缺少词条: 征人",
+        "缺少词条: 尽",
+        "缺少句条: 回乐烽前沙似雪，受降城外月如霜。",
+        "缺少句条: 回乐烽前沙似雪，受降城外月如霜。不知何处吹芦管，一夜征人尽望乡。",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['受降城', '尽', '征人']",
+        "ans_qa_sents 缺少键: ['回乐烽前沙似雪，受降城外月如霜。', '回乐烽前沙似雪，受降城外月如霜。不知何处吹芦管，一夜征人尽望乡。']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 19,
+      "word_item": 0.469306,
+      "sent_item": 0.513476,
+      "emo_item": 1.0,
+      "poem_item": 0.660927,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.5022,
+        0.53573,
+        0.369987
+      ],
+      "sent_scores": [
+        0.521177,
+        0.505775
+      ]
+    },
+    {
+      "idx": 20,
+      "word_item": 0.360619,
+      "sent_item": 0.521827,
+      "emo_item": 1.0,
+      "poem_item": 0.627482,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.429781,
+        0.328236,
+        0.323841
+      ],
+      "sent_scores": [
+        0.591859,
+        0.490099,
+        0.483522
+      ]
+    },
+    {
+      "idx": 21,
+      "word_item": 0.335346,
+      "sent_item": 0.390538,
+      "emo_item": 1.0,
+      "poem_item": 0.575295,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.335346
+      ],
+      "sent_scores": [
+        0.395217,
+        0.385858
+      ]
+    },
+    {
+      "idx": 30,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 入时无",
+        "缺少词条: 洞房",
+        "缺少词条: 张水部",
+        "缺少句条: 洞房昨夜停红烛，待晓堂前拜舅姑。",
+        "缺少句条: 待晓堂前拜舅姑",
+        "缺少句条: 妆罢低声问夫婿",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['入时无', '张水部', '洞房']",
+        "ans_qa_sents 缺少键: ['妆罢低声问夫婿', '待晓堂前拜舅姑', '洞房昨夜停红烛，待晓堂前拜舅姑。']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 38,
+      "word_item": 0.467037,
+      "sent_item": 0.500387,
+      "emo_item": 0.0,
+      "poem_item": 0.322475,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.330674,
+        0.745187,
+        0.32525
+      ],
+      "sent_scores": [
+        0.535328,
+        0.465445
+      ]
+    },
+    {
+      "idx": 39,
+      "word_item": 0.324466,
+      "sent_item": 0.526851,
+      "emo_item": 1.0,
+      "poem_item": 0.617106,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.444825,
+        0.249221,
+        0.279353
+      ],
+      "sent_scores": [
+        0.607952,
+        0.445751
+      ]
+    },
+    {
+      "idx": 40,
+      "word_item": 0.329202,
+      "sent_item": 0.435491,
+      "emo_item": 1.0,
+      "poem_item": 0.588231,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.286241,
+        0.368957,
+        0.332407
+      ],
+      "sent_scores": [
+        0.392246,
+        0.478735
+      ]
+    },
+    {
+      "idx": 41,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 相与",
+        "缺少词条: 迢递",
+        "缺少词条: 清川",
+        "缺少句条: 荒城临古渡，落日满秋山。",
+        "缺少句条: 流水如有意，暮禽相与还。",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['清川', '相与', '迢递']",
+        "ans_qa_sents 缺少键: ['流水如有意，暮禽相与还。', '荒城临古渡，落日满秋山。']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 44,
+      "word_item": 0.315545,
+      "sent_item": 0.512862,
+      "emo_item": 1.0,
+      "poem_item": 0.609469,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.25865,
+        0.372439
+      ],
+      "sent_scores": [
+        0.551967,
+        0.473757
+      ]
+    },
+    {
+      "idx": 46,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 人处",
+        "缺少词条: 海隅",
+        "缺少词条: 天都",
+        "缺少句条: 隔水问樵夫",
+        "缺少句条: 分野中峰变",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['人处', '天都', '海隅']",
+        "ans_qa_sents 缺少键: ['分野中峰变', '隔水问樵夫']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 53,
+      "word_item": 0.351324,
+      "sent_item": 0.369489,
+      "emo_item": 0.0,
+      "poem_item": 0.240271,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.311102,
+        0.404304,
+        0.338565
+      ],
+      "sent_scores": [
+        0.327283,
+        0.411695
+      ]
+    },
+    {
+      "idx": 57,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 未",
+        "缺少词条: 著花",
+        "缺少词条: 来日",
+        "缺少句条: 君自故乡来",
+        "缺少句条: 寒梅著花未",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['未', '来日', '著花']",
+        "ans_qa_sents 缺少键: ['君自故乡来', '寒梅著花未']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 59,
+      "word_item": 0.408346,
+      "sent_item": 0.417288,
+      "emo_item": 0.0,
+      "poem_item": 0.275211,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.334041,
+        0.471899,
+        0.419096
+      ],
+      "sent_scores": [
+        0.397702,
+        0.436873
+      ]
+    },
+    {
+      "idx": 62,
+      "word_item": 0.328957,
+      "sent_item": 0.426159,
+      "emo_item": 1.0,
+      "poem_item": 0.585039,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.409107,
+        0.248808
+      ],
+      "sent_scores": [
+        0.400466,
+        0.451851
+      ]
+    },
+    {
+      "idx": 68,
+      "word_item": 0.341504,
+      "sent_item": 0.392488,
+      "emo_item": 1.0,
+      "poem_item": 0.577997,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.346848,
+        0.309895,
+        0.367767
+      ],
+      "sent_scores": [
+        0.444799,
+        0.340176
+      ]
+    },
+    {
+      "idx": 69,
+      "word_item": 0.353464,
+      "sent_item": 0.510136,
+      "emo_item": 0.0,
+      "poem_item": 0.287867,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.324844,
+        0.434647,
+        0.300902
+      ],
+      "sent_scores": [
+        0.435386,
+        0.584885
+      ]
+    },
+    {
+      "idx": 71,
+      "word_item": 0.408523,
+      "sent_item": 0.517096,
+      "emo_item": 1.0,
+      "poem_item": 0.641873,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.406493,
+        0.430629,
+        0.388446
+      ],
+      "sent_scores": [
+        0.584575,
+        0.449617
+      ]
+    },
+    {
+      "idx": 78,
+      "word_item": 0.363862,
+      "sent_item": 0.465141,
+      "emo_item": 1.0,
+      "poem_item": 0.609668,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.50646,
+        0.327798,
+        0.257328
+      ],
+      "sent_scores": [
+        0.423118,
+        0.507164
+      ]
+    },
+    {
+      "idx": 79,
+      "word_item": 0.409075,
+      "sent_item": 0.476123,
+      "emo_item": 1.0,
+      "poem_item": 0.6284,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.493806,
+        0.383444,
+        0.349976
+      ],
+      "sent_scores": [
+        0.581889,
+        0.370358
+      ]
+    },
+    {
+      "idx": 80,
+      "word_item": 0.388341,
+      "sent_item": 0.367077,
+      "emo_item": 1.0,
+      "poem_item": 0.58514,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.44293,
+        0.368059,
+        0.354035
+      ],
+      "sent_scores": [
+        0.361952,
+        0.372203
+      ]
+    },
+    {
+      "idx": 81,
+      "word_item": 0.386621,
+      "sent_item": 0.508054,
+      "emo_item": 1.0,
+      "poem_item": 0.631558,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.333068,
+        0.407948,
+        0.418848
+      ],
+      "sent_scores": [
+        0.561499,
+        0.454608
+      ]
+    },
+    {
+      "idx": 83,
+      "word_item": 0.538438,
+      "sent_item": 0.386533,
+      "emo_item": 1.0,
+      "poem_item": 0.641657,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.595962,
+        0.414929,
+        0.604422
+      ],
+      "sent_scores": [
+        0.400044,
+        0.373023
+      ]
+    },
+    {
+      "idx": 84,
+      "word_item": 0.334201,
+      "sent_item": 0.452877,
+      "emo_item": 1.0,
+      "poem_item": 0.595693,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.260674,
+        0.387665,
+        0.354265
+      ],
+      "sent_scores": [
+        0.465908,
+        0.439846
+      ]
+    },
+    {
+      "idx": 85,
+      "word_item": 0.371331,
+      "sent_item": 0.364148,
+      "emo_item": 1.0,
+      "poem_item": 0.578493,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.37248,
+        0.357353,
+        0.38416
+      ],
+      "sent_scores": [
+        0.370825,
+        0.357471
+      ]
+    },
+    {
+      "idx": 90,
+      "word_item": 0.479944,
+      "sent_item": 0.368896,
+      "emo_item": 1.0,
+      "poem_item": 0.61628,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.67331,
+        0.308699,
+        0.457822
+      ],
+      "sent_scores": [
+        0.32358,
+        0.414212
+      ]
+    },
+    {
+      "idx": 93,
+      "word_item": 0.339221,
+      "sent_item": 0.333835,
+      "emo_item": 1.0,
+      "poem_item": 0.557685,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.359627,
+        0.325066,
+        0.33297
+      ],
+      "sent_scores": [
+        0.316325,
+        0.351344
+      ]
+    },
+    {
+      "idx": 94,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 向",
+        "缺少词条: 郭",
+        "缺少词条: 觉",
+        "缺少句条: 来疑沧海尽成空，万面鼓声中。",
+        "缺少句条: 满郭人争江上望",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['向', '觉', '郭']",
+        "ans_qa_sents 缺少键: ['来疑沧海尽成空，万面鼓声中。', '满郭人争江上望']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 97,
+      "word_item": 0.350226,
+      "sent_item": 0.363361,
+      "emo_item": 1.0,
+      "poem_item": 0.571195,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.348908,
+        0.391732,
+        0.310037
+      ],
+      "sent_scores": [
+        0.370931,
+        0.355791
+      ]
+    },
+    {
+      "idx": 98,
+      "word_item": 0.337894,
+      "sent_item": 0.383535,
+      "emo_item": 0.0,
+      "poem_item": 0.240476,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.306503,
+        0.325169,
+        0.38201
+      ],
+      "sent_scores": [
+        0.349651,
+        0.417419
+      ]
+    },
+    {
+      "idx": 100,
+      "word_item": 0.4014,
+      "sent_item": 0.416462,
+      "emo_item": 1.0,
+      "poem_item": 0.605954,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.520021,
+        0.350307,
+        0.333872
+      ],
+      "sent_scores": [
+        0.34597,
+        0.486955
+      ]
+    },
+    {
+      "idx": 101,
+      "word_item": 0.334232,
+      "sent_item": 0.472295,
+      "emo_item": 1.0,
+      "poem_item": 0.602176,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.328622,
+        0.339842
+      ],
+      "sent_scores": [
+        0.392024,
+        0.552565
+      ]
+    },
+    {
+      "idx": 105,
+      "word_item": 0.303412,
+      "sent_item": 0.41214,
+      "emo_item": 1.0,
+      "poem_item": 0.57185,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.249667,
+        0.282071,
+        0.378498
+      ],
+      "sent_scores": [
+        0.408312,
+        0.415967
+      ]
+    },
+    {
+      "idx": 111,
+      "word_item": 0.314028,
+      "sent_item": 0.391068,
+      "emo_item": 0.0,
+      "poem_item": 0.235032,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.349317,
+        0.276237,
+        0.316531
+      ],
+      "sent_scores": [
+        0.344954,
+        0.437181
+      ]
+    },
+    {
+      "idx": 122,
+      "word_item": 0.499452,
+      "sent_item": 0.388095,
+      "emo_item": 0.0,
+      "poem_item": 0.295849,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.441253,
+        0.255473,
+        0.801628
+      ],
+      "sent_scores": [
+        0.403892,
+        0.372298
+      ]
+    },
+    {
+      "idx": 131,
+      "word_item": 0.347071,
+      "sent_item": 0.353924,
+      "emo_item": 0.0,
+      "poem_item": 0.233665,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.272467,
+        0.437026,
+        0.331719
+      ],
+      "sent_scores": [
+        0.339296,
+        0.368552
+      ]
+    },
+    {
+      "idx": 134,
+      "word_item": 0.357078,
+      "sent_item": 0.365886,
+      "emo_item": 0.0,
+      "poem_item": 0.240988,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.348554,
+        0.440008,
+        0.282672
+      ],
+      "sent_scores": [
+        0.40321,
+        0.328563
+      ]
+    },
+    {
+      "idx": 136,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 长亭更短亭",
+        "缺少词条: 暝色",
+        "缺少词条: 漠漠",
+        "缺少句条: 暝色入高楼，有人楼上愁。",
+        "缺少句条: 暝色入高楼",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['暝色', '漠漠', '长亭更短亭']",
+        "ans_qa_sents 缺少键: ['暝色入高楼', '暝色入高楼，有人楼上愁。']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 139,
+      "word_item": 0.0,
+      "sent_item": 0.0,
+      "emo_item": 0.0,
+      "poem_item": 0.0,
+      "l1a": false,
+      "l1b": false,
+      "l1a_problems": [
+        "缺少词条: 独",
+        "缺少词条: 挼",
+        "缺少词条: 闲引",
+        "缺少句条: 吹皱一池春水",
+        "缺少句条: 闲引鸳鸯香径里",
+        "choose_id 非法: ''"
+      ],
+      "l1b_problems": [
+        "ans_qa_words 缺少键: ['挼', '独', '闲引']",
+        "ans_qa_sents 缺少键: ['吹皱一池春水', '闲引鸳鸯香径里']",
+        "choose_id 非法: ''"
+      ],
+      "word_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent_scores": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 140,
+      "word_item": 0.2822,
+      "sent_item": 0.349272,
+      "emo_item": 1.0,
+      "poem_item": 0.543824,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.2822
+      ],
+      "sent_scores": [
+        0.329318,
+        0.369226
+      ]
+    }
+  ],
+  "task2": null
+}

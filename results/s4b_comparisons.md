@@ -8,6 +8,10 @@
 | B1 vs B0 | eval_task1_testlike | dev | B | poem | 45 | 0.588453 | 0.512123 | 0.07633 | [0.046846, 0.11148] | True | 观察到显著差异 |
 | B2 vs B0 | eval_task1_testlike | dev | B | poem | 45 | 0.537355 | 0.512123 | 0.025232 | [0.000731, 0.055245] | True | 观察到显著差异 |
 | B3 vs B2 | eval_task1_testlike | dev | B | poem | 45 | 0.527588 | 0.537355 | -0.009768 | [-0.026504, 0.000506] | False | 未观察到显著差异 |
+| A1 vs B0 | eval_task1_testlike | dev | B | poem | 45 | 0.407464 | 0.512123 | -0.104659 | [-0.191406, -0.017449] | True | 观察到显著差异 |
+| LG1 vs A1 | eval_task1_testlike | dev | B | poem | 45 | 0.528095 | 0.407464 | 0.120631 | [0.04202, 0.201336] | True | 观察到显著差异 |
+| ABL_THINKING_HIGH vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.534906 | 0.495614 | 0.039292 | [0.004575, 0.079077] | True | 观察到显著差异 |
+| ABL_FLASH vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.510889 | 0.495614 | 0.015276 | [-0.019823, 0.053875] | False | 未观察到显著差异 |
 
 ## 披露与限制（独立审计要求）
 
@@ -17,10 +21,6 @@
 
 - **A3 vs A2** — A3 只跑在 （无）；A2 只跑在 eval_task1_testlike:dev；两侧无共同 (eval_set, split)，compare() 返回 None。
 
-- **A1 vs B0** — 同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。
-
-- **LG1 vs A1** — LG1 只跑在 eval_task1_testlike:dev；A1 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。
-
 - **A2 vs TRIV(all1)** — A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。
 
 - **A2 vs TRIV(all0)** — A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。
@@ -28,8 +28,6 @@
 ### D2 未打分的 run（无 metrics/scores 产物）
 
 下列 run 在 `results/` 里**没有分数产物**（`results/metrics_<run_id>.json` / `results/scores/<run_id>.json`）：
-
-- `LG1_B_eval_task1_testlike_dev_s20261101`（LG1 @ eval_task1_testlike:dev，seed 20261101）— 本次未产出分数：该 run 未进入任何可计算的配对比较，因此未触发打分。
 
 ### D3 p1dev 缺 clean-29 口径
 
@@ -43,6 +41,12 @@
 
 - **B2 vs B0** @ eval_task1_testlike:dev — |abs_diff|=0.025232，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
 
+- **A1 vs B0** @ eval_task1_testlike:dev — |abs_diff|=0.104659，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
+- **LG1 vs A1** @ eval_task1_testlike:dev — |abs_diff|=0.120631，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
+- **ABL_THINKING_HIGH vs A2** @ eval_task1_testlike:dev — |abs_diff|=0.039292，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
 ### D5 噪声底标注
 
 - 本次无 max_item_spread ≥ 1.0 的评测集。
@@ -54,6 +58,12 @@
 - 最大漂移 None vs 主效应 B1 vs B0（eval_task1_testlike，abs_diff=0.07633）→ 比值 None
 
 - 最大漂移 None vs 主效应 B2 vs B0（eval_task1_testlike，abs_diff=0.025232）→ 比值 None
+
+- 最大漂移 None vs 主效应 A1 vs B0（eval_task1_testlike，abs_diff=-0.104659）→ 比值 None
+
+- 最大漂移 None vs 主效应 LG1 vs A1（eval_task1_testlike，abs_diff=0.120631）→ 比值 None
+
+- 最大漂移 None vs 主效应 ABL_THINKING_HIGH vs A2（eval_task1_testlike，abs_diff=0.039292）→ 比值 None
 
 ### D7 LG2 的成本口径不可用（§8.2 契约门禁不可裁定）
 

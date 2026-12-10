@@ -109,6 +109,45 @@
       "order_index": 7,
       "run_dir": "runs/s4b/LG1_B_eval_task1_testlike_dev_s20261101",
       "exit_code": 0
+    },
+    {
+      "config_id": "A1",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "miniagent",
+      "order_index": 8,
+      "run_dir": "runs/s4b/A1_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "ABL_THINKING_HIGH",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "miniagent",
+      "order_index": 9,
+      "run_dir": "runs/s4b/ABL_THINKING_HIGH_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "ABL_FLASH",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "miniagent",
+      "order_index": 10,
+      "run_dir": "runs/s4b/ABL_FLASH_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
     }
   ]
 }

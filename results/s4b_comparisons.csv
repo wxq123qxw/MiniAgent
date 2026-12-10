@@ -5,3 +5,7 @@ A2 vs LG2,eval_task1_testlike,dev,B,poem,45,0.495614,0.519515,-0.023901,"[-0.060
 B1 vs B0,eval_task1_testlike,dev,B,poem,45,0.588453,0.512123,0.07633,"[0.046846, 0.11148]",True,观察到显著差异
 B2 vs B0,eval_task1_testlike,dev,B,poem,45,0.537355,0.512123,0.025232,"[0.000731, 0.055245]",True,观察到显著差异
 B3 vs B2,eval_task1_testlike,dev,B,poem,45,0.527588,0.537355,-0.009768,"[-0.026504, 0.000506]",False,未观察到显著差异
+A1 vs B0,eval_task1_testlike,dev,B,poem,45,0.407464,0.512123,-0.104659,"[-0.191406, -0.017449]",True,观察到显著差异
+LG1 vs A1,eval_task1_testlike,dev,B,poem,45,0.528095,0.407464,0.120631,"[0.04202, 0.201336]",True,观察到显著差异
+ABL_THINKING_HIGH vs A2,eval_task1_testlike,dev,B,poem,45,0.534906,0.495614,0.039292,"[0.004575, 0.079077]",True,观察到显著差异
+ABL_FLASH vs A2,eval_task1_testlike,dev,B,poem,45,0.510889,0.495614,0.015276,"[-0.019823, 0.053875]",False,未观察到显著差异

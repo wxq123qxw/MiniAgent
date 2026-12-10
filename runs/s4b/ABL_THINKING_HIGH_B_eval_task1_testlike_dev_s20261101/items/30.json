@@ -1,0 +1,1 @@
+{"idx": 30, "termination": "ok", "llm_calls": 8, "tool_calls": 8, "prompt_tokens": 19108, "completion_tokens": 2576, "cached_tokens": 18432, "cost_usd": 0.01190429, "latency_ms": 34700, "retries": 0, "truncated_calls": 3, "parse_ok": true, "finish_reason": "tool_calls", "degraded": false, "failures": []}

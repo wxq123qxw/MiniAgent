@@ -1,7 +1,7 @@
 {
-  "n_entries": 8,
-  "n_comparisons": 6,
-  "n_significant": 2,
+  "n_entries": 11,
+  "n_comparisons": 10,
+  "n_significant": 5,
   "contract_all_passed": false,
   "noise_floors": [],
   "drift_max_abs_diff": null,
@@ -13,22 +13,6 @@
       "b_scopes": [
         "eval_task1_testlike:dev"
       ]
-    },
-    {
-      "comparison": "A1 vs B0",
-      "reason": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
-      "a_scopes": [],
-      "b_scopes": [
-        "eval_task1_testlike:dev"
-      ]
-    },
-    {
-      "comparison": "LG1 vs A1",
-      "reason": "LG1 只跑在 eval_task1_testlike:dev；A1 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
-      "a_scopes": [
-        "eval_task1_testlike:dev"
-      ],
-      "b_scopes": []
     },
     {
       "comparison": "A2 vs TRIV(all1)",
@@ -47,19 +31,7 @@
       "b_scopes": []
     }
   ],
-  "unscored_runs": [
-    {
-      "config_id": "LG1",
-      "eval_set": "eval_task1_testlike",
-      "split": "dev",
-      "seed": 20261101,
-      "variant": "",
-      "run_id": "LG1_B_eval_task1_testlike_dev_s20261101",
-      "has_scores": false,
-      "has_metrics": false,
-      "reason": "本次未产出分数：该 run 未进入任何可计算的配对比较，因此未触发打分。"
-    }
-  ],
+  "unscored_runs": [],
   "effect_vs_noise_floor": [
     {
       "comparison": "B1 vs B0",
@@ -74,6 +46,30 @@
       "eval_set": "eval_task1_testlike",
       "split": "dev",
       "abs_diff": 0.025232,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "A1 vs B0",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": -0.104659,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "LG1 vs A1",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": 0.120631,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "ABL_THINKING_HIGH vs A2",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": 0.039292,
       "noise_floor_mean_item_spread": null,
       "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
     }
@@ -96,6 +92,27 @@
         "comparison": "B2 vs B0",
         "eval_set": "eval_task1_testlike",
         "main_abs_diff": 0.025232,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "A1 vs B0",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": -0.104659,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "LG1 vs A1",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": 0.120631,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "ABL_THINKING_HIGH vs A2",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": 0.039292,
         "drift_max_abs_diff": null,
         "drift_over_main_ratio": null
       }
@@ -140,22 +157,6 @@
         ]
       },
       {
-        "comparison": "A1 vs B0",
-        "reason": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
-        "a_scopes": [],
-        "b_scopes": [
-          "eval_task1_testlike:dev"
-        ]
-      },
-      {
-        "comparison": "LG1 vs A1",
-        "reason": "LG1 只跑在 eval_task1_testlike:dev；A1 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
-        "a_scopes": [
-          "eval_task1_testlike:dev"
-        ],
-        "b_scopes": []
-      },
-      {
         "comparison": "A2 vs TRIV(all1)",
         "reason": "A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
         "a_scopes": [
@@ -172,19 +173,7 @@
         "b_scopes": []
       }
     ],
-    "unscored_runs": [
-      {
-        "config_id": "LG1",
-        "eval_set": "eval_task1_testlike",
-        "split": "dev",
-        "seed": 20261101,
-        "variant": "",
-        "run_id": "LG1_B_eval_task1_testlike_dev_s20261101",
-        "has_scores": false,
-        "has_metrics": false,
-        "reason": "本次未产出分数：该 run 未进入任何可计算的配对比较，因此未触发打分。"
-      }
-    ],
+    "unscored_runs": [],
     "effect_vs_noise_floor": [
       {
         "comparison": "B1 vs B0",
@@ -199,6 +188,30 @@
         "eval_set": "eval_task1_testlike",
         "split": "dev",
         "abs_diff": 0.025232,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "A1 vs B0",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": -0.104659,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "LG1 vs A1",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": 0.120631,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "ABL_THINKING_HIGH vs A2",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": 0.039292,
         "noise_floor_mean_item_spread": null,
         "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
       }
@@ -221,6 +234,27 @@
           "comparison": "B2 vs B0",
           "eval_set": "eval_task1_testlike",
           "main_abs_diff": 0.025232,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "A1 vs B0",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": -0.104659,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "LG1 vs A1",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": 0.120631,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "ABL_THINKING_HIGH vs A2",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": 0.039292,
           "drift_max_abs_diff": null,
           "drift_over_main_ratio": null
         }

@@ -1,7 +1,7 @@
 # 副轨 B（DeepSeek）dev 子集 — 产物声明 / NOTICE
 
-> **状态（2026-12-10）：本轮 dev 最小子集已实跑完成**（8 个 run，exit 0），
-> 产物见 `runs/s4b/` 与本目录 `results/s4b_*`；`A1` 因副轨 B 工具集缺角色未跑成（见 §8）。
+> **状态（2026-12-10 更新）：本轮 dev 子集已实跑完成**（**11 个 run**，exit 0），
+> 产物见 `runs/s4b/` 与本目录 `results/s4b_*`；`A1` 已在阶段 2a 补跑成功（见 §8）。
 > 下述声明适用于本目录及 `runs/s4b/` 下的**全部副轨 B 产物**。
 
 ## 1. 副轨定义与合规标注
@@ -67,7 +67,8 @@
   （逐 run 完全相等）。
 - LangGraph 侧 run（LG1/LG2）的 harness `cost_usd` **恒为 0**（`lgbaseline` 不做计价），
   其费用**只能**按上式由 token 复算得到：`LG1` ≈ 0.6231 USD、`LG2` ≈ 0.5989 USD。
-- 本轮 8 个 run 的**总 API 费用 ≈ 2.1031 USD**（含 LG1/LG2 的复算费用）。
+- 本轮 11 个 run 的**总 API 费用 ≈ 3.02 USD**（阶段 1 的 8 个 run ≈ 2.1031；A1 ≈ 0.3078；
+  `ABL_THINKING_HIGH` ≈ 0.5207；`ABL_FLASH` ≈ 0.0878；含 LG1/LG2 的复算费用）。
 
 ## 7. 冻结协议
 
@@ -76,26 +77,30 @@
   `artifacts/eval/locked_access.log` 中**不得**出现 B 轨 allow 行。
 - 本轮实跑后复核：`artifacts/eval/locked_access.log` 中**无** `"track": "B"` 的行。
 
-## 8. 本轮实跑清单与未跑成项
+## 8. 本轮实跑清单（11 个 run，均 exit 0、45 条 dev）
 
-- 实跑成功（均 exit 0、45 条 dev、`summary.json` + `items.jsonl` + `predictions.json` 齐备）：
-  `A2`、`B0`、`B0N`（`--n 6`）、`LG2`、`B1`、`B2`、`B3`、`LG1`，
-  run_id 形如 `<CONFIG>_B_eval_task1_testlike_dev_s20261101`，清单见 `runs/s4b/manifest.json`。
-- **`A1` 未跑成（阻塞）**：`A1` 需要角色 `solver_all`，而 `configs/toolsets/task1_trackB.json`
-  的 `roles` 里**没有**该角色（只有 planner / solver_words / solver_sents / solver_emotion /
-  assembler / verifier / finalizer），run 直接以 `KeyError: 工具集 'task1_trackB' 里没有角色
-  'solver_all'` 退出（exit 1，未产生 run 目录）。
-  最小修复 = 在 `configs/toolsets/task1_trackB.json` 补一个与 `task1_trackA.json` 同构的
-  `solver_all` 角色（并同步 `configs/harness_contract.json` 的 `tools_sha256_by_role.task1_trackB`
-  与 `toolset_sha256`）。**该修复属改 `configs/`，本阶段未做**（冻结约束）。
-  因此 `A1 vs B0` 在副轨 B 上**不可计算**（`results/s4b_comparisons.md` 的 D1 小节已显式列出）。
-- **运行环境提示**：`lgbaseline`（LG1/LG2）走 `langchain_openai.ChatOpenAI`，
-  其 base_url 取环境变量 **`DEEPSEEK_BASE_URL`**（不是 `configs/tracks.yaml` 的 `base_url`）。
-  未设该变量时 LG1/LG2 的 45 条**全部**以 `llm_error` 结束（0 token、cost 0、degraded 45）。
-  本轮以 `DEEPSEEK_BASE_URL=https://api.deepseek.com/v1` + 用户级 `DEEPSEEK_API_KEY` 重跑成功。
-  该配置**只经环境变量**，未改任何仓库文件。
-- **报告脚本文案的适用范围**：`results/s4b_comparisons.md` 的 D1/D3/D7 等小节里，
-  `s4_report.py` 的部分静态文案是**按 A 轨写的**（例如 `A1 vs B0` 的原因写作「B0 未跑 dev/p1dev」、
-  D3 的 p1dev clean-29 说明、D7 的 LG2 记账缺陷说明）。在副轨 B 上：
-  `A1 vs B0` 不可计算的**真实原因**是 A1 未跑成（见上），B 轨 LG2 token **可用**，
-  B 轨**未跑 p1dev**。凡与本 NOTICE 冲突之处，**以本 NOTICE 为准**。
+- 主比较集：`A2`、`B0`、`B0N`（`--n 6`）、`LG2`
+- 次比较集：`B1`、`B2`、`B3`、`A1`、`LG1`
+- 副轨专属消融：`ABL_THINKING_HIGH`、`ABL_FLASH`（见 §9）
+- run_id 形如 `<CONFIG>_B_eval_task1_testlike_dev_s20261101`，清单见 `runs/s4b/manifest.json`（11 条）。
+
+**历史阻塞已解除（阶段 2a）**：
+
+- `A1` 曾在阶段 1 因 `configs/toolsets/task1_trackB.json` 缺 `solver_all` 角色而 `KeyError` 退出；
+  阶段 2a 已补该角色（镜像 A 轨 5 工具）并重新冻结契约（**A 轨指纹逐字节未变**），A1 随后补跑成功。
+  因此 `A1 vs B0` 在副轨 B 上**已可计算**（阶段 1 的「不可计算」表述已过期）。
+- `lgbaseline`（LG1/LG2）曾需环境变量 `DEEPSEEK_BASE_URL`；阶段 2a 已改为与
+  `miniagent.llm.client.backend_from_tracks("B")` 同源，**不再需要该变量**（A 轨行为不变）。
+
+## 9. 副轨专属消融（阶段 2b/2c）
+
+- `ABL_THINKING_HIGH`：base 仍是 A2 拓扑，只在调用层注入 `thinking=True, reasoning_effort="high"`；
+  `reasoning_content` 已实证回传（同路径打点 15/15 非空，带历史 9/9 原样回灌且全部 200）。
+- `ABL_FLASH`：base 仍是 A2 拓扑，只把模型换成 `deepseek-flash`。
+- 两者按矩阵 `ablations.track_only` **只能跑 B 轨**（A 轨跑会 exit 1）。
+- 与 base 的比较由 `s4_report.py` 的「消融 vs base」给出（base 取矩阵 `ablations.base` = A2）：
+  `ABL_THINKING_HIGH vs A2` **+0.039292，CI95 [0.004575, 0.079077]，显著**；
+  `ABL_FLASH vs A2` +0.015276，CI95 [-0.019823, 0.053875]，不显著。
+- **固有副作用（必须随数字一起引用）**：`ABL_THINKING_HIGH` 的 `truncated_calls=117`
+  —— thinking 吃满 `max_tokens=1024`；未改契约的 max_tokens。
+- 副轨 B 无 seed 方差 → 这两条比较**无噪声底可判**（报告已标「无噪声底可比」）。
