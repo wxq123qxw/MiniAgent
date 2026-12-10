@@ -85,6 +85,7 @@ __all__ = [
     "SUBMIT_TOOL_NAME",
     "SUBMIT_TOOL_CHOICE",
     "BUDGET_HINT",
+    "TOOL_ERROR_SUPPRESSED",
     "VALIDATION_ERROR_TAG",
     "SKIPPED_TEMPLATE",
     "DEFAULT_MAX_TOKENS",
@@ -112,6 +113,9 @@ SUBMIT_REJECT_TEMPLATE = (
 )
 #: 纯文本兜底路径的修复提示（方案 §7.6 第 4 步）。
 TEXT_FALLBACK_HINT = "你必须调用 submit_answer 提交最终答案，或输出符合 schema 的 JSON 对象。"
+#: 消融 ``ABL_NO_TOOL_ERROR_FEEDBACK``：工具失败时回灌给模型的**固定占位文案**
+#: （不泄露错误类型与错误详情；消息槽位仍保留，以满足 §7.2 的 tool 消息配对不变量）。
+TOOL_ERROR_SUPPRESSED = "[TOOL_ERROR:SUPPRESSED] 工具未返回结果。"
 #: LLM 调用的默认 max_tokens（与 harness 契约 trackA 的 sampling.max_tokens 一致）。
 DEFAULT_MAX_TOKENS = 512
 
@@ -452,6 +456,18 @@ class AgentLoop:
     #: 是否启用「预算只剩最后 1 次调用时强制 ``tool_choice=submit_answer``」（§7.6 第 5 步）。
     #: 消融 ``ABL_TOOL_CHOICE_AUTO_FINAL`` 把它设为 False。
     force_convergence: bool = True
+    #: 消融 ``ABL_TOOL_CHOICE_REQUIRED``：把每次 LLM 调用的 ``tool_choice`` 强制成
+    #: ``required``（模型必须发起工具调用）。
+    #:
+    #: **与强制收敛不互相踩**：预算只剩 1 次调用时，**具名** ``submit_answer``
+    #: （契约 ``tool_choice.final_step``）优先级更高——它是契约的硬要求，
+    #: ``required`` 只作用于「还不该收敛」的常规调用。
+    require_tool_call: bool = False
+    #: 消融 ``ABL_NO_TOOL_ERROR_FEEDBACK``：关掉「工具错误结果回灌给模型」。
+    #: 关掉后工具失败只回灌固定占位文案（:data:`TOOL_ERROR_SUPPRESSED`），
+    #: 不带错误类型与错误详情。``submit_answer`` 的**校验回灌**是另一条通道
+    #: （段内校验 / Verifier），**不受**本开关影响。
+    feed_tool_errors: bool = True
 
     def __init__(
         self,
@@ -540,9 +556,13 @@ class AgentLoop:
                 # ---- 强制收敛（§7.6 第 5 步）：预算提示只能是 user 消息
                 llm_calls_left = min(budget.llm_calls_left, limit - budget.llm_calls)
                 forced = llm_calls_left <= 1 and bool(getattr(self, "force_convergence", True))
-                tool_choice: str | dict[str, Any] = (
-                    SUBMIT_TOOL_CHOICE if forced else "auto"
-                )
+                if forced:
+                    # 契约 ``tool_choice.final_step``：预算只剩 1 次时用具名 submit_answer。
+                    tool_choice: str | dict[str, Any] = SUBMIT_TOOL_CHOICE
+                elif bool(getattr(self, "require_tool_call", False)):
+                    tool_choice = "required"
+                else:
+                    tool_choice = "auto"
                 if forced:
                     messages.append({"role": "user", "content": BUDGET_HINT})
                     state.notes.append(
@@ -883,14 +903,20 @@ class AgentLoop:
         return loop_hit
 
     # ------------------------------------------------------------------ 结果装配
-    @staticmethod
-    def _tool_content(result: ToolResult) -> str:
-        """tool 消息正文；被跳过的调用用 ``[SKIPPED: <原因>]`` 占位。"""
+    def _tool_content(self, result: ToolResult) -> str:
+        """tool 消息正文；被跳过的调用用 ``[SKIPPED: <原因>]`` 占位。
+
+        消融 ``ABL_NO_TOOL_ERROR_FEEDBACK``：工具执行失败时**不回灌错误结果**，
+        只给固定占位文案 :data:`TOOL_ERROR_SUPPRESSED`（消息槽位保留，
+        以满足 §7.2 的 tool 消息配对不变量）。
+        """
         if result.error_kind == "SKIPPED":
             reason = str(result.meta.get("reason") or result.content or "工具被跳过").strip()
             if reason.startswith("[SKIPPED:"):
                 return reason
             return SKIPPED_TEMPLATE.format(reason=reason)
+        if not bool(getattr(self, "feed_tool_errors", True)) and not result.ok:
+            return TOOL_ERROR_SUPPRESSED
         return result.content
 
     @staticmethod

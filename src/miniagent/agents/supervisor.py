@@ -161,6 +161,20 @@ def effective_max_tokens(*, guard: BudgetGuard, base: int) -> int:
     return int(guard.suggested_max_tokens(int(base))) if guard.level() >= 2 else int(base)
 
 
+class _NoNotesMemory:
+    """消融 ``ABL_NO_NOTES`` 用的空记忆：不注入历史，也不写回任何笔记。
+
+    满足 ``agents.loop.MemoryProtocol``（``build_messages``）与本模块用到的
+    ``record`` 接口，因此可以直接替掉 :class:`~miniagent.memory.store.Memory`。
+    """
+
+    def build_messages(self, task: Any) -> list[dict[str, Any]]:
+        return []
+
+    def record(self, role: str, messages: Sequence[dict[str, Any]]) -> int:
+        return 0
+
+
 @dataclass
 class SectionResult:
     """一个 solver 段落的运行结果。"""
@@ -220,6 +234,10 @@ class Supervisor:
         role_specs: dict[str, RoleSpec] | None = None,
         enable_verifier: bool = True,
         force_convergence: bool = True,
+        enable_context_compression: bool = True,
+        enable_notes: bool = True,
+        feed_tool_errors: bool = True,
+        require_tool_call: bool = False,
     ) -> None:
         self._llm = llm
         self._registry = registry
@@ -237,6 +255,14 @@ class Supervisor:
         self._enable_verifier = bool(enable_verifier)
         #: 消融 ``ABL_TOOL_CHOICE_AUTO_FINAL``：关掉「预算只剩 1 次时强制 submit_answer」。
         self._force_convergence = bool(force_convergence)
+        #: 消融 ``ABL_NO_CONTEXT_COMPRESSION``：关掉上下文压缩/裁剪。
+        self._enable_context_compression = bool(enable_context_compression)
+        #: 消融 ``ABL_NO_NOTES``：关掉 notes / 经验规则注入（长期规则块 + 历史写回）。
+        self._enable_notes = bool(enable_notes)
+        #: 消融 ``ABL_NO_TOOL_ERROR_FEEDBACK``：关掉工具错误结果回灌。
+        self._feed_tool_errors = bool(feed_tool_errors)
+        #: 消融 ``ABL_TOOL_CHOICE_REQUIRED``：强制 ``tool_choice=required``。
+        self._require_tool_call = bool(require_tool_call)
         self._roles = roles_for(task_kind)
         self._role_specs = role_specs or {
             role: load_role_spec(
@@ -259,8 +285,13 @@ class Supervisor:
             if self._memory_factory
             else Memory(roles=self._roles)
         )
+        if not self._enable_notes:
+            # 消融 ``ABL_NO_NOTES``：不注入任何历史消息，也不写回任何笔记。
+            memory = _NoNotesMemory()
         ctx = self._context_factory() if self._context_factory else ContextManager()
-        if self._long_term is not None and hasattr(ctx, "long_term"):
+        if hasattr(ctx, "enable_compression"):
+            ctx.enable_compression = self._enable_context_compression
+        if self._enable_notes and self._long_term is not None and hasattr(ctx, "long_term"):
             ctx.long_term = self._long_term  # 经验规则表整段注入（确定性拼接，不破坏 system 字节稳定）
 
         loops = {
@@ -279,6 +310,9 @@ class Supervisor:
         for loop in loops.values():
             # 消融 ABL_TOOL_CHOICE_AUTO_FINAL：关掉「预算只剩 1 次时强制 submit_answer」
             loop.force_convergence = self._force_convergence
+            # 消融 ABL_TOOL_CHOICE_REQUIRED / ABL_NO_TOOL_ERROR_FEEDBACK
+            loop.require_tool_call = self._require_tool_call
+            loop.feed_tool_errors = self._feed_tool_errors
 
         state: dict[str, Any] = {
             "item": item,
@@ -466,7 +500,8 @@ class Supervisor:
             new_messages = getattr(loop, "last_new_messages", None)
             if new_messages is None:  # 兼容未暴露该属性的旧 loop 实现
                 new_messages = getattr(loop, "last_messages", []) or []
-            memory.record(role, new_messages or [])
+            if self._enable_notes:
+                memory.record(role, new_messages or [])
 
             sections = dict(state.get("sections") or {})
             sections[role] = {

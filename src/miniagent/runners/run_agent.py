@@ -57,6 +57,17 @@ from miniagent.runners._evalset import (
     make_guard,
     split_sizes,
 )
+from miniagent.runners.ablations import (
+    ABLATION_BASE,
+    EXTRA_ABLATION_IDS,
+    FLASH_MODEL,
+    THINKING_EFFORT_HIGH,
+    ablation_llm_overrides,
+    ablation_overrides,
+    ablation_sampling_overrides,
+    ablation_topology_overrides,
+    is_extra_ablation,
+)
 from miniagent.runners.resolved_config import (
     build_resolved_config,
     canonical_json,
@@ -67,8 +78,14 @@ from miniagent.tools.registry import ToolRegistry
 
 __all__ = [
     "CONFIG_IDS",
+    "CLI_CONFIG_IDS",
+    "EXTRA_ABLATION_IDS",
     "DRIFT_CONTROL_CONFIG",
     "ItemOutcome",
+    "ablation_llm_overrides",
+    "ablation_overrides",
+    "ablation_sampling_overrides",
+    "ablation_topology_overrides",
     "config_order_for_seed",
     "drift_control_order",
     "load_matrix",
@@ -108,27 +125,15 @@ CONFIG_IDS: tuple[str, ...] = (
 ABLATION_THINKING_HIGH = "ABL_THINKING_HIGH"
 ABLATION_FLASH = "ABL_FLASH"
 
-#: thinking 消融臂的思考级别（DeepSeek 的 ``reasoning_effort``）。
-THINKING_EFFORT_HIGH = "high"
+#: **本模块新增登记**的消融臂（``miniagent.runners.ablations.EXTRA_ABLATION_IDS``）。
+#:
+#: 它们以 A2 为 base、只改某一层参数/开关；``configs/experiment_matrix.yaml`` 冻结在
+#: ``ablations.not_run`` 段（``configs/`` 不在本次改动范围内），因此在运行器里
+#: **显式登记**：CLI 接受、framework/track 跟随 base（A2 → miniagent / A,B）。
+EXTRA_ABLATION_IDS = EXTRA_ABLATION_IDS
 
-#: ``ABL_FLASH`` 用的模型名（``configs/tracks.yaml`` 的 B 轨 ``model_default`` 之外的那一个）。
-FLASH_MODEL = "deepseek-flash"
-
-
-def ablation_llm_overrides(config_id: str) -> dict[str, Any]:
-    """该消融臂对 **LLM 调用层** 的实际差异（**纯函数**，可离线断言）。
-
-    - ``ABL_THINKING_HIGH`` → 打开 thinking（``reasoning_effort=high``）；
-    - ``ABL_FLASH`` → 换模型（``deepseek-flash``）；
-    - 其余配置 → 空字典（**不改变任何既有行为**）。
-
-    只改 LLM 调用参数，**不碰 Supervisor 拓扑**：两个臂的 base 仍是 A2。
-    """
-    if config_id == ABLATION_THINKING_HIGH:
-        return {"thinking": True, "reasoning_effort": THINKING_EFFORT_HIGH}
-    if config_id == ABLATION_FLASH:
-        return {"model": FLASH_MODEL}
-    return {}
+#: CLI ``--config`` 的全部可选值 = 矩阵登记的配置 + 本模块新增登记的消融臂。
+CLI_CONFIG_IDS: tuple[str, ...] = tuple(CONFIG_IDS) + tuple(EXTRA_ABLATION_IDS)
 
 #: 每个 seed 块末尾补跑的漂移对照配置（协议层前缀缓存缓解的 (b) 项）。
 DRIFT_CONTROL_CONFIG = "B0"
@@ -168,8 +173,8 @@ def matrix_framework(config_id: str, *, matrix: dict[str, Any] | None = None) ->
         # 消融臂在矩阵的 ablations 段（base=A2），framework 跟随 base。
         abl = blob.get("ablations") or {}
         run_ids = {str(x) for x in (abl.get("run") or [])}
-        if config_id in run_ids:
-            base = str(abl.get("base", "A2"))
+        if config_id in run_ids or is_extra_ablation(config_id):
+            base = str(abl.get("base", ABLATION_BASE))
             return str((configs.get(base) or {}).get("framework") or "miniagent")
         raise KeyError(
             f"实验矩阵里没有配置 {config_id!r}；可用：{sorted(configs)}（消融：{sorted(run_ids)}）"
@@ -186,13 +191,13 @@ def matrix_tracks(config_id: str, *, matrix: dict[str, Any] | None = None) -> li
         # 消融臂：优先用矩阵的 track_only，否则跟随 base 的 tracks。
         abl = blob.get("ablations") or {}
         run_ids = {str(x) for x in (abl.get("run") or [])}
-        if config_id in run_ids:
+        if config_id in run_ids or is_extra_ablation(config_id):
             track_only = {
                 str(k): [str(t) for t in v] for k, v in (abl.get("track_only") or {}).items()
             }
             if config_id in track_only:
                 return list(track_only[config_id])
-            base = str(abl.get("base", "A2"))
+            base = str(abl.get("base", ABLATION_BASE))
             return [str(x) for x in ((configs.get(base) or {}).get("tracks") or [])]
         raise KeyError(f"实验矩阵里没有配置 {config_id!r}")
     return [str(x) for x in ((configs[config_id] or {}).get("tracks") or [])]
@@ -351,7 +356,19 @@ def agent_resolved_config(
     """
     long_term = agent_long_term(config_id) if long_term is None else long_term
     sampling = build_sampling(track, seed, contract)
+    # 消融臂的**采样口径**差异（``ABL_TEMP_0`` / ``ABL_SEED_FIXED_OFF``）——
+    # 必须同时改「实际发给模型的参数」与「哈希载荷里的 sampling」，否则两边口径不一致。
+    sampling.update(ablation_sampling_overrides(config_id))
     tool_choice = contract.get("tool_choice") or {}
+    tool_choice_default = str(tool_choice.get("default", "auto"))
+    topology = ablation_topology_overrides(config_id)
+    if topology.get("tool_choice_default"):
+        tool_choice_default = str(topology["tool_choice_default"])
+    max_llm_calls = int((contract.get("max_llm_calls") or {}).get(task, 12))
+    if is_extra_ablation(config_id) and topology.get("max_llm_calls"):
+        # **新臂**：哈希载荷里的 ``max_llm_calls`` 与实际预算一致（既有臂保持原样，
+        # 它们的 ``config_sha256`` 已经冻结，改了会与白名单失配）。
+        max_llm_calls = int(topology["max_llm_calls"])
     extra: dict[str, Any] = {
         "runner": "run_agent",
         "toolset_id": backend.toolset_id,
@@ -361,6 +378,9 @@ def agent_resolved_config(
     # 消融臂的 LLM 层差异记进 ``extra``（**只对新臂加这一键**：
     # 既有配置的 ``extra`` 必须逐键不变，否则 config_sha256 会漂移）。
     ablation = ablation_llm_overrides(config_id)
+    if is_extra_ablation(config_id):
+        # 新登记的臂：记**全部**差异（LLM 层 + 采样层 + 拓扑层），便于复现。
+        ablation = ablation_overrides(config_id)
     if ablation:
         extra["ablation"] = dict(ablation)
     return build_resolved_config(
@@ -377,9 +397,9 @@ def agent_resolved_config(
         ),
         tools_sha256_by_role=tools_hash_by_role(registry, backend.roles),
         system_prompt_sha256=prompt_hash_by_role(backend.roles, long_term=long_term),
-        max_llm_calls=int((contract.get("max_llm_calls") or {}).get(task, 12)),
+        max_llm_calls=max_llm_calls,
         tool_choice={
-            "default": str(tool_choice.get("default", "auto")),
+            "default": tool_choice_default,
             "final_step": tool_choice.get("final_step"),
         },
         extra=extra,
@@ -609,19 +629,32 @@ class MiniAgentBackend:
             "max_cost_usd": float(budget.get("max_cost_usd", 1.0)),
             "max_wall_seconds": int(budget.get("max_wall_seconds", 300)),
         }
-        # ---- 消融臂 → Supervisor 开关
-        self._enable_verifier = self._config_id != "ABL_NO_VERIFIER"
-        self._max_section_retries = 0 if self._config_id == "ABL_NO_RETRY" else 2
-        self._force_convergence = self._config_id != "ABL_TOOL_CHOICE_AUTO_FINAL"
-        if self._config_id == "ABL_MAX_CALLS_6":
-            self._max_llm_calls = 6
-            self._budget_kwargs["max_llm_calls"] = 6
+        # ---- 消融臂 → Supervisor / AgentLoop / ContextManager 开关
+        # （真源：``miniagent.runners.ablations.TOPOLOGY_OVERRIDES``；既有臂的取值
+        #   与改动前逐字一致）。
+        topology = ablation_topology_overrides(self._config_id)
+        self._enable_verifier = bool(topology.get("enable_verifier", True))
+        self._max_section_retries = int(topology.get("max_section_retries", 2))
+        self._force_convergence = bool(topology.get("force_convergence", True))
+        self._feed_tool_errors = bool(topology.get("feed_tool_errors", True))
+        self._enable_context_compression = bool(
+            topology.get("enable_context_compression", True)
+        )
+        self._enable_notes = bool(topology.get("enable_notes", True))
+        self._require_tool_call = bool(topology.get("require_tool_call", False))
+        if topology.get("max_llm_calls"):
+            self._max_llm_calls = int(topology["max_llm_calls"])
+            self._budget_kwargs["max_llm_calls"] = self._max_llm_calls
         # ---- 副轨 B 专属消融臂 → LLM 调用层（拓扑不变，仍是 A2）
         overrides = ablation_llm_overrides(self._config_id)
         self._thinking = bool(overrides.get("thinking"))
         self._reasoning_effort = str(overrides.get("reasoning_effort") or THINKING_EFFORT_HIGH)
         self._model_name = str(overrides["model"]) if overrides.get("model") else None
         self._sampling = build_sampling(track, None, contract)
+        # 采样口径差异（``ABL_TEMP_0`` / ``ABL_SEED_FIXED_OFF``）。
+        self._sampling.update(ablation_sampling_overrides(self._config_id))
+        #: ``ABL_SEED_FIXED_OFF``：不向模型传 seed（主轨 A 默认传 per-run seed）。
+        self._pass_seed = self._config_id != "ABL_SEED_FIXED_OFF"
         self._inner_llm = llm
         self._model = model
 
@@ -631,14 +664,21 @@ class MiniAgentBackend:
         # ``ABL_FLASH``：换模型（``deepseek-flash``）；其余配置沿用该轨的默认模型。
         backend = backend_from_tracks(self._track, model=self._model_name)
         backend.concurrency = int(concurrency)
-        # 副轨（DeepSeek）按契约不传 seed（API 无该参数）。
-        effective_seed = seed if contract_track_key(self._track) == "trackA" else None
+        # 副轨（DeepSeek）按契约不传 seed（API 无该参数）；
+        # ``ABL_SEED_FIXED_OFF`` 在主轨上也不传。
+        effective_seed = self._effective_seed(seed)
         return LLMClient(backend, budget=_client_budget(), seed=effective_seed)
+
+    def _effective_seed(self, seed: int | None) -> int | None:
+        """本次调用**实际传给模型**的 seed（主轨 A 才传；``ABL_SEED_FIXED_OFF`` 不传）。"""
+        if not self._pass_seed:
+            return None
+        return seed if contract_track_key(self._track) == "trackA" else None
 
     async def run_item(self, item: dict[str, Any], *, seed: int | None, concurrency: int) -> ItemOutcome:
         from miniagent.types import Budget
 
-        effective_seed = seed if contract_track_key(self._track) == "trackA" else None
+        effective_seed = self._effective_seed(seed)
         counter = _CountingLLM(
             self._client(seed, concurrency),
             temperature=self._sampling["temperature"],
@@ -660,6 +700,10 @@ class MiniAgentBackend:
             max_section_retries=self._max_section_retries,
             enable_verifier=self._enable_verifier,
             force_convergence=self._force_convergence,
+            enable_context_compression=self._enable_context_compression,
+            enable_notes=self._enable_notes,
+            feed_tool_errors=self._feed_tool_errors,
+            require_tool_call=self._require_tool_call,
         )
         result = await supervisor.run_item(item)
         failures: list[dict[str, Any]] = [
@@ -1010,9 +1054,11 @@ async def run_experiment(
     blob = matrix if matrix is not None else load_matrix()
     configs = _matrix_configs(blob)
     ablation_ids = {str(x) for x in ((blob.get("ablations") or {}).get("run") or [])}
-    if config_id not in configs and config_id not in ablation_ids:
+    known = set(configs) | ablation_ids | set(EXTRA_ABLATION_IDS)
+    if config_id not in known:
         raise KeyError(
-            f"实验矩阵里没有配置 {config_id!r}；可用：{sorted(configs)}（消融：{sorted(ablation_ids)}）"
+            f"实验矩阵里没有配置 {config_id!r}；可用：{sorted(configs)}"
+            f"（消融：{sorted(ablation_ids)}；本模块新增：{sorted(EXTRA_ABLATION_IDS)}）"
         )
     for required in _MATRIX_REQUIRED_IDS:
         if required not in configs:
@@ -1206,7 +1252,7 @@ async def run_experiment(
 # ------------------------------------------------------------------ CLI
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="S4 Agent 运行器（MiniAgent / LG1 / LG2）")
-    ap.add_argument("--config", required=True, choices=list(CONFIG_IDS))
+    ap.add_argument("--config", required=True, choices=list(CLI_CONFIG_IDS))
     ap.add_argument("--track", required=True, choices=["A", "B"])
     ap.add_argument("--eval-set", required=True)
     ap.add_argument("--split", default=None, help="dev / locked / all；省略表示全量")

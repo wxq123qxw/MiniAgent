@@ -87,6 +87,7 @@ class ContextManager:
         head_chars: int = 200,
         tail_chars: int = 200,
         max_tool_chars: int = DEFAULT_MAX_TOOL_CHARS,
+        enable_compression: bool = True,
     ) -> None:
         """构造上下文构建器。
 
@@ -102,6 +103,9 @@ class ContextManager:
             summary_max_chars: 摘要字数上限（300）。
             head_chars / tail_chars: 降级摘要每轮保留的头/尾字符数（200/200）。
             max_tool_chars: 单条工具结果的最大字符数（超长截断 + 标注）。
+            enable_compression: 消融 ``ABL_NO_CONTEXT_COMPRESSION``：置 False 时
+                **关闭全部压缩/裁剪路径**（不裁轮、不摘要、不截断工具结果、
+                不做 token 预检），历史消息原样进入上下文。
         """
         self.max_turns = int(max_turns)
         self.max_prompt_tokens = max_prompt_tokens
@@ -112,6 +116,7 @@ class ContextManager:
         self.head_chars = int(head_chars)
         self.tail_chars = int(tail_chars)
         self.max_tool_chars = int(max_tool_chars)
+        self.enable_compression = bool(enable_compression)
 
     # ------------------------------------------------------------------ 对外 API
     def build(
@@ -136,6 +141,18 @@ class ContextManager:
             memory_messages = [dict(m) for m in memory.build_messages(task)]
 
         turns = _group_turns(memory_messages)
+        if not self.enable_compression:
+            # 消融 ``ABL_NO_CONTEXT_COMPRESSION``：关闭全部压缩/裁剪路径——
+            # 历史轮次原样保留，不摘要、不裁轮、不做 token 预检、不截断工具结果。
+            keep = list(turns)
+            older: list[list[dict[str, Any]]] = []
+            summary_message: dict[str, Any] | None = None
+            user_message = {"role": "user", "content": self._task_text(task)}
+            messages = list(head)
+            for turn in keep:
+                messages.extend(self._prepare_turn(turn))
+            messages.append(user_message)
+            return messages
         if self.max_turns > 0:
             keep = turns[-self.max_turns :]
         else:
@@ -176,12 +193,19 @@ class ContextManager:
         return str(task)
 
     def _prepare_turn(self, turn: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
-        """轮内消息：tool 结果超长则截断并标注（§7.9 第 2 项）。"""
+        """轮内消息：tool 结果超长则截断并标注（§7.9 第 2 项）。
+
+        消融 ``ABL_NO_CONTEXT_COMPRESSION``：关闭压缩时**不截断**工具结果。
+        """
         prepared: list[dict[str, Any]] = []
         for message in turn:
             item = dict(message)
             content = _content_of(item)
-            if item.get("role") == "tool" and len(content) > self.max_tool_chars:
+            if (
+                self.enable_compression
+                and item.get("role") == "tool"
+                and len(content) > self.max_tool_chars
+            ):
                 item["content"] = (
                     content[: self.max_tool_chars] + "…" + TRUNCATION_MARK
                 )
