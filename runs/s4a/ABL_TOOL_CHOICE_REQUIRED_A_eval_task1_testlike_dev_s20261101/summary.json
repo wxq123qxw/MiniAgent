@@ -1,0 +1,39 @@
+{
+  "run_id": "ABL_TOOL_CHOICE_REQUIRED_A_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "e96cac10fe30d9fc30cb848fbee0bade8a6a7b2b4166832508a192ad55833b5d",
+  "config_id": "ABL_TOOL_CHOICE_REQUIRED",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "toolset_id": "task1_trackA",
+  "track": "A",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 138.77,
+  "llm_calls_total": 260,
+  "llm_calls_mean": 5.778,
+  "tool_calls_total": 255,
+  "prompt_tokens": 495830,
+  "completion_tokens": 19107,
+  "cached_tokens": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 32153.0,
+  "latency_ms_p95": 46905.2,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 0.9778,
+  "termination_counts": {
+    "ok": 44,
+    "max_llm_calls": 1
+  },
+  "degraded_items": 1,
+  "errors": [],
+  "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库",
+  "flagged_ablation": false
+}

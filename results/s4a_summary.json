@@ -1,0 +1,270 @@
+{
+  "n_entries": 12,
+  "n_comparisons": 11,
+  "n_significant": 1,
+  "contract_all_passed": null,
+  "noise_floors": [],
+  "drift_max_abs_diff": null,
+  "uncomputable_comparisons": [
+    {
+      "comparison": "A2 vs B0",
+      "reason": "A2 只跑在 eval_task1_testlike:dev；B0 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [
+        "eval_task1_testlike:dev"
+      ],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A2 vs B0N",
+      "reason": "A2 只跑在 eval_task1_testlike:dev；B0N 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [
+        "eval_task1_testlike:dev"
+      ],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A2 vs LG2",
+      "reason": "A2 只跑在 eval_task1_testlike:dev；LG2 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [
+        "eval_task1_testlike:dev"
+      ],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A3 vs A2",
+      "reason": "A3 只跑在 （无）；A2 只跑在 eval_task1_testlike:dev；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [],
+      "b_scopes": [
+        "eval_task1_testlike:dev"
+      ]
+    },
+    {
+      "comparison": "B1 vs B0",
+      "reason": "S4 矩阵 manifest 里 B0 只跑了 locked 与 task2_official_125（locked 白名单限制），未跑 dev/p1dev；B1 只跑 dev/p1dev → 两侧无共同 (eval_set, split)，无法配对。",
+      "a_scopes": [],
+      "b_scopes": []
+    },
+    {
+      "comparison": "B2 vs B0",
+      "reason": "同上：B0 未跑 dev/p1dev，B2 只跑 dev/p1dev → 无共同评测集。",
+      "a_scopes": [],
+      "b_scopes": []
+    },
+    {
+      "comparison": "B3 vs B2",
+      "reason": "B3 只跑在 （无）；B2 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A1 vs B0",
+      "reason": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
+      "a_scopes": [],
+      "b_scopes": []
+    },
+    {
+      "comparison": "LG1 vs A1",
+      "reason": "LG1 只跑在 （无）；A1 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A2 vs TRIV(all1)",
+      "reason": "A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [
+        "eval_task1_testlike:dev"
+      ],
+      "b_scopes": []
+    },
+    {
+      "comparison": "A2 vs TRIV(all0)",
+      "reason": "A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+      "a_scopes": [
+        "eval_task1_testlike:dev"
+      ],
+      "b_scopes": []
+    }
+  ],
+  "unscored_runs": [],
+  "effect_vs_noise_floor": [
+    {
+      "comparison": "ABL_SEED_FIXED_OFF vs A2",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": -0.037879,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    }
+  ],
+  "noise_floor_flags": [],
+  "drift_disclosure": {
+    "n_groups": 0,
+    "n_significant": 0,
+    "significant_groups": [],
+    "drift_max_abs_diff": null,
+    "drift_vs_main_effects": [
+      {
+        "comparison": "ABL_SEED_FIXED_OFF vs A2",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": -0.037879,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      }
+    ],
+    "statement": "漂移对照共 0 组，其中 **0 组显著**（量级对比见 drift_vs_main_effects）。"
+  },
+  "lg2_contract_disclosure": {
+    "n_seeds": 0,
+    "gate_passed_all_seeds": null,
+    "calls_equal_flags": [],
+    "token_ratios_unusable": [],
+    "lg2_cost_numbers_usable": false,
+    "lg2_token_columns_usable": false,
+    "tool_calls_column_comparable": false,
+    "statement": "§8.2 契约门禁在 3 个 seed 上**未通过**（`passed=false`），且其 **token 判据受记账缺陷污染**（LG2 的 item 级 budget 记账把**角色级累计 usage**重复累加（三角累加）→ prompt/completion token 被放大；token/成本数字不可用。）→ **该门禁对本次 LG2 运行不可裁定**。（tool_calls 两侧口径不同：MiniAgent 只取每角色**最后一次**尝试，LG2 取 item 级累计（实测约 2.0 倍）→ tool_calls 列**不可比**。）`calls_equal=false` 则是**真实差异**（逐 item 轨迹分叉，总量 537 vs 547 接近），不受记账缺陷影响。",
+    "a2_vs_lg2_score_comparison_note": "`A2 vs LG2` 的**分数**比较（本次未算出）**仅作参考，不构成拓扑受控的框架对照结论**：§8.2 的等价性前提在本次运行上未被证实。LG2 的 token / 成本数字**不可用**。"
+  },
+  "off_manifest_extra_runs": {
+    "n_extra_runs": 0,
+    "runs": [],
+    "statement": "下列 B0 运行属于 **off-manifest 补充运行**：**不在冻结矩阵 v1.1**（`configs/experiment_matrix.yaml`）的计划内，**也没有进入** `runs/s4/manifest.json`，目录位于 `runs/s4_extra/`。补充的**唯一目的**是让 dev / p1dev 上的 B0 对照可算，从而解开 D1 里「B1 vs B0 / B2 vs B0 / A1 vs B0」三项原本无法计算的预注册次比较；**不新增任何计划比较，不改动任何已算出的统计量，也不改变任何主结论**。**dev / p1dev 上的结论不是主结论**——主结论只取 locked（`eval_task1_testlike:locked`）与官方 125（`task2_official_125`）上的结果。"
+  },
+  "p1dev_clean29_missing": {
+    "missing_measure": "clean-29（剔除 idx 2、8）",
+    "affected_comparisons": [],
+    "statement": "**p1dev 只报了全 31 条，未给 clean-29**：方案 §3 要求任何用到 P1 few-shot 的配置在 p1dev 上同时给「全 31 条（标注 contaminated）」与「clean-29（剔除 idx 2/8）」，主结论用 clean-29。本次 S4 的 p1dev 比较（）**全部是全 31 条口径，clean-29 口径本次未产出**；故 p1dev 上的任何结论都不能作为主结论（主结论只应取 locked / task2_official_125）。"
+  },
+  "caliber_statement": "**口径声明**：S4 的 item 分是**逐条（item 级）**计算的 BLEU 与 BERTScore F1 的均值组合（task1 的 `poem_item`），**不是** P1 的**语料级**聚合（`vendor/p1/src/score.py:379-381` 的 `Task1_score = (word_score + sent_score + emo_acc)/3`，其中 BLEU 走 `compute_bleu` 的 corpus_score）。因此 **S4 的数字不能与 §11.6 的 P1 锚点（0.5668 / 0.6175）直接比较**。",
+  "disclosures": {
+    "caliber_statement": "**口径声明**：S4 的 item 分是**逐条（item 级）**计算的 BLEU 与 BERTScore F1 的均值组合（task1 的 `poem_item`），**不是** P1 的**语料级**聚合（`vendor/p1/src/score.py:379-381` 的 `Task1_score = (word_score + sent_score + emo_acc)/3`，其中 BLEU 走 `compute_bleu` 的 corpus_score）。因此 **S4 的数字不能与 §11.6 的 P1 锚点（0.5668 / 0.6175）直接比较**。",
+    "uncomputable_comparisons": [
+      {
+        "comparison": "A2 vs B0",
+        "reason": "A2 只跑在 eval_task1_testlike:dev；B0 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [
+          "eval_task1_testlike:dev"
+        ],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A2 vs B0N",
+        "reason": "A2 只跑在 eval_task1_testlike:dev；B0N 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [
+          "eval_task1_testlike:dev"
+        ],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A2 vs LG2",
+        "reason": "A2 只跑在 eval_task1_testlike:dev；LG2 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [
+          "eval_task1_testlike:dev"
+        ],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A3 vs A2",
+        "reason": "A3 只跑在 （无）；A2 只跑在 eval_task1_testlike:dev；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [],
+        "b_scopes": [
+          "eval_task1_testlike:dev"
+        ]
+      },
+      {
+        "comparison": "B1 vs B0",
+        "reason": "S4 矩阵 manifest 里 B0 只跑了 locked 与 task2_official_125（locked 白名单限制），未跑 dev/p1dev；B1 只跑 dev/p1dev → 两侧无共同 (eval_set, split)，无法配对。",
+        "a_scopes": [],
+        "b_scopes": []
+      },
+      {
+        "comparison": "B2 vs B0",
+        "reason": "同上：B0 未跑 dev/p1dev，B2 只跑 dev/p1dev → 无共同评测集。",
+        "a_scopes": [],
+        "b_scopes": []
+      },
+      {
+        "comparison": "B3 vs B2",
+        "reason": "B3 只跑在 （无）；B2 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A1 vs B0",
+        "reason": "同上：B0 未跑 dev/p1dev，A1 只跑 dev/p1dev/dev → 无共同评测集。",
+        "a_scopes": [],
+        "b_scopes": []
+      },
+      {
+        "comparison": "LG1 vs A1",
+        "reason": "LG1 只跑在 （无）；A1 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A2 vs TRIV(all1)",
+        "reason": "A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [
+          "eval_task1_testlike:dev"
+        ],
+        "b_scopes": []
+      },
+      {
+        "comparison": "A2 vs TRIV(all0)",
+        "reason": "A2 只跑在 eval_task1_testlike:dev；TRIV 只跑在 （无）；两侧无共同 (eval_set, split)，compare() 返回 None。",
+        "a_scopes": [
+          "eval_task1_testlike:dev"
+        ],
+        "b_scopes": []
+      }
+    ],
+    "unscored_runs": [],
+    "effect_vs_noise_floor": [
+      {
+        "comparison": "ABL_SEED_FIXED_OFF vs A2",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": -0.037879,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      }
+    ],
+    "noise_floor_flags": [],
+    "drift_disclosure": {
+      "n_groups": 0,
+      "n_significant": 0,
+      "significant_groups": [],
+      "drift_max_abs_diff": null,
+      "drift_vs_main_effects": [
+        {
+          "comparison": "ABL_SEED_FIXED_OFF vs A2",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": -0.037879,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        }
+      ],
+      "statement": "漂移对照共 0 组，其中 **0 组显著**（量级对比见 drift_vs_main_effects）。"
+    },
+    "lg2_contract_disclosure": {
+      "n_seeds": 0,
+      "gate_passed_all_seeds": null,
+      "calls_equal_flags": [],
+      "token_ratios_unusable": [],
+      "lg2_cost_numbers_usable": false,
+      "lg2_token_columns_usable": false,
+      "tool_calls_column_comparable": false,
+      "statement": "§8.2 契约门禁在 3 个 seed 上**未通过**（`passed=false`），且其 **token 判据受记账缺陷污染**（LG2 的 item 级 budget 记账把**角色级累计 usage**重复累加（三角累加）→ prompt/completion token 被放大；token/成本数字不可用。）→ **该门禁对本次 LG2 运行不可裁定**。（tool_calls 两侧口径不同：MiniAgent 只取每角色**最后一次**尝试，LG2 取 item 级累计（实测约 2.0 倍）→ tool_calls 列**不可比**。）`calls_equal=false` 则是**真实差异**（逐 item 轨迹分叉，总量 537 vs 547 接近），不受记账缺陷影响。",
+      "a2_vs_lg2_score_comparison_note": "`A2 vs LG2` 的**分数**比较（本次未算出）**仅作参考，不构成拓扑受控的框架对照结论**：§8.2 的等价性前提在本次运行上未被证实。LG2 的 token / 成本数字**不可用**。"
+    },
+    "off_manifest_extra_runs": {
+      "n_extra_runs": 0,
+      "runs": [],
+      "statement": "下列 B0 运行属于 **off-manifest 补充运行**：**不在冻结矩阵 v1.1**（`configs/experiment_matrix.yaml`）的计划内，**也没有进入** `runs/s4/manifest.json`，目录位于 `runs/s4_extra/`。补充的**唯一目的**是让 dev / p1dev 上的 B0 对照可算，从而解开 D1 里「B1 vs B0 / B2 vs B0 / A1 vs B0」三项原本无法计算的预注册次比较；**不新增任何计划比较，不改动任何已算出的统计量，也不改变任何主结论**。**dev / p1dev 上的结论不是主结论**——主结论只取 locked（`eval_task1_testlike:locked`）与官方 125（`task2_official_125`）上的结果。"
+    },
+    "p1dev_clean29_missing": {
+      "missing_measure": "clean-29（剔除 idx 2、8）",
+      "affected_comparisons": [],
+      "statement": "**p1dev 只报了全 31 条，未给 clean-29**：方案 §3 要求任何用到 P1 few-shot 的配置在 p1dev 上同时给「全 31 条（标注 contaminated）」与「clean-29（剔除 idx 2/8）」，主结论用 clean-29。本次 S4 的 p1dev 比较（）**全部是全 31 条口径，clean-29 口径本次未产出**；故 p1dev 上的任何结论都不能作为主结论（主结论只应取 locked / task2_official_125）。"
+    }
+  }
+}

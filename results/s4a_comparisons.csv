@@ -1,0 +1,12 @@
+comparison,eval_set,split,track,unit,n_items,a_mean,b_mean,abs_diff,ci95_diff,significant,verdict
+ABL_NO_TOOL_ERROR_FEEDBACK vs A2,eval_task1_testlike,dev,A,poem,45,0.48464,0.486146,-0.001507,"[-0.022807, 0.020502]",False,未观察到显著差异
+ABL_NO_CONTEXT_COMPRESSION vs A2,eval_task1_testlike,dev,A,poem,45,0.479435,0.486146,-0.006711,"[-0.03233, 0.017675]",False,未观察到显著差异
+ABL_NO_NOTES vs A2,eval_task1_testlike,dev,A,poem,45,0.483328,0.486146,-0.002818,"[-0.028875, 0.0238]",False,未观察到显著差异
+ABL_TOOL_CHOICE_REQUIRED vs A2,eval_task1_testlike,dev,A,poem,45,0.471039,0.486146,-0.015107,"[-0.044504, 0.014258]",False,未观察到显著差异
+ABL_MAX_CALLS_20 vs A2,eval_task1_testlike,dev,A,poem,45,0.48618,0.486146,3.4e-05,"[-0.021892, 0.022158]",False,未观察到显著差异
+ABL_TEMP_0 vs A2,eval_task1_testlike,dev,A,poem,45,0.473919,0.486146,-0.012227,"[-0.046058, 0.020898]",False,未观察到显著差异
+ABL_SEED_FIXED_OFF vs A2,eval_task1_testlike,dev,A,poem,45,0.448267,0.486146,-0.037879,"[-0.073228, -0.004028]",True,观察到显著差异
+ABL_NO_VERIFIER vs A2,eval_task1_testlike,dev,A,poem,45,0.487009,0.486146,0.000863,"[-0.021048, 0.023571]",False,未观察到显著差异
+ABL_NO_RETRY vs A2,eval_task1_testlike,dev,A,poem,45,0.479548,0.486146,-0.006598,"[-0.035381, 0.016479]",False,未观察到显著差异
+ABL_TOOL_CHOICE_AUTO_FINAL vs A2,eval_task1_testlike,dev,A,poem,45,0.486835,0.486146,0.000689,"[-0.020919, 0.022423]",False,未观察到显著差异
+ABL_MAX_CALLS_6 vs A2,eval_task1_testlike,dev,A,poem,45,0.477551,0.486146,-0.008595,"[-0.024521, 4.5e-05]",False,未观察到显著差异

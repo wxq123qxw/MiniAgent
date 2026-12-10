@@ -1,0 +1,13 @@
+config_id,track,eval_set,split,seed,n_items,mean_llm_calls,mean_tool_calls,mean_prompt_tokens,mean_completion_tokens,mean_cached_tokens,mean_cost_usd,latency_p50_ms,latency_p95_ms,degraded_rate,termination_counts
+A2,A,eval_task1_testlike,dev,20261101,45,5.2,5.7778,9974.47,452.36,0.0,0.0,31701.0,44474.2,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_NO_TOOL_ERROR_FEEDBACK,A,eval_task1_testlike,dev,20261101,45,5.2889,5.9333,10174.09,463.82,0.0,0.0,32530.0,45054.4,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_NO_CONTEXT_COMPRESSION,A,eval_task1_testlike,dev,20261101,45,5.2222,5.8,10039.0,461.24,0.0,0.0,32311.0,44758.8,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_NO_NOTES,A,eval_task1_testlike,dev,20261101,45,5.1111,5.6889,9734.69,452.89,0.0,0.0,32137.0,45282.2,0.0,{'ok': 45}
+ABL_TOOL_CHOICE_REQUIRED,A,eval_task1_testlike,dev,20261101,45,5.7778,5.6667,11018.44,424.6,0.0,0.0,32153.0,46905.2,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_MAX_CALLS_20,A,eval_task1_testlike,dev,20261101,45,5.2889,5.8,10191.8,468.67,0.0,0.0,32717.0,47226.4,0.0222,"{'ok': 44, 'validator_exhausted': 1}"
+ABL_TEMP_0,A,eval_task1_testlike,dev,20261101,45,5.2222,5.8889,10035.29,466.56,0.0,0.0,32873.0,44568.8,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_SEED_FIXED_OFF,A,eval_task1_testlike,dev,20261101,45,5.3556,5.8889,10600.73,477.44,0.0,0.0,32919.0,44769.0,0.0444,"{'ok': 43, 'max_llm_calls': 2}"
+ABL_NO_VERIFIER,A,eval_task1_testlike,dev,20261101,45,5.2,5.7556,9880.11,452.64,0.0,0.0,34248.0,46154.4,0.0,{'ok': 45}
+ABL_NO_RETRY,A,eval_task1_testlike,dev,20261101,45,5.0,5.7333,9473.27,439.53,0.0,0.0,33825.0,47431.8,0.0222,"{'ok': 44, 'validator_exhausted': 1}"
+ABL_TOOL_CHOICE_AUTO_FINAL,A,eval_task1_testlike,dev,20261101,45,5.1556,5.7778,9885.36,451.13,0.0,0.0,32998.0,46238.6,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
+ABL_MAX_CALLS_6,A,eval_task1_testlike,dev,20261101,45,4.9778,5.6,9446.78,426.13,0.0,0.0,32997.0,44219.4,0.0222,"{'ok': 44, 'max_llm_calls': 1}"
