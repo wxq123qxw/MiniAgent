@@ -8,11 +8,12 @@
 - 对比里未记录的延迟不做差（审计 P1-2）；
 - 单个 run 损坏不会让 `/api/runs` 整表 500；
 - 后端不 import `miniagent` / `lgbaseline`；
-- span 通道（spans.jsonl + content sidecar）在合成夹具上可用 —— 真实 S4 run 没有 spans，
-  所以这条路径只能靠夹具证明（**未在真实 run 上验证**）。
+- span 通道（spans.jsonl + content sidecar）在合成夹具上可用 —— S4 / s4a / s4b 的 run 没有 spans，
+  这条路径靠夹具证明；**runs/s5_demo 下的真实 run 已带真实 span**（已在真实 run 上验证）。
 
 数据前提（实测，2026-12-10）：runs/s4 有 47 个 run（41 main + 6 drift），runs/s4_extra 有 2 个，
-另有若干 legacy run；**磁盘上 spans.jsonl 文件数 = 0**。下面的数量断言一律从数据推导，不写死。
+runs/s4a（A 轨消融）、runs/s4b（副轨 B）、runs/s5_demo（span 接线 demo）各有 run，另有若干 legacy run；
+**磁盘上存在 spans.jsonl**（目前在 runs/s5_demo 下）。下面的数量断言一律从数据推导，不写死。
 """
 from __future__ import annotations
 
@@ -96,10 +97,23 @@ def test_runs_list_covers_s4_and_extra(client: TestClient) -> None:
     assert A2 in ids and LG2 in ids
     assert "B0_A_eval_task1_testlike_dev_s20261101" in ids  # s4_extra
     groups = {r["group"] for r in body["runs"]}
-    assert {"s4", "s4_extra"} <= groups
-    # 实测前提：S4 没有任何 spans.jsonl
-    assert body["n_with_spans"] == 0
-    assert list((ROOT / "runs").rglob("spans.jsonl")) == []
+    assert {"s4", "s4_extra", "s4a", "s4b", "s5_demo", "legacy"} <= groups
+    # n_with_spans 从数据推导：等于 runs 里 has_spans 为真的条数（不写死 0）
+    n_with_spans = sum(1 for r in body["runs"] if r["has_spans"])
+    assert body["n_with_spans"] == n_with_spans
+    # S4 / s4a / s4b 的 run 一律没有 span（s4a / s4b 是在 TraceWriter 接线之前跑的）
+    for g in ("s4", "s4_extra", "s4a", "s4b"):
+        rows = [r for r in body["runs"] if r["group"] == g]
+        assert rows, f"group {g} 应有 run"
+        assert all(r["has_spans"] is False for r in rows), f"group {g} 不应有 span"
+    # s5_demo 的 demo run 带真实 span
+    demo_rows = [r for r in body["runs"] if r["group"] == "s5_demo"]
+    assert demo_rows
+    assert any(r["has_spans"] is True for r in demo_rows)
+    # 磁盘事实：s4 / s4_extra / s4a / s4b 无 spans.jsonl，s5_demo 有
+    for g in ("s4", "s4_extra", "s4a", "s4b"):
+        assert list((ROOT / "runs" / g).rglob("spans.jsonl")) == []
+    assert list((ROOT / "runs" / "s5_demo").rglob("spans.jsonl"))
     lg2 = next(r for r in body["runs"] if r["run_id"] == LG2)
     assert lg2["token_usable"] is False  # LG2 token 不可用必须在数据层就标出来
     assert lg2["is_langgraph"] is True
@@ -210,11 +224,16 @@ def test_limitations_exposed(client: TestClient) -> None:
     assert body["s4_flags"]["tool_calls_column_comparable"] is False
     assert body["s4_flags"]["contract_all_passed"] is False
     assert any("§8.2" in s["text"] for s in body["statements"])
-    # 审计要求的措辞：span 缺失的实测口径 + 「只在合成夹具上验证过」+ 甘特/成本不得当证据
+    # 审计要求的措辞：span 缺失的实测口径（哪些有、哪些没有）+ 甘特/成本不得当证据
     no_spans = next(lim for lim in body["limitations"] if lim["id"] == "no_spans_on_disk")
-    assert "n_with_spans=0" in no_spans["detail"]
-    assert "只在合成夹具上验证过" in no_spans["detail"]
+    assert "S4 的 47 个 run" in no_spans["detail"]
+    assert "s5_demo" in no_spans["detail"]
+    assert "已在真实 run 上验证" in no_spans["detail"]
     assert "不得" in no_spans["detail"]
+    # 已失效的旧表述不得复现
+    assert "n_with_spans=0" not in no_spans["detail"]
+    assert "只在合成夹具上验证过" not in no_spans["detail"]
+    assert no_spans["severity"] == "blocker"
     gold = next(lim for lim in body["limitations"] if lim["id"] == "gold_not_exposed")
     assert "题干词/句来自 run 产物" in gold["detail"]
 
@@ -336,7 +355,7 @@ def test_corrupted_run_does_not_break_list(tmp_path: Path) -> None:
 
 # ---------------------------------------------------------------- span 通道（合成夹具）
 def test_span_path_works_on_synthetic_run(tmp_path: Path) -> None:
-    """span 通道只在合成夹具上验证过 —— 真实 S4 run 没有 spans.jsonl。"""
+    """span 通道在合成夹具上的行为 —— S4 / s4a / s4b 的真实 run 没有 spans.jsonl。"""
     run_dir = tmp_path / "runs" / "s4" / "SYNTH_A_eval_s1"
     (run_dir / "records").mkdir(parents=True)
     (run_dir / "content").mkdir(parents=True)
@@ -409,3 +428,64 @@ def test_span_path_works_on_synthetic_run(tmp_path: Path) -> None:
         store.content("SYNTH_A_eval_s1", "../../pyproject.toml")
     with pytest.raises(dataload.PanelDataError):
         store.content("SYNTH_A_eval_s1", "content/not-a-sha1.txt")
+
+
+# ---------------------------------------------------------------- span 通道（真实 run）
+def _demo_run_with_spans() -> tuple[str, Path]:
+    """从磁盘找出带真实 span 的 run（runs/s5_demo 下）；数量从数据推导，不写死 run_id。"""
+    base = ROOT / "runs" / "s5_demo"
+    found = [
+        d for d in sorted(base.iterdir())
+        if d.is_dir() and (d / "spans.jsonl").is_file() and (d / "summary.json").is_file()
+    ]
+    assert found, "runs/s5_demo 下应至少有一个带 spans.jsonl 的真实 run"
+    return found[0].name, found[0]
+
+
+def _tree_depth(node: dict) -> int:
+    kids = node.get("children") or []
+    return 1 + max((_tree_depth(c) for c in kids), default=0)
+
+
+def test_span_path_works_on_real_run(client: TestClient) -> None:
+    """span 通道已在**真实 run** 上验证（阶段 4 接线后的 demo run），不再只是合成夹具。"""
+    run_id, run_dir = _demo_run_with_spans()
+    body = client.get(f"/api/runs/{run_id}/tree").json()
+    assert body["source"] == "spans.jsonl"
+    assert body["spans_available"] is True
+    n_lines = sum(
+        1 for line in (run_dir / "spans.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()
+    )
+    assert body["n_spans"] == n_lines
+    assert body["n_spans"] > 0
+    # 树不是平的：真实 span 有层级
+    assert _tree_depth(body["root"]) > 1
+    all_kinds: set[str] = set()
+
+    def _collect_kinds(node: dict) -> None:
+        all_kinds.add(node.get("kind", ""))
+        for ch in node.get("children") or []:
+            _collect_kinds(ch)
+
+    _collect_kinds(body["root"])
+    assert {"llm", "tool"} <= all_kinds  # 真实 span 含单次 LLM / 工具调用
+
+    spans_body = client.get(f"/api/runs/{run_id}/spans").json()
+    assert spans_body["available"] is True
+    assert spans_body["n_spans"] == body["n_spans"]
+
+    # content sidecar：真实 prompt / response 全文可取
+    with_ref = [s for s in spans_body["spans"] if s.get("input_ref") or s.get("output_ref")]
+    assert with_ref, "真实 run 应有指向 content sidecar 的 span"
+    sp = with_ref[0]
+    content = client.get(f"/api/runs/{run_id}/spans/{sp['span_id']}/content").json()
+    assert content["span_id"] == sp["span_id"]
+    if sp.get("input_ref"):
+        assert content["input"]
+    if sp.get("output_ref"):
+        assert content["output"]
+
+    # 甘特在有 span 的 run 上走 wall_clock 模式
+    gantt = client.get(f"/api/runs/{run_id}/gantt").json()
+    assert gantt["mode"] == "spans"
+    assert gantt["axis"] == "wall_clock"

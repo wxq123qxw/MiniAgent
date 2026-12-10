@@ -75,18 +75,22 @@ KNOWN_LIMITATIONS: list[dict[str, Any]] = [
     {
         "id": "no_spans_on_disk",
         "severity": "blocker",
-        "title": "S4 的 run 没有 spans.jsonl（无角色级 / 单次调用级明细）",
+        "title": "S4 / s4a / s4b 的 run 没有 spans.jsonl（无角色级 / 单次调用级明细）",
         "detail": (
             "S4 运行使用 NullTraceWriter（src/miniagent/runners/run_agent.py），磁盘上只有 run / item 级聚合指标。"
-            "**实测**：S4 的 47 个 run 全部 `spans_available=false`（`/api/runs` 的 `n_with_spans=0`，"
-            "磁盘 `spans.jsonl` 文件数 = 0）。因此执行树与甘特只能到 **item 级**；角色"
+            "**实测**：S4 的 47 个 run 全部 `spans_available=false`；`runs/s4a`（A 轨消融）与 "
+            "`runs/s4b`（副轨 B）里的 run 同样**没有** span（它们是在真实 TraceWriter 接线**之前**跑的）。"
+            "因此这些 run 的执行树与甘特**只能到 item 级**；角色"
             "（solver_words / solver_sents / solver_emotion）与单次 LLM / 工具调用的起止时间、token 明细"
-            "**未落盘，本面板无法展示**。span 通道（spans.jsonl + content sidecar）**只在合成夹具上验证过**"
-            "（tests/unit/test_panel_api.py），**未在真实 run 上验证**。"
-            "**不得**把甘特当时间分布证据（横轴是按 idx 首尾相接的合成轴），"
+            "**未落盘，本面板无法展示**。"
+            "**已变化**：阶段 4 把真实 TraceWriter 接进 run_agent 之后，`runs/s5_demo/` 下的 1 个 demo run "
+            "**带真实 span**（115 个 span、树最大深度 4、content sidecar 54 个文件）——"
+            "span 通道（spans.jsonl + content sidecar）**已在真实 run 上验证**，不再只是合成夹具。"
+            "但这只覆盖 demo run，S4 / s4a / s4b 的绝大多数 run 仍无 span。"
+            "**不得**把甘特当时间分布证据（对无 span 的 run，横轴是按 idx 首尾相接的合成轴），"
             "**不得**把成本瀑布当按角色 / 按轮次的成本证据。"
         ),
-        "source": "src/miniagent/runners/run_agent.py（NullTraceWriter）；runs/** 无 spans.jsonl",
+        "source": "src/miniagent/runners/run_agent.py（NullTraceWriter）；runs/s4、runs/s4a、runs/s4b 无 spans.jsonl；runs/s5_demo 有",
         "applies_to": ["view:tree", "view:gantt", "view:cost"],
     },
     {

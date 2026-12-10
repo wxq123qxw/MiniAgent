@@ -11,6 +11,7 @@
   / `records/<idx>.json` / `items/<idx>.json`；
 - **S4 的 47 个 run 全部没有 `spans.jsonl`**（`run_agent.py` 用 `NullTraceWriter`），
   因此磁盘上没有角色级 / 单次调用级的时间戳与 token 明细；
+- `runs/s5_demo/` 下有 1 个带真实 span 的 run（阶段 4 接线后产出），span 通道已在真实 run 上验证；
 - item 级分数在 `results/metrics_<run_id>.json` 的 `task1.items` / `task2.items`。
 """
 from __future__ import annotations
@@ -100,21 +101,37 @@ class DataStore:
 
     # ------------------------------------------------------------------ run 发现
     def _run_dirs(self) -> list[tuple[str, Path]]:
-        """返回 [(group, run_dir)]；group ∈ {s4, s4_extra, legacy}。"""
-        out: list[tuple[str, Path]] = []
-        for group, base in (("s4", self.runs_dir / "s4"), ("s4_extra", self.runs_dir / "s4_extra")):
-            if base.is_dir():
-                for d in sorted(base.iterdir()):
-                    if d.is_dir() and (d / "summary.json").is_file():
-                        out.append((group, d))
-        if self.runs_dir.is_dir():
-            for d in sorted(self.runs_dir.iterdir()):
+        """返回 [(group, run_dir)]；group ∈ {s4, s4_extra, s4a, s4b, s5_demo, legacy}。
+
+        同名 run 的去重：不同 group 复用同一个 `run_id` 时（例如 `runs/s5_demo/` 的 demo run
+        与 `runs/s4a/` 的消融 run 同名），面板的接口一律以 `run_id` 为键，
+        出现两份会让 `/api/runs/{run_id}/...` 指向不明。此处**优先保留带 `spans.jsonl` 的那份**
+        （真实 trace 信息更全），否则保留先扫到的那份。
+        """
+        grouped = ("s4", "s4_extra", "s4a", "s4b", "s5_demo")
+        candidates: dict[str, list[tuple[str, Path]]] = {}
+
+        def _collect(group: str, base: Path, skip: tuple[str, ...] = ()) -> None:
+            if not base.is_dir():
+                return
+            for d in sorted(base.iterdir()):
                 if (
                     d.is_dir()
-                    and d.name not in ("s4", "s4_extra")
+                    and d.name not in skip
                     and (d / "summary.json").is_file()
                 ):
-                    out.append(("legacy", d))
+                    candidates.setdefault(d.name, []).append((group, d))
+
+        for group in grouped:
+            _collect(group, self.runs_dir / group)
+        _collect("legacy", self.runs_dir, skip=grouped)
+
+        out: list[tuple[str, Path]] = []
+        for cands in candidates.values():
+            out.append(
+                next((c for c in cands if (c[1] / "spans.jsonl").is_file()), cands[0])
+            )
+        out.sort(key=lambda gd: (grouped.index(gd[0]) if gd[0] in grouped else len(grouped), gd[1].name))
         return out
 
     def run_dir(self, run_id: str) -> Path:
