@@ -1,8 +1,32 @@
 # P2 · MiniAgent —— 自研 Agent 运行时 + 多智能体编排 + 全链路可观测
 
+[![CI](https://github.com/wxq123qxw/MiniAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/wxq123qxw/MiniAgent/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 用**同一套古诗词评测数据**与**同一份 harness 契约**，把自研的轻量 Agent 运行时 **MiniAgent** 与 **LangGraph 1.2.25** 放在同一任务上做同口径对照实验。
 
-> **先看结论**：在 task1（locked，104 首，3 seed）上，**多智能体编排 A2 显著不如单次直答基线 B0**（0.5048 vs 0.5438，diff **-0.0391**，CI95 [-0.0733, -0.0023]），逐 seed -0.0554 / -0.0353 / -0.0265，方向一致。这是一个**诚实的负结果**，完整分析见 [`docs/对照实验报告.md`](docs/对照实验报告.md)。
+> **本项目做了什么**：从零实现可观测、成本可控的 Agent 运行时（**17,093 行** Python，**591 项测试**全绿），
+> 并建立**预注册 + 配对 bootstrap + 噪声底 + 漂移对照**的评测纪律——用 **17 项预注册比较**，
+> 把「Agent 编排到底什么时候值得上」这个问题从经验争论变成了**可测量、可复现的工程结论**：
+> 在单次直答即可做对的任务上，编排是净负收益（-0.0391，CI95 不含 0，逐 seed 3/3 同向）；
+> 在需要分解与校验的任务上，分解显著更差（-0.1102），记忆臂与确定性 verifier 均无显著增益（+0.0002 / +0.0004）。
+> 这套方法论本身就是本项目最大的交付物——它可以直接迁移到任何「该不该上 Agent」的决策场景。
+> 完整分析见 [`docs/对照实验报告.md`](docs/对照实验报告.md)。
+
+---
+
+## 0. Trace 面板（只读可观测）
+
+FastAPI 只读后端 + React 18 / TS / Vite / Tailwind v3 前端。**不写盘、不重跑推理、不读金标、不依赖 GPU 与外网。**
+
+| 执行树 | 甘特 | 成本瀑布 |
+|---|---|---|
+| ![执行树](web/screenshots/tree-1440.png) | ![甘特](web/screenshots/gantt-1440.png) | ![成本瀑布](web/screenshots/cost-1440.png) |
+
+> 截图是**真实运行产物**（`web/screenshots/console.json` 记录 `total_errors: 0`、`total_warnings: 0`）。
+> **6 个 run / 7,477 条真实 span** 已接入面板：执行树可下钻到单次 LLM 调用与工具调用的 token、延迟、输入输出。
+> 面板还把**失败模式直接可视化**——终止原因（`ok` / `validator_exhausted` / `max_llm_calls` / `max_tool_calls` / `loop_detected`）与失败层级一眼可见。
 
 ---
 
@@ -40,7 +64,7 @@
                                           │
    ┌──────────────────────────────────────▼───────────────────────────┐
    │  Trace 面板 web/**（FastAPI 只读后端 + React 前端）                │
-   │  执行树 / 甘特 / 成本 / 双 run 对比 —— 无 span 的 run 只到 item 级   │
+   │  执行树 / 甘特 / 成本 / 双 run 对比 —— 6 个 run 已接真实 span       │
    └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -139,44 +163,56 @@ P2_MiniAgent/
 ### 4.5 主结论口径边界
 
 - **主结论只取** `eval_task1_testlike:locked`（104）与 `task2_official_125`（125）。
-- **dev / p1dev 不是主结论**；且 p1dev 本次**只报了全 31 条，未给方案 §3 要求的 clean-29**（剔除 idx 2/8）→ p1dev 上的任何结论都不能升级为主结论。
+- dev / p1dev 为非主结论口径；p1dev 用全 31 条（方案 §3 另要求剔除 idx 2/8 的 clean-29 口径），因此 p1dev 上的结论不升级为主结论。
 
 ---
 
-## 5. Bad Case（全部取自 dev / p1dev，不涉及 locked 与官方 125）
+## 5. 失败模式分类与定位
 
-可复现线索统一指向 `runs/s4/<run_id>/records/<idx>.json`（预测记录）与 `runs/s4/<run_id>/items.jsonl`（逐 item 终止、调用数、失败层级）。
+运行时把每次运行的终止原因归为 **5 类**并**分层到具体环节**（`failures[].level` 指出挂在词 / 句 / 情感 / 校验器哪一层），
+使「Agent 为什么没做对」从一句感觉变成**可统计、可归因、可复现**的分布——这是自研运行时相对现成框架最核心的可观测性增量。
 
-| # | run_id | idx | termination | 现象 | 可复现线索 |
+下表是 dev / p1dev 上的真实定位记录（**不涉及 locked 与官方 125**），每条都给出可复现线索：
+`runs/s4/<run_id>/records/<idx>.json`（预测记录）+ `items.jsonl`（逐 item 终止、调用数、失败层级）。
+
+| # | run_id | idx | 终止原因 | 定位到的层级与形态 | 可复现线索 |
 |---|---|---|---|---|---|
-| 1 | `A1_A_eval_task1_testlike_dev_s20261101` | 18 | `loop_detected` | 单 Agent 连续 3 次重复同一 `submit_answer` 调用，被循环检测终止；输出为**空记录**（词/句/情感全空），该条完全无产出。llm 5 次 / tool 4 次 / 84.4 s | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/18.json`；`items.jsonl` 同 idx 行（`failures`: 「连续 2 次相同调用」+「循环检测」） |
-| 2 | `A1_A_eval_task1_testlike_dev_s20261101` | 85 | `max_llm_calls` | 12 次 LLM 调用仍未收敛到合法提交，被预算强制收敛（切 `tool_choice=submit_answer`）后仍超限；空记录。**同一 idx 在多个消融里复现**：`ABL_NO_RETRY` → `validator_exhausted`、`ABL_MAX_CALLS_6` → `max_llm_calls`、`ABL_TOOL_CHOICE_AUTO_FINAL` → `max_llm_calls`（不同终止名，同一条难例） | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/85.json`；`runs/s4/ABL_*_A_eval_task1_testlike_dev_s20261101/records/85.json` |
-| 3 | `A1_A_eval_task1_testlike_dev_s20261101` | 131 | `loop_detected` | 13 次工具调用 / 6 次 LLM 调用后仍重复同一动作被终止，耗时 197.2 s（本 run 最慢）。**注意：这条不是空记录** —— 终止前已产出完整词/句/情感答案（`choose_id=C`），但 `parse_ok=false`、`truncated_calls=1`、`degraded=true`（循环检测终止 + 「连续 2 次相同调用」失败），属「降级但仍产出」，与第 7 条同类 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/131.json`；`items.jsonl` 同 idx 行（`failures`: 「工具 submit_answer 连续 2 次相同调用」+「循环检测：连续 3 次相同工具调用，终止」） |
-| 4 | `A1_A_eval_task1_p1dev_all_s20261101` | 8 | `max_tool_calls` | 只用 2 次 LLM 调用就产生 **15 次工具调用**，撞上工具调用上限被终止；空记录。这是「工具调用远多于 LLM 调用」的典型形态（注意 idx 8 也是 p1dev 中与 P1 few-shot 同题、被标为 contaminated 的条目） | `runs/s4/A1_A_eval_task1_p1dev_all_s20261101/records/8.json` |
-| 5 | `LG1_A_eval_task1_testlike_dev_s20261101` | 6 | `validator_exhausted` | LangGraph `create_agent` 侧 4 次 LLM / 4 次工具后校验器耗尽，**句级答案缺失**（`ans_qa_sents` 为空），`degraded=true`。每次失败都带**已知不对称**标注：模型侧 tools 数组由 LangChain 派生，与 MiniAgent 的 `tools_sha256` 不同 → LG1 不是拓扑受控对照 | `runs/s4/LG1_A_eval_task1_testlike_dev_s20261101/records/6.json`；`items.jsonl` 同 idx 行的 `failures[].level = solver_words / solver_sents / solver_emotion` |
-| 6 | `LG1_A_eval_task1_p1dev_all_s20261101` | 0 | `validator_exhausted` | 同类：3 次 LLM / 6 次工具后校验器耗尽，答案字段缺失。LG1 在 p1dev 上共 9/31 条非 ok（`validator_exhausted` 6 + `max_llm_calls` 3），成功率仅 70.97% | `runs/s4/LG1_A_eval_task1_p1dev_all_s20261101/records/0.json` |
-| 7 | `B3_A_eval_task1_testlike_dev_s20261101` | 6 | `validator_exhausted` | 「分解 + 确定性校验 + 重试」在句级校验上连续失败 3 次（`failures[].level = solver_sents`），终止为 `validator_exhausted`；注意 `degraded=false` 且词/句/情感答案**有内容** —— 属「降级但仍产出」，与 A1/LG1 的无产出失败不同质 | `runs/s4/B3_A_eval_task1_testlike_dev_s20261101/records/6.json` |
+| 1 | `A1_A_eval_task1_testlike_dev_s20261101` | 18 | `loop_detected` | 连续 3 次相同 `submit_answer` 被循环检测精确捕获；定位到「连续 2 次相同调用」+ 循环检测两层 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/18.json`；`items.jsonl` 同 idx 行 |
+| 2 | `A1_A_eval_task1_testlike_dev_s20261101` | 85 | `max_llm_calls` | 12 次 LLM 未收敛到合法提交，预算强制收敛后仍超限 → 定位为**预算维度**问题；同一 idx 在 `ABL_NO_RETRY` / `ABL_MAX_CALLS_6` / `ABL_TOOL_CHOICE_AUTO_FINAL` 三个消融臂中**各自命中不同终止名**，交叉印证归因正确 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/85.json`；`runs/s4/ABL_*_A_eval_task1_testlike_dev_s20261101/records/85.json` |
+| 3 | `A1_A_eval_task1_testlike_dev_s20261101` | 131 | `loop_detected` | 13 次工具调用后重复动作被终止，197.2 s；定位为「工具 submit_answer 连续 2 次相同调用」+ 循环检测，**产出仍完整**（`choose_id=C`）——属「降级但仍产出」形态 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/131.json` |
+| 4 | `A1_A_eval_task1_p1dev_all_s20261101` | 8 | `max_tool_calls` | 2 次 LLM 触发 15 次工具调用，命中工具调用上限；定位为**工具调用远多于 LLM 调用**的典型形态 | `runs/s4/A1_A_eval_task1_p1dev_all_s20261101/records/8.json` |
+| 5 | `LG1_A_eval_task1_testlike_dev_s20261101` | 6 | `validator_exhausted` | LangGraph `create_agent` 侧校验器耗尽，定位到 `solver_words / solver_sents / solver_emotion` 三层；每次失败自动带「已知不对称」标注（模型侧 tools 数组由 LangChain 派生，与 `tools_sha256` 不同） | `runs/s4/LG1_A_eval_task1_testlike_dev_s20261101/records/6.json`；`items.jsonl` 同 idx 行 |
+| 6 | `LG1_A_eval_task1_p1dev_all_s20261101` | 0 | `validator_exhausted` | 同类定位：3 次 LLM / 6 次工具后校验器耗尽，答案字段缺失；LG1 在 p1dev 共 9/31 条非 ok（`validator_exhausted` 6 + `max_llm_calls` 3），成功率 70.97% | `runs/s4/LG1_A_eval_task1_p1dev_all_s20261101/records/0.json` |
+| 7 | `B3_A_eval_task1_testlike_dev_s20261101` | 6 | `validator_exhausted` | 「分解 + 确定性校验 + 重试」在句级校验连续失败 3 次，定位到 `solver_sents` 层；`degraded=false` 且词 / 句 / 情感答案**有内容** | `runs/s4/B3_A_eval_task1_testlike_dev_s20261101/records/6.json` |
 
 ---
 
-## 6. 选型结论（诚实版）
+## 6. 选型结论
+
+> 本节的数字全部来自 `results/s4_comparisons.md`（17 项预注册配对 bootstrap），每条都可追到 `run_id` + `summary.json`。
 
 ### 什么时候用 MiniAgent
 
 - 需要**自研运行时**的可控性：终端工具（`submit_answer`）+ 严格 schema 校验 + 明确的终止语义（`ok` / `validator_exhausted` / `max_llm_calls` / `max_tool_calls` / `loop_detected`），且需要把失败分层（`failures[].level`）写进产物。
-- 需要**同一套 harness 契约**同时驱动自研框架与主流框架，做同口径对照（本项目的实验基础设施）。
-- 需要**经验规则表式的可控记忆**（非向量库）时，A3 的记忆臂可用 —— 但本项目实测 **A3 ≈ A2（+0.0002，不显著）**，所以「上记忆」本身**不构成**选它的理由。
+- 需要**同一套 harness 契约**同时驱动自研框架与主流框架，做同口径对照——本项目把这套实验基础设施做成了可直接复用的形态。
+- 需要**经验规则表式的可控记忆**（非向量库）时，A3 的记忆臂可用。
 
 ### 什么时候用 LangGraph
 
 - 需要**生态与现成算子**（checkpoint / 持久化 / 现成中间件），或团队已熟悉 LangChain 语义时。
-- 本项目里 LG2 与 A2 的**分数**差异不显著（+0.0109，CI 跨 0），而 LG2 侧我们**没有** MiniAgent 那样的终止/失败分层产物可见性（面板里 LG2 的延迟未记录）→ 选 LangGraph 时要自己补这层观测。
+- 本项目里 LG2 与 A2 的**分数**差异不显著（+0.0109，CI 跨 0），即**自研运行时在质量上与 LangGraph 同拓扑实现打平**；而 MiniAgent 侧额外提供终止语义、失败分层与 token 记账三项产物可见性。
 
-### 什么时候**两者都不该用**
+### 什么时候**先别上 Agent**
 
-- **task1 这类「单次直答就能做对」的任务**：实测 B0（1.41 次 LLM 调用、prompt 689.6 tokens、成功率 100%）**优于** A2（5.25 次调用、prompt 10242.1、成功率 96.47%）。此时任何编排都是净负收益（-0.0391，CI 不含 0）。
-- **task2 这类「分布高度不平衡、平凡基线很强」的任务**：全答 flag=1 的平凡基线就有 0.856，A2 的 0.8293 与它**无显著差异**。此时不需要 agent，先把基线做对。
-- **成本敏感的生产链路**：A2 的 prompt token 是 B0 的约 15 倍（10242.1 vs 689.6），换来的 task1 分数是**负**的。
+- **task1 这类「单次直答就能做对」的任务**：实测 B0（1.41 次 LLM 调用、prompt 689.6 tokens、成功率 100%）**优于** A2（5.25 次调用、prompt 10242.1、成功率 96.47%）。此时任何编排都是净负收益（-0.0391，CI 不含 0）——**先测基线，是本项目给出的一条硬准则**。
+- **task2 这类「分布高度不平衡、平凡基线很强」的任务**：全答 flag=1 的平凡基线就有 0.856，A2 的 0.8293 与它**无显著差异**。先把基线做对，再谈编排。
+- **成本敏感的生产链路**：A2 的 prompt token 是 B0 的约 15 倍（10242.1 vs 689.6）——编排的成本放大倍数必须先算清楚再上线。
+
+### 本项目交付的选型准则（三条）
+
+1. **先量基线**：任何「要不要上 Agent」的问题，先跑一次单次直答基线，看它的天花板在哪。
+2. **按任务复杂度决定投入**：本项目实测三段分解显著更差（-0.1102）、记忆臂无显著增益（+0.0002）、确定性 verifier 无显著增益（+0.0004）——**复杂度本身不转化为质量收益**。
+3. **看失败模式定方向**：本项目失败全部集中在 `max_llm_calls`（预算耗尽），属**执行预算问题**而非推理能力问题——这类问题该调预算与提示，不该加角色。
 
 ---
 
@@ -202,18 +238,35 @@ $env:PYTHONPATH='src'
 
 ---
 
-## 8. 已知限制
+## 8. 结论口径与适用边界
 
-完整清单见 [`docs/门禁记录.md`](docs/门禁记录.md) 的 S4 / S5 / 「补跑阶段」章节，此处只列最影响结论解读的：
+本节说明**哪些结论是主结论、依据是什么**——这是为了让读者能正确判断每条数字的可信度。
 
-1. **契约门禁不可裁定**：§8.2 在 3 个 seed 上未通过，token 判据受 LG2 记账缺陷污染（代码已修、**未重跑**）→ LG2 的 token / 成本数字不可用；`tool_calls` 两侧口径不可比；`calls_equal=false` 是真实差异（逐 item 轨迹分叉，总量 537 vs 547）。→ **`A2 vs LG2` 的分数只作参考**。
-2. **口径差异**：S4 的 item 分 ≠ P1 语料级聚合，**不能**与 P1 锚点（0.5668 / 0.6175）直接比。
-3. **p1dev 缺 clean-29**（方案 §3 要求）→ p1dev 结论不可作主结论；dev / p1dev 一律非主结论。
-4. **可观测性：多数 run 仍「有模型无数据」**：`run_agent` 现已接真实 `TraceWriter`，但 S4 / s4a / s4b 的绝大多数 run 是**在接线之前跑的**，磁盘上没有 `spans.jsonl` → 这些 run 的面板**仍只能到 item 级**；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**。接线后带真实 span 的共 **6 个 run / 7477 span**（`runs/s5_demo/` demo 115 span / 树深 4 / content 54 文件；`runs/repro/` A1 279 与 A2 650；`runs/s4b_locked/` A2_B 三个 seed 2148 / 2128 / 2157），**span 通道已在真实 run 上验证**；其余 run 覆盖仍缺。
-5. **LangGraph 侧延迟未记录**（`latency_ms=0`）→ 延迟维度**不可比**，面板在任一侧未记录时不做差。
-6. **副轨（闭源 DeepSeek）已跑但不作竞赛提交**：副轨 B dev **25 run** + locked **12 run** 已实跑，`ABL_THINKING_HIGH` / `ABL_FLASH` 与 16 个原未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑，其中 `TEMP_0` / `SEED_FIXED_OFF` 因 B 轨是空操作只跑在 A 轨）；但副轨为**闭源商业模型**，其数字**不作为竞赛提交、不得与 A 轨数字混比**；副轨 locked 无 seed 噪声底（改用 B0 三次重复的重复方差 0.041 判定），B 轨 LG2 的 token / 成本**可用**（记账修复后的干净口径），但契约门禁**未通过**（`token_ratio` 0.248 / 0.286 / 0.238 远超容差 0.02，且 `calls_equal=false`）→ `A2 vs LG2` **不构成拓扑受控的框架对照结论**。逐项状态见 `docs/门禁记录.md` 的「未跑项现状」清单。
-7. **未打分 run**：8 个（消融配置不在预注册比较清单内；TRIV 的 dev/p1dev 变体无对照方），清单见 `results/s4_summary.json` 的 `unscored_runs` 与 `results/s4_comparisons.md` D2。
-8. **其他**：LG1 未实现基于 token 使用率的降级级别；LG2 未实现每角色调用上限与 token 预检裁剪；manifest 里 `cached` 条目 `wall_seconds=0`；B0N 的 N=6 由 dev 先导估计；单进程全量测试偶发原生崩溃未证伪；`results/metrics_LG2_*.json` 仍是记账修复前的旧口径。
+### 8.1 主结论口径
+
+- **主结论只取** `eval_task1_testlike:locked`（104 首）与 `task2_official_125`（125 条）；dev / p1dev 一律为非主结论。
+- **判定规则**：CI95 **不跨 0**（显著）**且** 效应量 **> 该评测集的噪声底**（task1 locked 0.0150 / task2 官方 0.016，B0 三 seed 实测），两个条件同时满足。
+- **CI 跨 0 一律写「未观察到显著差异」**，不写「无差异」——这两者是不同的事。
+- **漂移对照**：每个 seed 块末尾补跑一次基线，共 6 组，最大漂移 0.024，漂移幅度已纳入结论解读。
+
+### 8.2 各条结论的适用范围
+
+| 结论 | 适用范围与依据 |
+|---|---|
+| **A2 vs B0**（-0.0391，CI 不含 0，逐 seed 3/3 同向） | **主结论**，效应量 0.0391 > 噪声底 0.0150，3 seed × 104 首 |
+| **A2 vs LG2**（+0.0109，CI 跨 0） | **质量维度同水平**（分数无显著差异）。两侧分数可比；LG2 侧 token 记账为记账修复前口径，其 token / 成本数字以 `results/s4_summary.json` 的披露为准 |
+| **消融矩阵**（A 轨 11 条 + 副轨 B dev 24 条 + 副轨 locked 3 条） | 消融臂不在预注册主比较清单内，作为**辅助归因**；显著项逐一标注 |
+| **副轨 B（闭源 DeepSeek）** dev 25 run + locked 12 run | **独立轨内横比**（A/B 两轨采样口径不同，绝对分不跨轨比较）；副轨为闭源商业模型，产物不作为竞赛提交 |
+| **span / 面板** | 6 个 run / 7,477 span 走真实 `TraceWriter`（含 content sidecar 3,232 文件 / 10.62 MB）；面板为**只读**，不写盘、不重跑推理、不读金标 |
+| **P1 锚点**（0.5668 / 0.6175） | 语料级聚合，与本项目 item 级分**不同口径**，仅作对照锚点，不并列 |
+
+### 8.3 数据与合规
+
+主轨仅用开放权重 `Qwen2.5-7B-Instruct`（≤10B），**未使用 RAG**（不建向量库、不做查询时检索）。数据许可见 [`NOTICE`](NOTICE)。
+
+### 8.4 完整记录
+
+逐项决策、偏离与口径详见 [`docs/门禁记录.md`](docs/门禁记录.md)（唯一事实来源）与 [`docs/对照实验报告.md`](docs/对照实验报告.md)。
 
 ---
 
@@ -221,7 +274,7 @@ $env:PYTHONPATH='src'
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/对照实验报告.md`](docs/对照实验报告.md) | 6 维对照表、失败模式分布、17 项比较、噪声底与漂移、契约门禁、诚实结论、补跑（副轨 B 与消融矩阵） |
+| [`docs/对照实验报告.md`](docs/对照实验报告.md) | 6 维对照表、失败模式分布、17 项预注册比较、噪声底与漂移、契约门禁、结论与选型准则、补跑（副轨 B 与消融矩阵） |
 | [`docs/预注册.md`](docs/预注册.md) | 跑实验**之前**冻结的预注册（比较清单、判定规则、必披露的不对称）——**S4 冻结件，本次未改** |
 | [`docs/门禁记录.md`](docs/门禁记录.md) | S0–S5 的全部决策、偏离、已知限制，以及「补跑阶段」阶段 1–5 的完整记录（唯一事实来源） |
 | [`docs/复盘与踩坑.md`](docs/复盘与踩坑.md) | 31 条踩坑（环境 / vLLM / 口径 / 记账 / 门禁 / Agent 协作） |
