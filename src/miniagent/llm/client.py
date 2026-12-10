@@ -431,6 +431,12 @@ class LLMClient:
 
         content = msg.get("content")
         reasoning = msg.get("reasoning_content")
+        # ``reasoning_content`` 必须**原样**回灌（DeepSeek thinking + tools 时置空会 400）。
+        # 为 ``null`` 时**去掉这个键**（而不是留一个 null 回去）：否则带 tools 的下一次
+        # 请求会被 ``loop.py`` 的不变量 3 判成「被置空」而整条 item 失败。
+        message = dict(msg)
+        if message.get("reasoning_content") is None:
+            message.pop("reasoning_content", None)
 
         # vLLM 解析器丢弃解析不了的调用 → 必须能被发现（方案 §2.6）
         if not tool_calls and content and _looks_like_raw_tool_call(content):
@@ -465,7 +471,7 @@ class LLMClient:
         self.trace.end_span(span, status="ok")
 
         return LLMResponse(
-            message=dict(msg),
+            message=message,
             content=content,
             reasoning=reasoning,
             tool_calls=tuple(tool_calls),

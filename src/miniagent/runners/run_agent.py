@@ -87,6 +87,9 @@ RULES_PATH = CONFIGS_DIR / "experience_rules.json"
 #: ``ABL_*`` = 以 A2 为 base 的消融臂，映射到 ``Supervisor`` 的开关：
 #: ``ABL_NO_VERIFIER`` → ``enable_verifier=False``；``ABL_NO_RETRY`` → ``max_section_retries=0``；
 #: ``ABL_TOOL_CHOICE_AUTO_FINAL`` → ``force_convergence=False``；``ABL_MAX_CALLS_6`` → 预算 ``max_llm_calls=6``。
+#: ``ABL_THINKING_HIGH`` / ``ABL_FLASH`` = **副轨 B 专属**（``configs/experiment_matrix.yaml``
+#: 的 ``ablations.track_only`` 声明只跑 B 轨）：改的是 **LLM 调用层**（thinking 级别 / 模型名），
+#: **拓扑仍是 A2**（verifier / 重试 / 强制收敛 / 预算全部照旧）。
 CONFIG_IDS: tuple[str, ...] = (
     "A2",
     "A3",
@@ -97,7 +100,35 @@ CONFIG_IDS: tuple[str, ...] = (
     "ABL_NO_RETRY",
     "ABL_TOOL_CHOICE_AUTO_FINAL",
     "ABL_MAX_CALLS_6",
+    "ABL_THINKING_HIGH",
+    "ABL_FLASH",
 )
+
+#: 副轨 B 专属消融臂（``configs/experiment_matrix.yaml`` 的 ``ablations.track_only``）。
+ABLATION_THINKING_HIGH = "ABL_THINKING_HIGH"
+ABLATION_FLASH = "ABL_FLASH"
+
+#: thinking 消融臂的思考级别（DeepSeek 的 ``reasoning_effort``）。
+THINKING_EFFORT_HIGH = "high"
+
+#: ``ABL_FLASH`` 用的模型名（``configs/tracks.yaml`` 的 B 轨 ``model_default`` 之外的那一个）。
+FLASH_MODEL = "deepseek-flash"
+
+
+def ablation_llm_overrides(config_id: str) -> dict[str, Any]:
+    """该消融臂对 **LLM 调用层** 的实际差异（**纯函数**，可离线断言）。
+
+    - ``ABL_THINKING_HIGH`` → 打开 thinking（``reasoning_effort=high``）；
+    - ``ABL_FLASH`` → 换模型（``deepseek-flash``）；
+    - 其余配置 → 空字典（**不改变任何既有行为**）。
+
+    只改 LLM 调用参数，**不碰 Supervisor 拓扑**：两个臂的 base 仍是 A2。
+    """
+    if config_id == ABLATION_THINKING_HIGH:
+        return {"thinking": True, "reasoning_effort": THINKING_EFFORT_HIGH}
+    if config_id == ABLATION_FLASH:
+        return {"model": FLASH_MODEL}
+    return {}
 
 #: 每个 seed 块末尾补跑的漂移对照配置（协议层前缀缓存缓解的 (b) 项）。
 DRIFT_CONTROL_CONFIG = "B0"
@@ -321,6 +352,17 @@ def agent_resolved_config(
     long_term = agent_long_term(config_id) if long_term is None else long_term
     sampling = build_sampling(track, seed, contract)
     tool_choice = contract.get("tool_choice") or {}
+    extra: dict[str, Any] = {
+        "runner": "run_agent",
+        "toolset_id": backend.toolset_id,
+        "long_term_rules": bool(long_term),
+        "prefix_cache_protocol": "seed_derived_order+drift_control",
+    }
+    # 消融臂的 LLM 层差异记进 ``extra``（**只对新臂加这一键**：
+    # 既有配置的 ``extra`` 必须逐键不变，否则 config_sha256 会漂移）。
+    ablation = ablation_llm_overrides(config_id)
+    if ablation:
+        extra["ablation"] = dict(ablation)
     return build_resolved_config(
         config_id=config_id,
         track=str(track).upper(),
@@ -340,12 +382,7 @@ def agent_resolved_config(
             "default": str(tool_choice.get("default", "auto")),
             "final_step": tool_choice.get("final_step"),
         },
-        extra={
-            "runner": "run_agent",
-            "toolset_id": backend.toolset_id,
-            "long_term_rules": bool(long_term),
-            "prefix_cache_protocol": "seed_derived_order+drift_control",
-        },
+        extra=extra,
     )
 
 
@@ -435,10 +472,20 @@ class _CountingLLM:
     MiniAgent 侧的 item 级指标从这里取（Supervisor 只回预算快照，回不到绝对值）。
     """
 
-    def __init__(self, inner: Any, *, temperature: float | None = None, seed: int | None = None) -> None:
+    def __init__(
+        self,
+        inner: Any,
+        *,
+        temperature: float | None = None,
+        seed: int | None = None,
+        thinking: bool = False,
+        reasoning_effort: str = THINKING_EFFORT_HIGH,
+    ) -> None:
         self.inner = inner
         self._temperature = temperature
         self._seed = seed
+        self._thinking = bool(thinking)
+        self._reasoning_effort = str(reasoning_effort or THINKING_EFFORT_HIGH)
         self.reset()
 
     def reset(self) -> None:
@@ -459,6 +506,13 @@ class _CountingLLM:
             kwargs["temperature"] = self._temperature
         if self._seed is not None and kwargs.get("seed") is None:
             kwargs["seed"] = self._seed
+        # thinking 消融臂（``ABL_THINKING_HIGH``）：在 **LLM 调用层** 打开 thinking。
+        # 后端 ``supports_thinking=False``（主轨 A）时客户端自己会忽略这两个参数，
+        # 因此这一步**不会**影响主轨。
+        if self._thinking and not kwargs.get("thinking"):
+            kwargs["thinking"] = True
+            if not kwargs.get("reasoning_effort"):
+                kwargs["reasoning_effort"] = self._reasoning_effort
         response = await self.inner.complete(messages, **kwargs)
         usage = getattr(response, "usage", None)
         self.llm_calls += 1
@@ -506,6 +560,11 @@ class MiniAgentBackend:
     @property
     def toolset_id(self) -> str:
         return self._toolset_id
+
+    @property
+    def llm_model(self) -> str:
+        """本 run **实际发给后端**的模型名（``ABL_FLASH`` 会换成 ``deepseek-flash``）。"""
+        return self._model_name or backend_from_tracks(self._track).model
 
     def __init__(
         self,
@@ -557,6 +616,11 @@ class MiniAgentBackend:
         if self._config_id == "ABL_MAX_CALLS_6":
             self._max_llm_calls = 6
             self._budget_kwargs["max_llm_calls"] = 6
+        # ---- 副轨 B 专属消融臂 → LLM 调用层（拓扑不变，仍是 A2）
+        overrides = ablation_llm_overrides(self._config_id)
+        self._thinking = bool(overrides.get("thinking"))
+        self._reasoning_effort = str(overrides.get("reasoning_effort") or THINKING_EFFORT_HIGH)
+        self._model_name = str(overrides["model"]) if overrides.get("model") else None
         self._sampling = build_sampling(track, None, contract)
         self._inner_llm = llm
         self._model = model
@@ -564,7 +628,8 @@ class MiniAgentBackend:
     def _client(self, seed: int | None, concurrency: int) -> Any:
         if self._inner_llm is not None:
             return self._inner_llm
-        backend = backend_from_tracks(self._track)
+        # ``ABL_FLASH``：换模型（``deepseek-flash``）；其余配置沿用该轨的默认模型。
+        backend = backend_from_tracks(self._track, model=self._model_name)
         backend.concurrency = int(concurrency)
         # 副轨（DeepSeek）按契约不传 seed（API 无该参数）。
         effective_seed = seed if contract_track_key(self._track) == "trackA" else None
@@ -578,6 +643,8 @@ class MiniAgentBackend:
             self._client(seed, concurrency),
             temperature=self._sampling["temperature"],
             seed=effective_seed,
+            thinking=self._thinking,
+            reasoning_effort=self._reasoning_effort,
         )
         if self._config_id == "A1":
             return await self._run_a1(item, counter)
