@@ -23,11 +23,16 @@ __all__ = [
     "ABLATION_BASE",
     "EXTRA_ABLATION_IDS",
     "LLM_OVERRIDES",
+    "NEW_CAPABILITY_ABLATION_IDS",
     "SAMPLING_OVERRIDES",
+    "TOOLSET_OVERRIDES",
     "TOPOLOGY_OVERRIDES",
+    "TRACK_ONLY_OVERRIDES",
     "ablation_llm_overrides",
     "ablation_overrides",
+    "ablation_role_models",
     "ablation_sampling_overrides",
+    "ablation_toolset_id",
     "ablation_topology_overrides",
     "is_extra_ablation",
 ]
@@ -57,7 +62,14 @@ LLM_OVERRIDES: dict[str, dict[str, Any]] = {
     # ---- 新臂 ----
     "ABL_THINKING_LOW": {"thinking": True, "reasoning_effort": THINKING_EFFORT_LOW},
     "ABL_THINKING_MAX": {"thinking": True, "reasoning_effort": THINKING_EFFORT_MAX},
+    # ---- 阶段 3b：按**角色**换模型（路由/规划类角色用小模型）----
+    # ``role_models`` 的键是角色名（``planner`` / ``verifier``），值是模型名。
+    "ABL_LLM_ROUTER": {"role_models": {"planner": FLASH_MODEL}},
+    "ABL_LLM_VERIFIER": {"role_models": {"verifier": FLASH_MODEL}},
 }
+
+#: **角色 → 模型**的映射（阶段 3b 的两个 LLM 角色臂）由
+#: :data:`LLM_OVERRIDES` 里的 ``role_models`` 键承载（唯一真源，不另设一张表）。
 
 #: **采样口径**差异（进 ``config_sha256`` 的 ``sampling`` 键）。
 SAMPLING_OVERRIDES: dict[str, dict[str, Any]] = {
@@ -83,7 +95,66 @@ TOPOLOGY_OVERRIDES: dict[str, dict[str, Any]] = {
     "ABL_NO_NOTES": {"enable_notes": False},
     # 强制 tool_choice=required（预算只剩 1 次调用时的具名 submit_answer 优先）。
     "ABL_TOOL_CHOICE_REQUIRED": {"require_tool_call": True, "tool_choice_default": "required"},
+    # ---- 阶段 3b：需要新能力的 7 个臂 ----
+    # strict schema 形态：tools 数组用 strict 版 + 走 DeepSeek 的 beta base_url。
+    "ABL_STRICT_TOOLS": {"strict_tools": True},
+    # 规划/路由角色改用 LLM（默认是确定性代码）。
+    "ABL_LLM_ROUTER": {"use_llm_router": True},
+    # 校验角色追加 LLM 自检（默认是确定性代码）。
+    "ABL_LLM_VERIFIER": {"use_llm_verifier": True},
 }
+
+#: **toolset 覆盖**：某些臂需要**自己的**工具集文件（新增工具只对对应臂可见）。
+#:
+#: 为什么必须是新文件：``configs/toolsets/task1_trackB.json`` 等既有文件**一个字节都不能改**
+#: —— 已跑的 18 个 B 轨 run 的 ``config_sha256`` 依赖它们，改了就没法复现。
+#: 新臂因此各带一份 ``task1_trackB_abl_*.json``（角色→工具映射与 base 同构，
+#: 只多出该臂自己的那个工具），并在 ``configs/harness_contract.json`` 里登记。
+TOOLSET_OVERRIDES: dict[str, str] = {
+    "ABL_STRICT_TOOLS": "task1_trackB_abl_strict",
+    "ABL_RETRIEVAL_ON": "task1_trackB_abl_retrieval",
+    "ABL_LEXICON_LOOKUP": "task1_trackB_abl_lexicon",
+    "ABL_ALLUSION_HINTS_TOOL": "task1_trackB_abl_allusion",
+    "ABL_EXPERIENCE_MEMORY": "task1_trackB_abl_memory",
+}
+
+#: 阶段 3b 的 7 个臂**只在副轨 B 跑**。
+#:
+#: - ``ABL_STRICT_TOOLS``：strict 形态只有副轨后端支持（``tracks.yaml`` 的
+#:   ``supports_strict_tools``），主轨 vLLM 不支持；
+#: - ``ABL_RETRIEVAL_ON`` / ``ABL_EXPERIENCE_MEMORY``：主轨明令禁止查询时检索 / 向量库；
+#: - ``ABL_LLM_ROUTER`` / ``ABL_LLM_VERIFIER``：要用 ``deepseek-flash``（副轨专有模型）；
+#: - ``ABL_LEXICON_LOOKUP`` / ``ABL_ALLUSION_HINTS_TOOL``：flagged 消融，只在副轨做对照。
+TRACK_ONLY_OVERRIDES: dict[str, list[str]] = {
+    "ABL_STRICT_TOOLS": ["B"],
+    "ABL_LLM_ROUTER": ["B"],
+    "ABL_LLM_VERIFIER": ["B"],
+    "ABL_RETRIEVAL_ON": ["B"],
+    "ABL_LEXICON_LOOKUP": ["B"],
+    "ABL_ALLUSION_HINTS_TOOL": ["B"],
+    "ABL_EXPERIENCE_MEMORY": ["B"],
+}
+
+#: 阶段 3b 新增的 7 个「**需要新能力**」的消融臂（方案 §9.2 的消融定义）。
+#:
+#: - ``ABL_STRICT_TOOLS`` —— strict schema 形态（``configs/schemas/*.strict.json``
+#:   + ``tracks.yaml`` 的 ``strict_base_url``）；
+#: - ``ABL_LLM_ROUTER`` —— 规划/路由角色改用小模型 ``deepseek-flash``；
+#: - ``ABL_LLM_VERIFIER`` —— 校验角色改用 ``deepseek-flash``；
+#: - ``ABL_RETRIEVAL_ON`` —— 接入检索工具（**副轨专属**，违反禁止 RAG，不作为竞赛提交）；
+#: - ``ABL_LEXICON_LOOKUP`` —— 词表查询工具（**不暴露候选情感标签池**）；
+#: - ``ABL_ALLUSION_HINTS_TOOL`` —— 典故提示工具（静态触发词表，只给类别、不给释义）；
+#: - ``ABL_EXPERIENCE_MEMORY`` —— 向量记忆（**副轨专属**；本机无 embedding 服务，
+#:   用不依赖模型的 hashing 向量近似）。
+NEW_CAPABILITY_ABLATION_IDS: tuple[str, ...] = (
+    "ABL_STRICT_TOOLS",
+    "ABL_LLM_ROUTER",
+    "ABL_LLM_VERIFIER",
+    "ABL_RETRIEVAL_ON",
+    "ABL_LEXICON_LOOKUP",
+    "ABL_ALLUSION_HINTS_TOOL",
+    "ABL_EXPERIENCE_MEMORY",
+)
 
 #: 本模块**新增登记**的消融臂（矩阵 ``configs/experiment_matrix.yaml`` 冻结在
 #: ``ablations.not_run`` 段，未随本次改动更新；此处显式登记，运行时按 base=A2 处理）。
@@ -97,7 +168,7 @@ EXTRA_ABLATION_IDS: tuple[str, ...] = (
     "ABL_THINKING_MAX",
     "ABL_TEMP_0",
     "ABL_SEED_FIXED_OFF",
-)
+) + NEW_CAPABILITY_ABLATION_IDS
 
 
 def is_extra_ablation(config_id: str) -> bool:
@@ -126,6 +197,24 @@ def ablation_topology_overrides(config_id: str) -> dict[str, Any]:
     return dict(TOPOLOGY_OVERRIDES.get(str(config_id), {}))
 
 
+def ablation_toolset_id(config_id: str) -> str | None:
+    """该消融臂**专属**的 toolset id；``None`` 表示沿用 ``{task}_track{track}``。
+
+    只有需要**新增工具**的臂才有专属 toolset（``TOOLSET_OVERRIDES``）；其余臂
+    （如两个 LLM 角色臂、strict 臂之外的纯参数臂）沿用 base 的工具集，
+    因此 ``config_sha256`` 的差异只来自 ``extra["ablation"]``。
+    """
+    value = TOOLSET_OVERRIDES.get(str(config_id))
+    return str(value) if value else None
+
+
+def ablation_role_models(config_id: str) -> dict[str, str]:
+    """该消融臂的**角色 → 模型**映射（``role_models``；空表示不改）。"""
+    overrides = LLM_OVERRIDES.get(str(config_id), {})
+    raw = overrides.get("role_models") or {}
+    return {str(k): str(v) for k, v in raw.items()}
+
+
 def ablation_overrides(config_id: str) -> dict[str, Any]:
     """该消融臂的**全部**差异（LLM 层 + 采样层 + 拓扑层，扁平合并）。
 
@@ -136,4 +225,8 @@ def ablation_overrides(config_id: str) -> dict[str, Any]:
     out.update(ablation_topology_overrides(config_id))
     out.update(ablation_sampling_overrides(config_id))
     out.update(ablation_llm_overrides(config_id))
+    toolset_id = ablation_toolset_id(config_id)
+    if toolset_id:
+        # 专属 toolset 的臂：把 toolset id 也记进 ``ablation``（便于复现时定位文件）。
+        out["toolset_id"] = toolset_id
     return out

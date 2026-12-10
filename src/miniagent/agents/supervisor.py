@@ -40,7 +40,7 @@ from typing import Any, Callable, Sequence
 
 from miniagent.agents.budget import BudgetGuard
 from miniagent.agents.loop import AgentLoop
-from miniagent.agents.roles import RoleSpec, TaskSpec, load_role_spec
+from miniagent.agents.roles import RoleSpec, TaskSpec, load_role_prompt, load_role_spec
 from miniagent.graph import END, StateGraph
 from miniagent.memory import ContextManager, Memory
 from miniagent.segments import ROLE_SECTIONS
@@ -127,6 +127,50 @@ def section_item(item: dict[str, Any], section: str) -> dict[str, Any]:
     elif section == "choose_id":
         out["choose"] = item.get("choose") or {}
     return out
+
+
+def _extract_json_object(text: str) -> Any:
+    """从模型自由文本里抠出**第一个** JSON 对象（容错：允许 `````json`` 包裹）。
+
+    消融 ``ABL_LLM_ROUTER`` / ``ABL_LLM_VERIFIER`` 用；解析失败返回 ``None``
+    （调用方据此回落到确定性行为）。
+    """
+    raw = str(text or "").strip()
+    if not raw:
+        return None
+    if raw.startswith("```"):
+        raw = raw.split("```", 2)[-1]
+        if raw.lower().startswith("json"):
+            raw = raw[4:]
+        raw = raw.strip()
+    start = raw.find("{")
+    if start < 0:
+        return None
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(raw)):
+        char = raw[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(raw[start : index + 1])
+                except ValueError:
+                    return None
+    return None
 
 
 def _instruction(section: str, feedback: str) -> str:
@@ -238,6 +282,11 @@ class Supervisor:
         enable_notes: bool = True,
         feed_tool_errors: bool = True,
         require_tool_call: bool = False,
+        strict_tools: bool = False,
+        router_llm: Any | None = None,
+        verifier_llm: Any | None = None,
+        use_llm_router: bool = False,
+        use_llm_verifier: bool = False,
     ) -> None:
         self._llm = llm
         self._registry = registry
@@ -263,6 +312,14 @@ class Supervisor:
         self._feed_tool_errors = bool(feed_tool_errors)
         #: 消融 ``ABL_TOOL_CHOICE_REQUIRED``：强制 ``tool_choice=required``。
         self._require_tool_call = bool(require_tool_call)
+        #: 消融 ``ABL_STRICT_TOOLS``：tools 数组改用 strict schema 形态。
+        self._strict_tools = bool(strict_tools)
+        #: 消融 ``ABL_LLM_ROUTER``：规划/路由角色改用 LLM（默认是确定性代码）。
+        self._use_llm_router = bool(use_llm_router)
+        self._router_llm = router_llm
+        #: 消融 ``ABL_LLM_VERIFIER``：校验角色追加 LLM 自检（默认是确定性代码）。
+        self._use_llm_verifier = bool(use_llm_verifier)
+        self._verifier_llm = verifier_llm
         self._roles = roles_for(task_kind)
         self._role_specs = role_specs or {
             role: load_role_spec(
@@ -313,6 +370,8 @@ class Supervisor:
             # 消融 ABL_TOOL_CHOICE_REQUIRED / ABL_NO_TOOL_ERROR_FEEDBACK
             loop.require_tool_call = self._require_tool_call
             loop.feed_tool_errors = self._feed_tool_errors
+            # 消融 ABL_STRICT_TOOLS：tools 数组改用 strict 形态（走 beta base_url）
+            loop.strict_tools = self._strict_tools
 
         state: dict[str, Any] = {
             "item": item,
@@ -435,12 +494,59 @@ class Supervisor:
         return wrapped
 
     # ------------------------------------------------------------------ 节点
-    def _planner_node(self, state: dict[str, Any]) -> dict[str, Any]:
-        """确定性规划：不调 LLM，只把首轮要跑的角色写进 state。"""
+    async def _planner_node(self, state: dict[str, Any]) -> dict[str, Any]:
+        """规划：默认**确定性**（不调 LLM），只把首轮要跑的角色写进 state。
+
+        消融 ``ABL_LLM_ROUTER``：规划/路由角色改用 LLM（小模型 ``deepseek-flash``），
+        由它决定本轮先跑哪些角色；解析失败 / 结果非法时**回落到确定性行为**
+        （跑全部角色），保证该臂不会退化成空操作。
+        """
+        roles = list(self._roles)
+        if self._use_llm_router and self._router_llm is not None:
+            selected = await self._llm_router_roles(state)
+            if selected:
+                roles = selected
         return {
-            "pending_roles": list(self._roles),
+            "pending_roles": roles,
             "node_visits": int(state.get("node_visits", 0)) + 1,
         }
+
+    async def _llm_router_roles(self, state: dict[str, Any]) -> list[str]:
+        """问 LLM「先跑哪些角色」；返回合法角色子集（失败则空列表 = 回落）。"""
+        item = state.get("item") or {}
+        visible = {
+            key: item.get(key)
+            for key in ("idx", "title", "author", "content", "qa_words", "qa_sents", "choose")
+        }
+        payload = {
+            "task": state.get("task_kind"),
+            "item": visible,
+            "candidate_roles": list(self._roles),
+        }
+        messages = [
+            {"role": "system", "content": load_role_prompt("planner")},
+            {
+                "role": "user",
+                "content": (
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True)
+                    + "\n\n请只输出一个 JSON 对象：{\"roles\": [\"<角色名>\", ...]}，"
+                    "表示本轮先跑哪些角色。"
+                ),
+            },
+        ]
+        try:
+            response = await self._router_llm.complete(
+                messages, max_tokens=256, temperature=0.0
+            )
+        except Exception:  # noqa: BLE001 - LLM 失败即回落到确定性路由
+            return []
+        parsed = _extract_json_object(str(getattr(response, "content", "") or ""))
+        raw = parsed.get("roles") if isinstance(parsed, dict) else None
+        if not isinstance(raw, list):
+            return []
+        wanted = {str(x) for x in raw}
+        selected = [role for role in self._roles if role in wanted]
+        return selected
 
     def _make_solver_node(
         self,
@@ -569,13 +675,17 @@ class Supervisor:
             "node_visits": int(state.get("node_visits", 0)) + 1,
         }
 
-    def _verifier_node(self, state: dict[str, Any]) -> dict[str, Any]:
+    async def _verifier_node(self, state: dict[str, Any]) -> dict[str, Any]:
         """整体校验 + 跨段一致性；把 violations 精确路由到段。
 
         ``enable_verifier=False``（消融 ``ABL_NO_VERIFIER``）时**直接短路**：不调用整体校验、
         不产生 violations，因此 router 不会回灌。段内校验仍由 ``submit_answer`` 负责——
         这正是该消融要隔离的东西（§7.8：「关 Verifier」消融不得退化成空操作，
         也不得把两层校验的职责混在一起）。
+
+        消融 ``ABL_LLM_VERIFIER``：在确定性校验之后**追加**一次 LLM 自检
+        （小模型 ``deepseek-flash``），它只看到「合并后的记录 + 题面可见字段」，
+        **看不到金标**；它报出的问题按字段前缀路由到段。
         """
         if not self._enable_verifier:
             return {
@@ -592,6 +702,11 @@ class Supervisor:
         out = fn(item_json, record_json)
 
         violations = [str(v) for v in (out.get("violations") or [])]
+        verified_ok = bool(out.get("ok"))
+        if self._use_llm_verifier and self._verifier_llm is not None:
+            llm_violations, llm_ok = await self._llm_verifier_violations(state)
+            violations.extend(llm_violations)
+            verified_ok = verified_ok and llm_ok
         routed: dict[str, list[str]] = {}
         unmapped: list[str] = []
         for text in violations:
@@ -606,9 +721,57 @@ class Supervisor:
             "routed_violations": routed,
             "unmapped_violations": unmapped,
             "coverage": dict(out.get("coverage") or {}),
-            "verified_ok": bool(out.get("ok")),
+            "verified_ok": verified_ok,
             "node_visits": int(state.get("node_visits", 0)) + 1,
         }
+
+    async def _llm_verifier_violations(self, state: dict[str, Any]) -> tuple[list[str], bool]:
+        """LLM 自检：返回 ``(violations, ok)``（失败即视为「无额外问题」）。"""
+        item = state.get("item") or {}
+        visible = {
+            key: item.get(key)
+            for key in ("idx", "title", "author", "content", "qa_words", "qa_sents", "choose", "que")
+        }
+        payload = {
+            "task": state.get("task_kind"),
+            "item": visible,
+            "record": state.get("record") or {},
+        }
+        messages = [
+            {"role": "system", "content": load_role_prompt("verifier")},
+            {
+                "role": "user",
+                "content": (
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True)
+                    + "\n\n请只输出一个 JSON 对象："
+                    '{"ok": true/false, "violations": [{"field": "ans_qa_words|ans_qa_sents|choose_id|flag|answer",'
+                    ' "issue": "问题描述"}]}。只报**能被上面记录本身看出来**的问题。'
+                ),
+            },
+        ]
+        try:
+            response = await self._verifier_llm.complete(
+                messages, max_tokens=512, temperature=0.0
+            )
+        except Exception:  # noqa: BLE001 - LLM 失败即视为「无额外问题」
+            return [], True
+        parsed = _extract_json_object(str(getattr(response, "content", "") or ""))
+        if not isinstance(parsed, dict):
+            return [], True
+        ok = bool(parsed.get("ok", True))
+        raw = parsed.get("violations")
+        out: list[str] = []
+        if isinstance(raw, list):
+            for entry in raw:
+                if isinstance(entry, dict):
+                    field_name = str(entry.get("field") or "").strip()
+                    issue = str(entry.get("issue") or "").strip()
+                    if not field_name and not issue:
+                        continue
+                    out.append(f"[LLM_VERIFIER] {field_name}: {issue}".strip())
+                elif isinstance(entry, str) and entry.strip():
+                    out.append(f"[LLM_VERIFIER] {entry.strip()}")
+        return out, ok
 
     def _make_router_node(self, guard: BudgetGuard) -> Callable[[dict[str, Any]], dict[str, Any]]:
         """把 BudgetGuard 关进闭包——**不要**把 Budget 对象放进 graph state（快照要能序列化）。"""

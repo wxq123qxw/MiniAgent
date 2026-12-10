@@ -62,9 +62,12 @@ from miniagent.runners.ablations import (
     EXTRA_ABLATION_IDS,
     FLASH_MODEL,
     THINKING_EFFORT_HIGH,
+    TRACK_ONLY_OVERRIDES,
     ablation_llm_overrides,
     ablation_overrides,
+    ablation_role_models,
     ablation_sampling_overrides,
+    ablation_toolset_id,
     ablation_topology_overrides,
     is_extra_ablation,
 )
@@ -91,6 +94,8 @@ __all__ = [
     "load_matrix",
     "matrix_framework",
     "run_experiment",
+    "toolset_id_for",
+    "toolset_path_for",
 ]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -137,6 +142,33 @@ CLI_CONFIG_IDS: tuple[str, ...] = tuple(CONFIG_IDS) + tuple(EXTRA_ABLATION_IDS)
 
 #: 每个 seed 块末尾补跑的漂移对照配置（协议层前缀缓存缓解的 (b) 项）。
 DRIFT_CONTROL_CONFIG = "B0"
+
+#: **合规标注**（写进 ``summary.json`` 的 ``compliance`` 字段）。
+#:
+#: 阶段 3b 的几个 flagged 臂必须在产物里自曝「不作为竞赛提交」/「违反禁止 RAG」。
+COMPLIANCE_NOTES: dict[str, str] = {
+    "ABL_RETRIEVAL_ON": (
+        "副轨 flagged 消融：**违反官方禁止 RAG（查询时语料检索），不作为竞赛提交**；"
+        "且语料只含诗题/作者/正文，不含任何金标。"
+    ),
+    "ABL_EXPERIENCE_MEMORY": (
+        "副轨 flagged 消融：**接入向量记忆（主轨禁止向量库），不作为竞赛提交**；"
+        "向量为 hashing 近似，**非语义向量**。"
+    ),
+    "ABL_LEXICON_LOOKUP": (
+        "副轨 flagged 消融：接入通用公开词表，**不作为竞赛提交**；"
+        "词表不含训练集/评测集派生内容，不含情感标签池。"
+    ),
+    "ABL_ALLUSION_HINTS_TOOL": (
+        "副轨 flagged 消融：典故提示改由静态触发词表查询（**只给类别、不给释义**），"
+        "属边界情形，**不作为竞赛提交**。"
+    ),
+    "ABL_STRICT_TOOLS": (
+        "副轨消融：tools 数组改用 strict schema 形态（DeepSeek beta base_url）。"
+    ),
+    "ABL_LLM_ROUTER": "副轨消融：规划/路由角色改用 LLM（deepseek-flash）。",
+    "ABL_LLM_VERIFIER": "副轨消融：校验角色追加 LLM 自检（deepseek-flash）。",
+}
 
 #: 漂移对照在矩阵里必须存在（否则「末尾补跑 B0」无从谈起）。
 _MATRIX_REQUIRED_IDS = (DRIFT_CONTROL_CONFIG,)
@@ -192,6 +224,11 @@ def matrix_tracks(config_id: str, *, matrix: dict[str, Any] | None = None) -> li
         abl = blob.get("ablations") or {}
         run_ids = {str(x) for x in (abl.get("run") or [])}
         if config_id in run_ids or is_extra_ablation(config_id):
+            # 阶段 3b 的臂：``ablations.TRACK_ONLY_OVERRIDES`` 优先（矩阵冻结在
+            # ``not_run`` 段，改不了；只能由本模块登记「只在副轨 B 跑」）。
+            override = TRACK_ONLY_OVERRIDES.get(config_id)
+            if override:
+                return list(override)
             track_only = {
                 str(k): [str(t) for t in v] for k, v in (abl.get("track_only") or {}).items()
             }
@@ -280,9 +317,28 @@ def build_sampling(track: str, seed: int | None, contract: dict[str, Any]) -> di
     }
 
 
-def build_registry(task: str, track: str) -> ToolRegistry:
+def toolset_id_for(task: str, track: str, config_id: str = "") -> str:
+    """该配置用的 toolset id。
+
+    默认是 ``{task}_track{track}``；阶段 3b 的几个臂有**专属** toolset
+    （``configs/toolsets/task1_trackB_abl_*.json``）——新增工具只对对应臂可见，
+    既有的 toolset 文件**一个字节都不能改**（改了已跑的 18 个 B 轨 run 的
+    ``config_sha256`` 就不可复现了）。
+    """
+    override = ablation_toolset_id(config_id)
+    if override:
+        return str(override)
+    return f"{task}_track{str(track).strip().upper()}"
+
+
+def toolset_path_for(task: str, track: str, config_id: str = "") -> Path:
+    """该配置的 toolset 配置文件路径。"""
+    return CONFIGS_DIR / "toolsets" / f"{toolset_id_for(task, track, config_id)}.json"
+
+
+def build_registry(task: str, track: str, config_id: str = "") -> ToolRegistry:
     """造本 run 的**唯一**工具注册表（三套框架共用同一份）。"""
-    toolset = CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
+    toolset = toolset_path_for(task, track, config_id)
     if not toolset.exists():
         raise FileNotFoundError(f"找不到工具集配置：{toolset}")
     registry = ToolRegistry(toolset_path=toolset)
@@ -392,10 +448,12 @@ def agent_resolved_config(
         split=split or "all",
         seeds=[int(seed)] if seed is not None else [],
         sampling=sampling,
-        toolset_sha256=toolset_hash(
-            CONFIGS_DIR / "toolsets" / f"{task}_track{str(track).strip().upper()}.json"
+        toolset_sha256=toolset_hash(toolset_path_for(task, track, config_id)),
+        tools_sha256_by_role=tools_hash_by_role(
+            registry,
+            backend.roles,
+            strict=bool(topology.get("strict_tools", False)),
         ),
-        tools_sha256_by_role=tools_hash_by_role(registry, backend.roles),
         system_prompt_sha256=prompt_hash_by_role(backend.roles, long_term=long_term),
         max_llm_calls=max_llm_calls,
         tool_choice={
@@ -406,11 +464,17 @@ def agent_resolved_config(
     )
 
 
-def tools_hash_by_role(registry: ToolRegistry, roles: Sequence[str]) -> dict[str, str]:
-    """各角色**实际发给模型**的 tools 数组哈希（契约 ``tools_sha256_by_role`` 的口径）。"""
+def tools_hash_by_role(
+    registry: ToolRegistry, roles: Sequence[str], *, strict: bool = False
+) -> dict[str, str]:
+    """各角色**实际发给模型**的 tools 数组哈希（契约 ``tools_sha256_by_role`` 的口径）。
+
+    ``strict=True``（消融 ``ABL_STRICT_TOOLS``）时取 **strict 形态**的那份数组——
+    该臂实际发给模型的就是它，哈希必须与实际一致。
+    """
     out: dict[str, str] = {}
     for role in roles:
-        specs = registry.openai_specs(role=role)
+        specs = registry.openai_specs(role=role, strict=strict)
         out[role] = sha256_text(canonical_json(specs))
     return out
 
@@ -604,7 +668,7 @@ class MiniAgentBackend:
         self._registry = registry
         self._contract = contract
         self._long_term = long_term
-        self._toolset_id = f"{task}_track{str(track).strip().upper()}"
+        self._toolset_id = toolset_id_for(task, track, config_id)
         if self._config_id == "A1":
             if task != "task1":
                 raise ValueError("A1（单 Agent 一次解决三问）只适用于 task1")
@@ -642,6 +706,13 @@ class MiniAgentBackend:
         )
         self._enable_notes = bool(topology.get("enable_notes", True))
         self._require_tool_call = bool(topology.get("require_tool_call", False))
+        # ---- 阶段 3b：strict tools / LLM 路由 / LLM 校验 ----
+        #: 消融 ``ABL_STRICT_TOOLS``：tools 数组改用 strict 形态（走 beta base_url）。
+        self._strict_tools = bool(topology.get("strict_tools", False))
+        #: 消融 ``ABL_LLM_ROUTER`` / ``ABL_LLM_VERIFIER``：规划/校验角色改用 LLM。
+        self._use_llm_router = bool(topology.get("use_llm_router", False))
+        self._use_llm_verifier = bool(topology.get("use_llm_verifier", False))
+        self._role_models = ablation_role_models(config_id)
         if topology.get("max_llm_calls"):
             self._max_llm_calls = int(topology["max_llm_calls"])
             self._budget_kwargs["max_llm_calls"] = self._max_llm_calls
@@ -675,6 +746,32 @@ class MiniAgentBackend:
             return None
         return seed if contract_track_key(self._track) == "trackA" else None
 
+    def _role_llm(self, role: str, concurrency: int) -> Any:
+        """某个**角色**专用的 LLM 客户端（消融 ``ABL_LLM_ROUTER`` / ``ABL_LLM_VERIFIER``）。
+
+        角色 → 模型的映射见 :data:`miniagent.runners.ablations.ROLE_MODEL_OVERRIDES`
+        的实际取值（``ablation_role_models``）：只有 ``planner`` / ``verifier``
+        这两个角色会被换成小模型 ``deepseek-flash``，三个 solver 角色不变。
+        计数口径与主链路一致（同一个 :class:`_CountingLLM` 包装），
+        因此这些额外调用的 token / 成本也会进 ``summary.json``。
+        """
+        model = self._role_models.get(role)
+        if not model:
+            return None
+        if self._inner_llm is not None:
+            # 测试注入的假 LLM：直接复用（单测不区分模型）。
+            return self._inner_llm
+        backend = backend_from_tracks(self._track, model=model)
+        backend.concurrency = int(concurrency)
+        client = LLMClient(backend, budget=_client_budget(), seed=None)
+        return _CountingLLM(
+            client,
+            temperature=self._sampling["temperature"],
+            seed=None,
+            thinking=False,
+            reasoning_effort=THINKING_EFFORT_HIGH,
+        )
+
     async def run_item(self, item: dict[str, Any], *, seed: int | None, concurrency: int) -> ItemOutcome:
         from miniagent.types import Budget
 
@@ -688,6 +785,10 @@ class MiniAgentBackend:
         )
         if self._config_id == "A1":
             return await self._run_a1(item, counter)
+
+        # 阶段 3b：规划/校验角色的小模型客户端（各自计数，结束后并进 item 指标）。
+        router_llm = self._role_llm("planner", concurrency) if self._use_llm_router else None
+        verifier_llm = self._role_llm("verifier", concurrency) if self._use_llm_verifier else None
 
         supervisor = Supervisor(
             llm=counter,
@@ -704,6 +805,11 @@ class MiniAgentBackend:
             enable_notes=self._enable_notes,
             feed_tool_errors=self._feed_tool_errors,
             require_tool_call=self._require_tool_call,
+            strict_tools=self._strict_tools,
+            router_llm=router_llm,
+            verifier_llm=verifier_llm,
+            use_llm_router=self._use_llm_router,
+            use_llm_verifier=self._use_llm_verifier,
         )
         result = await supervisor.run_item(item)
         failures: list[dict[str, Any]] = [
@@ -715,19 +821,38 @@ class MiniAgentBackend:
         has_content = bool(record.get("choose_id")) or any(
             record.get("ans_qa_words", {}).values()
         ) or any(record.get("ans_qa_sents", {}).values()) or record.get("flag") is not None
+        # 角色小模型的额外调用并进 item 指标（否则 summary 会漏记这部分 token/成本）。
+        extra_calls = 0
+        extra_prompt = 0
+        extra_completion = 0
+        extra_cached = 0
+        extra_cost = 0.0
+        extra_latency = 0
+        extra_retries = 0
+        extra_truncated = 0
+        for client in (router_llm, verifier_llm):
+            if isinstance(client, _CountingLLM):
+                extra_calls += client.llm_calls
+                extra_prompt += client.prompt_tokens
+                extra_completion += client.completion_tokens
+                extra_cached += client.cached_tokens
+                extra_cost += client.cost_usd
+                extra_latency += client.latency_ms
+                extra_retries += client.retries
+                extra_truncated += client.truncated_calls
         return ItemOutcome(
             idx=int(item.get("idx") or 0),
             record=record,
             termination=str(result.termination or "ok"),
-            llm_calls=counter.llm_calls,
+            llm_calls=counter.llm_calls + extra_calls,
             tool_calls=sum(int(s.tool_calls or 0) for s in (result.sections or {}).values()),
-            prompt_tokens=counter.prompt_tokens,
-            completion_tokens=counter.completion_tokens,
-            cached_tokens=counter.cached_tokens,
-            cost_usd=counter.cost_usd,
-            latency_ms=counter.latency_ms,
-            retries=counter.retries,
-            truncated_calls=counter.truncated_calls,
+            prompt_tokens=counter.prompt_tokens + extra_prompt,
+            completion_tokens=counter.completion_tokens + extra_completion,
+            cached_tokens=counter.cached_tokens + extra_cached,
+            cost_usd=counter.cost_usd + extra_cost,
+            latency_ms=counter.latency_ms + extra_latency,
+            retries=counter.retries + extra_retries,
+            truncated_calls=counter.truncated_calls + extra_truncated,
             parse_ok=bool(result.termination == "ok" and has_content),
             finish_reason=counter.finish_reason,
             degraded=bool(result.degraded),
@@ -1082,7 +1207,7 @@ async def run_experiment(
 
     out_dir = Path(out)
     contract = load_contract()
-    registry = build_registry(task, track)
+    registry = build_registry(task, track, config_id)
     long_term = agent_long_term(config_id)
     backend = build_backend(
         config_id=config_id,
@@ -1212,6 +1337,7 @@ async def run_experiment(
         "config_id": config_id,
         "framework": framework,
         "backend": backend.name,
+        "toolset_id": str(backend.toolset_id),
         "track": str(track).upper(),
         "task": task,
         "eval_set": raw["eval_set"],
@@ -1236,10 +1362,14 @@ async def run_experiment(
         "degraded_items": sum(1 for m in metas if m["degraded"]),
         "errors": errors,
         "compliance": (
-            "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
-            if str(track).upper() == "A"
-            else "副轨：闭源 DeepSeek，不作为竞赛提交"
+            COMPLIANCE_NOTES.get(config_id)
+            or (
+                "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+                if str(track).upper() == "A"
+                else "副轨：闭源 DeepSeek，不作为竞赛提交"
+            )
         ),
+        "flagged_ablation": bool(config_id in COMPLIANCE_NOTES),
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

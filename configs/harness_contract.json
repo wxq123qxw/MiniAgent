@@ -61,6 +61,49 @@
     "task2_trackB": "abdf72bdba2bc953043f79cabff54f28772436f5d5039bd434622194aa1d370b"
   },
   "tools_sha256_note": "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希（权限过滤后每个角色一份），不是对 toolsets 配置文件求哈希；toolset_sha256 只标识配置版本，不用于公平性断言。",
+  "ablation_tools_sha256_by_role": {
+    "task1_trackB_abl_strict": {
+      "solver_words": "70eaa7bc1a47517f7f35a7f86da11d6bbe2579e84ee04e7b03a9085575e7ed8d",
+      "solver_sents": "70eaa7bc1a47517f7f35a7f86da11d6bbe2579e84ee04e7b03a9085575e7ed8d",
+      "solver_emotion": "dfc51173a79ad372a07e64614b1ae3a90473137c31f7d6af246e7ea8c5d65b27",
+      "solver_all": "69c00ee4bf4283b503dedf519278d223d4a3c97a85594733f042706e033047b7"
+    },
+    "task1_trackB_abl_retrieval": {
+      "solver_words": "8aa8ad36da3debb7ac006c8da6a26361a53d3eb59e76b661e6c4f65aa1db1ea7",
+      "solver_sents": "8aa8ad36da3debb7ac006c8da6a26361a53d3eb59e76b661e6c4f65aa1db1ea7",
+      "solver_emotion": "d6c96370599a563ca453aca2d20acc7aeefe0fe812a7a6a1b67864ca8e1c6076",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
+    },
+    "task1_trackB_abl_lexicon": {
+      "solver_words": "c3d7cd0b12557e6d4941896e26bb0375da2d7bf773d270f73c62bf1c09631d5c",
+      "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+      "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
+    },
+    "task1_trackB_abl_allusion": {
+      "solver_words": "1ba1ecb9b6af8626aef217b869b917b760b912f2084b6680341498994f3c046e",
+      "solver_sents": "1ba1ecb9b6af8626aef217b869b917b760b912f2084b6680341498994f3c046e",
+      "solver_emotion": "87074cf8da80c933a6d1cdca325b1174cc77946cbfd22c57c37e92053dcb52eb",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
+    },
+    "task1_trackB_abl_memory": {
+      "solver_words": "9ca5101038518e9bcbd50205609663bb84acefec9c7ceaf3392f7a96f6d01128",
+      "solver_sents": "9ca5101038518e9bcbd50205609663bb84acefec9c7ceaf3392f7a96f6d01128",
+      "solver_emotion": "4ec94683927619f44eeb2328940f4ecac060cd7e555f1d50ddc288258059e04f",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
+    }
+  },
+  "ablation_toolset_sha256": {
+    "task1_trackB_abl_strict": "ffe0acdd877664abdc3027776d226dc85fdfcd9a43a0647f26ac7541efa7b2de",
+    "task1_trackB_abl_retrieval": "7699c4d6011165a01d842416123218d6d1efe12e72867ea203e2c7b357dc0492",
+    "task1_trackB_abl_lexicon": "b27b227f4d5b25d8a733d75d6636e05b14007f6fe18fe18ed360257f08b0a8c0",
+    "task1_trackB_abl_allusion": "555b63e47a7c5ce0d415d8c8a297138756a5388a3be066ce25e3dfad53572c5a",
+    "task1_trackB_abl_memory": "54838c1a1d3949a8b686fa488d4cbd9add06c10a14a9ef1e6db1240562d5e1d1"
+  },
+  "ablation_system_prompt_sha256": {
+    "planner": "c0b481538fd5baffdd08e5c4fb486488a862f06269131f4b089fb50c0b38af90",
+    "verifier": "7ebb86a380a9f031561128676c057342428b502cc7fff5eb5e73a82d91ee3aa4"
+  },
   "tool_choice": {
     "default": "auto",
     "final_step": {"type": "function", "function": {"name": "submit_answer"}},

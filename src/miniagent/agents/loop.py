@@ -468,6 +468,12 @@ class AgentLoop:
     #: 不带错误类型与错误详情。``submit_answer`` 的**校验回灌**是另一条通道
     #: （段内校验 / Verifier），**不受**本开关影响。
     feed_tool_errors: bool = True
+    #: 消融 ``ABL_STRICT_TOOLS``：tools 数组改用 **strict schema 形态**
+    #: （``configs/schemas/submit_answer_taskN.strict.json``），并让客户端走
+    #: DeepSeek 的 beta base_url（``tracks.yaml`` 的 ``strict_base_url``）。
+    #:
+    #: **只影响本臂**：默认 False ⇒ tools 数组与既有 run 逐字节相同。
+    strict_tools: bool = False
 
     def __init__(
         self,
@@ -579,6 +585,9 @@ class AgentLoop:
                         tools=tool_specs,
                         tool_choice=tool_choice,
                         max_tokens=self.max_tokens,
+                        # 消融 ``ABL_STRICT_TOOLS``：让客户端把 tools 换成 strict 形态
+                        # 并走 beta base_url。默认不传（既有 run 的请求体逐字节不变）。
+                        **({"strict_tools": True} if getattr(self, "strict_tools", False) else {}),
                     )
                 except asyncio.CancelledError:
                     self._trace.end_span(llm_span, status="cancelled")
@@ -726,8 +735,12 @@ class AgentLoop:
         return list(built)
 
     def _tool_specs(self) -> list[dict[str, Any]]:
-        """发给模型的 tools 数组（按角色过滤；**整轮只算一次**，保证字节稳定）。"""
-        specs = list(self._tools.openai_specs(role=self._role.name))
+        """发给模型的 tools 数组（按角色过滤；**整轮只算一次**，保证字节稳定）。
+
+        消融 ``ABL_STRICT_TOOLS``：改用 strict 形态（``openai_specs(strict=True)``）。
+        """
+        strict = bool(getattr(self, "strict_tools", False))
+        specs = list(self._tools.openai_specs(role=self._role.name, strict=strict))
         allowed = set(self._role.allowed_tools)
         if allowed:
             specs = [spec for spec in specs if _spec_name(spec) in allowed]

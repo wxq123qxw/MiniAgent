@@ -24,7 +24,11 @@ from miniagent.agents.loop import TOOL_ERROR_SUPPRESSED, AgentLoop
 from miniagent.agents.roles import TaskSpec, load_role_spec
 from miniagent.agents.supervisor import Supervisor
 from miniagent.memory import ContextManager, Memory
-from miniagent.runners.ablations import EXTRA_ABLATION_IDS, ablation_overrides
+from miniagent.runners.ablations import (
+    EXTRA_ABLATION_IDS,
+    TRACK_ONLY_OVERRIDES,
+    ablation_overrides,
+)
 from miniagent.runners.resolved_config import REQUIRED_KEYS, build_resolved_config
 from miniagent.runners.run_agent import (
     CONFIGS_DIR,
@@ -156,12 +160,17 @@ def _backend(config_id: str, *, track: str = "B", llm: Any | None = None) -> Min
 
 # ------------------------------------------------------------------ 登记与拓扑
 def test_new_arms_are_registered_and_follow_base_a2() -> None:
-    """9 个新臂都在 CLI 里；framework / track 跟随 base（A2 → miniagent / A,B）。"""
+    """新臂都在 CLI 里；framework 跟随 base（A2 → miniagent）；轨按各臂自己的限制。
+
+    阶段 3a 的 9 个参数/开关型臂两轨都能跑；阶段 3b 的 7 个「需要新能力」的臂
+    （strict tools / LLM router / LLM verifier / 检索 / 词表 / 典故 / 向量记忆）
+    **只在副轨 B** 跑（主轨不支持 strict、禁止检索与向量库、无 deepseek-flash）。
+    """
     for cid in EXTRA_ABLATION_IDS:
         assert cid in CLI_CONFIG_IDS, cid
         assert cid not in CONFIG_IDS, "CONFIG_IDS 仍是矩阵真源，不许改动"
         assert matrix_framework(cid) == "miniagent", cid
-        assert matrix_tracks(cid) == ["A", "B"], cid
+        assert matrix_tracks(cid) == TRACK_ONLY_OVERRIDES.get(cid, ["A", "B"]), cid
 
 
 def test_new_arms_keep_a2_topology() -> None:
@@ -180,7 +189,7 @@ def test_new_arms_keep_a2_topology() -> None:
 class _BoomRegistry:
     """假注册表：``boom`` 工具执行时抛异常（触发 ``[TOOL_ERROR:*]`` 回灌）。"""
 
-    def openai_specs(self, role: str) -> list[dict[str, Any]]:
+    def openai_specs(self, *, role: str | None = None, strict: bool = False) -> list[dict[str, Any]]:
         return [
             {
                 "type": "function",

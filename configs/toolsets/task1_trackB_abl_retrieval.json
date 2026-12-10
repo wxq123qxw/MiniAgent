@@ -1,0 +1,181 @@
+{
+  "toolset_id": "task1_trackB_abl_retrieval",
+  "version": "1.0",
+  "track": "B",
+  "task": "task1",
+  "framework_agnostic": true,
+  "plan_source": "方案 §9.2 消融 ABL_RETRIEVAL_ON",
+  "compliance": {
+    "official_submission_eligible": false,
+    "uses_closed_source_model": true,
+    "uses_query_time_retrieval": false,
+    "uses_vector_db": false,
+    "notes": "副轨 flagged 消融：**违反官方禁止 RAG（查询时语料检索），不作为竞赛提交**；语料只含诗题/作者/正文，不含任何金标。"
+  },
+  "tool_catalog": {
+    "poem_structure": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "content: str",
+      "returns": "{clauses:[{text,chars}], sentences:[...], line_lengths:[...], rhyme_chars:[...], has_parallel_pairs:bool}",
+      "note": "与主轨同一实现，纯规则。"
+    },
+    "notes_write": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "params": "section: enum(plan|draft|issues), content: str",
+      "returns": "{ok, section, chars}",
+      "note": "草稿本。"
+    },
+    "selfcheck": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "kind: enum(word|sent|emotion), question: str, answer: str",
+      "returns": "{ok, issues:[...], hints:[...]}",
+      "note": "与主轨同一实现。"
+    },
+    "emotion_check": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "options: dict[str,str], answer_letter: str",
+      "returns": "{ok, issues}",
+      "note": "与主轨同一实现。"
+    },
+    "submit_answer": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "terminal": true,
+      "params": "task1: {idx:int, ans_qa_words:dict[str,str], ans_qa_sents:dict[str,str], choose_id:str}",
+      "returns": "{accepted:bool, violations:[...]}",
+      "note": "与主轨同一实现；默认 LLM-facing dict 形态（strict 形态只在 ABL_STRICT_TOOLS 启用）。"
+    },
+    "validate_task1_output": {
+      "permission": "verifier",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "item_json: str, record_json: str",
+      "returns": "{ok, violations:[...], coverage:{...}}",
+      "note": "仅 verifier 可见。"
+    },
+    "write_submission": {
+      "permission": "finalizer",
+      "side_effects": "write",
+      "idempotent": false,
+      "timeout_s": 30.0,
+      "params": "path: str, payload: str",
+      "returns": "{ok, path, bytes}",
+      "note": "路径必须在沙箱内。"
+    },
+    "corpus_search": {
+      "permission": "solver",
+      "side_effects": "read",
+      "idempotent": true,
+      "timeout_s": 20.0,
+      "params": "query: str, top_k: int=3",
+      "returns": "[{title, author, snippet, score, source}]",
+      "note": "**仅 ABL_RETRIEVAL_ON 可用**；语料 = train_task1 + test_task1 的诗题/作者/正文（**不含任何金标字段**）。该臂**违反官方禁止 RAG**，必须标注不作为竞赛提交。"
+    }
+  },
+  "roles": {
+    "planner": {
+      "role_kind": "deterministic_router",
+      "llm_role": false,
+      "tools": [],
+      "reason": "与主轨同构；ABL_LLM_ROUTER 才换成 LLM 路由。"
+    },
+    "solver_words": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": [
+        "poem_structure",
+        "notes_write",
+        "selfcheck",
+        "submit_answer",
+        "corpus_search"
+      ],
+      "note": "与 base 同构 + corpus_search（ABL_RETRIEVAL_ON 专属）。"
+    },
+    "solver_sents": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": [
+        "poem_structure",
+        "notes_write",
+        "selfcheck",
+        "submit_answer",
+        "corpus_search"
+      ],
+      "note": "与 base 同构 + corpus_search（ABL_RETRIEVAL_ON 专属）。"
+    },
+    "solver_emotion": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": [
+        "poem_structure",
+        "emotion_check",
+        "submit_answer",
+        "corpus_search"
+      ],
+      "note": "与 base 同构 + corpus_search（ABL_RETRIEVAL_ON 专属）。"
+    },
+    "solver_all": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": [
+        "poem_structure",
+        "notes_write",
+        "selfcheck",
+        "emotion_check",
+        "submit_answer"
+      ],
+      "note": "与主轨同构（A1：单 Agent ReAct，全工具集，一次 agent 解决三问）。矩阵对 A1 的定义就是「全工具集」，因此这里有 5 个工具，偏离 §4.2 的「每角色 ≤4」；三个分段 solver 仍保持 ≤4。本角色一次提交整条记录（segments 里没有专属段 → 三段全部强校验）。"
+    },
+    "assembler": {
+      "role_kind": "pure_code",
+      "llm_role": false,
+      "tools": [],
+      "reason": "纯代码合并。"
+    },
+    "verifier": {
+      "role_kind": "verifier",
+      "llm_role": false,
+      "tools": [
+        "validate_task1_output"
+      ],
+      "note": "与主轨同构；ABL_LLM_VERIFIER 才追加 LLM 自检。"
+    },
+    "finalizer": {
+      "role_kind": "harness",
+      "llm_role": false,
+      "tools": [
+        "write_submission"
+      ],
+      "note": "由 runner 执行。"
+    }
+  },
+  "variants": {},
+  "excluded_tools": {
+    "allusion_hints": "task2 专用；本臂不提供。"
+  },
+  "notes": [
+    "本文件是 ABL_RETRIEVAL_ON 的专属 toolset；既有 task1_trackB.json 未改动。",
+    "副轨与主轨角色→工具映射同构；差异只来自模型/采样/thinking 配置。",
+    "A1 用的 solver_all 角色与主轨同构（5 个工具，偏离「每角色 ≤4」，理由同主轨）。",
+    "默认角色清单零检索工具；kb_search / experience_search 只出现在 flagged 变体里。",
+    "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希。"
+  ],
+  "parent_toolset": "task1_trackB",
+  "note": "ABL_RETRIEVAL_ON 的**专属** toolset：角色→工具映射与 task1_trackB 同构，只多出该臂自己的那个工具。既有 task1_trackB.json 一个字节都没改（改了已跑的 B 轨 run 的 config_sha256 就不可复现了）。",
+  "variants_note": "本臂的差异直接体现在 roles.*.tools 里（不再用 variants 开关），避免与 base toolset 的默认关闭变体混用。"
+}

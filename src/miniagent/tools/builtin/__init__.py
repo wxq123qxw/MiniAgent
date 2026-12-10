@@ -35,9 +35,12 @@ from miniagent.tools.registry import ToolRegistry
 
 from .allusion_hints import allusion_hints
 from .budget_probe import budget_probe
+from .corpus_search import corpus_search
 from .emotion_check import emotion_check
 from .kb_search import experience_search, kb_search
 from .lexicon_lookup import lexicon_lookup
+from .lexicon_public import lexicon_public
+from .memory_search import memory_search
 from .notes import notes_read, notes_write
 from .poem_structure import poem_structure
 from .selfcheck import selfcheck
@@ -74,6 +77,9 @@ ALL_TOOL_NAMES: tuple[str, ...] = (
     "lexicon_lookup",
     "kb_search",
     "experience_search",
+    "corpus_search",
+    "lexicon_public",
+    "memory_search",
 )
 
 #: 每个 task 需要的终端工具实现与参数模型。
@@ -266,5 +272,48 @@ def register_builtin_tools(
             permission="solver",
             example={"query": "choose_id 非法", "top_k": 3},
         )(experience_search)
+
+    # ---- 阶段 3b 的新臂专用工具（**只在对应臂的专属 toolset 里可见**）----
+    if want("corpus_search"):
+        registry.tool(
+            name="corpus_search",
+            desc=(
+                "在公开诗歌语料里做 BM25 检索（语料只含诗题/作者/正文，不含任何答案）。"
+                "flagged 消融：违反官方禁止 RAG，不作为竞赛提交。"
+            ),
+            timeout=20.0,
+            idempotent=True,
+            side_effects="read",
+            permission="solver",
+            example={"query": "重阳 思乡", "top_k": 3},
+        )(corpus_search)
+
+    if want("lexicon_public"):
+        registry.tool(
+            name="lexicon_public",
+            desc=(
+                "查通用公开文言词表（常用字词的通用释义）。词表是人工整理的通用词表，"
+                "不含训练集/评测集派生内容，不含情感标签池。"
+            ),
+            timeout=10.0,
+            idempotent=True,
+            side_effects="read",
+            permission="solver",
+            example={"word": "之"},
+        )(lexicon_public)
+
+    if want("memory_search"):
+        registry.tool(
+            name="memory_search",
+            desc=(
+                "在经验记忆库里做近邻检索（记忆内容是流程/格式规则，不含诗歌内容知识）。"
+                "flagged 消融：副轨专属；向量为 hashing 近似，非语义向量。"
+            ),
+            timeout=20.0,
+            idempotent=True,
+            side_effects="read",
+            permission="solver",
+            example={"query": "输出格式 长度带", "top_k": 3},
+        )(memory_search)
 
     return registry

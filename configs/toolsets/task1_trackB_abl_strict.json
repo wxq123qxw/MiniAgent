@@ -1,0 +1,125 @@
+{
+  "toolset_id": "task1_trackB_abl_strict",
+  "version": "1.0",
+  "track": "B",
+  "task": "task1",
+  "framework_agnostic": true,
+  "plan_source": "方案 §9.2 消融 ABL_STRICT_TOOLS",
+  "parent_toolset": "task1_trackB",
+  "note": "与 task1_trackB 的**角色→工具映射完全同构**（本臂只改 schema 形态，不改工具集）；独立成文件是为了不改动既有 toolset（既有 B 轨 run 的 config_sha256 必须可复现）。",
+  "compliance": {
+    "official_submission_eligible": false,
+    "uses_closed_source_model": true,
+    "uses_query_time_retrieval": false,
+    "uses_vector_db": false,
+    "notes": "副轨：闭源 DeepSeek，不作为竞赛提交。本臂的 tools 数组改用 strict schema 形态（configs/schemas/submit_answer_task1.strict.json），走 tracks.yaml 的 strict_base_url（https://api.deepseek.com/beta）。"
+  },
+  "tool_catalog": {
+    "poem_structure": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "content: str",
+      "returns": "{clauses:[{text,chars}], sentences:[...], line_lengths:[...], rhyme_chars:[...], has_parallel_pairs:bool}",
+      "note": "与 base 同构；strict 形态下参数由 to_strict_schema 自动生成。"
+    },
+    "notes_write": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "params": "section: enum(plan|draft|issues), content: str",
+      "returns": "{ok, section, chars}",
+      "note": "草稿本。"
+    },
+    "notes_read": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "section: str",
+      "returns": "{section, content}",
+      "note": "默认未启用。"
+    },
+    "selfcheck": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "kind: enum(word|sent|emotion), question: str, answer: str",
+      "returns": "{ok, issues:[...], hints:[...]}",
+      "note": "与 base 同构。"
+    },
+    "emotion_check": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "options: dict[str,str], answer_letter: str",
+      "returns": "{ok, issues}",
+      "note": "与 base 同构。"
+    },
+    "submit_answer": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": false,
+      "timeout_s": 10.0,
+      "terminal": true,
+      "params": "task1: {idx:int, ans_qa_words:[{key,value}], ans_qa_sents:[{key,value}], choose_id:str}",
+      "returns": "{accepted:bool, violations:[...]}",
+      "note": "**strict 形态**：schema 来自 configs/schemas/submit_answer_task1.strict.json（逐字节原样使用）。"
+    },
+    "validate_task1_output": {
+      "permission": "verifier",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "item_json: str, record_json: str",
+      "returns": "{ok, violations:[...], coverage:{...}}",
+      "note": "仅 verifier 可见。"
+    },
+    "budget_probe": {
+      "permission": "solver",
+      "side_effects": "none",
+      "idempotent": true,
+      "timeout_s": 10.0,
+      "params": "无",
+      "returns": "{llm_calls_left, tool_calls_left, tokens_left, cost_left, elapsed_s}",
+      "note": "默认未启用。"
+    },
+    "write_submission": {
+      "permission": "finalizer",
+      "side_effects": "write",
+      "idempotent": false,
+      "timeout_s": 30.0,
+      "params": "path: str, payload: str",
+      "returns": "{ok, path, bytes}",
+      "note": "路径必须在沙箱内。"
+    }
+  },
+  "roles": {
+    "planner": {"role_kind": "deterministic_router", "llm_role": false, "tools": [], "reason": "与 base 同构。"},
+    "solver_words": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与 base 同构。"},
+    "solver_sents": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与 base 同构。"},
+    "solver_emotion": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "emotion_check", "submit_answer"], "note": "与 base 同构。"},
+    "solver_all": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "notes_write", "selfcheck", "emotion_check", "submit_answer"],
+      "note": "与 base 同构（A1 用的整条记录角色；本臂只跑 A2 拓扑，但工具集保持一致以便对照）。"
+    },
+    "assembler": {"role_kind": "pure_code", "llm_role": false, "tools": [], "reason": "纯代码合并。"},
+    "verifier": {"role_kind": "verifier", "llm_role": false, "tools": ["validate_task1_output"], "note": "与 base 同构。"},
+    "finalizer": {"role_kind": "harness", "llm_role": false, "tools": ["write_submission"], "note": "由 runner 执行。"}
+  },
+  "variants": {},
+  "excluded_tools": {
+    "allusion_hints": "task2 专用；task1 不提供。"
+  },
+  "notes": [
+    "本文件是 ABL_STRICT_TOOLS 的**专属** toolset：角色→工具映射与 task1_trackB 逐项相同。",
+    "差异只发生在「发给模型的 schema 形态」：strict=True 时 tools 数组用 strict 版（并走 beta base_url）。",
+    "既有 task1_trackB.json 一个字节都没改 —— 已跑的 B 轨 run 的 config_sha256 必须可复现。"
+  ]
+}
