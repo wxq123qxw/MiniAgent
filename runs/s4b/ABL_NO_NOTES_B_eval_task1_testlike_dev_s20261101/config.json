@@ -1,0 +1,50 @@
+{
+  "config_id": "ABL_NO_NOTES",
+  "track": "B",
+  "framework": "miniagent",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "seeds": [
+    20261101
+  ],
+  "toolset_sha256": "0f976b14d897e28121fc5ef652719505e0591e479efe1e37f9db68028dd6226d",
+  "tools_sha256_by_role": {
+    "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+    "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
+    "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+  },
+  "system_prompt_sha256": {
+    "solver_words": "b7da4f8dde584d035724312e22e0d90b4a4c4e31e87fbd8215ed6291b539f4a5",
+    "solver_sents": "0efbc975165d33d1abf099ef512e01cea642393451b528b1815e66ca613c9e44",
+    "solver_emotion": "4493d65f9f35d336d0f4b92aeec3504d285fc5c62e9e618967b5245ef143b2c9"
+  },
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "seed": null,
+    "thinking": "disabled"
+  },
+  "max_llm_calls": 12,
+  "tool_choice": {
+    "default": "auto",
+    "final_step": {
+      "type": "function",
+      "function": {
+        "name": "submit_answer"
+      }
+    }
+  },
+  "extra": {
+    "runner": "run_agent",
+    "toolset_id": "task1_trackB",
+    "long_term_rules": false,
+    "prefix_cache_protocol": "seed_derived_order+drift_control",
+    "ablation": {
+      "enable_notes": false
+    }
+  },
+  "config_sha256": "40b90ad6d3b16d05cc6c2207fab094954cc5c4633a27e5eb4fed59b806a478d5",
+  "n_items": 45,
+  "limit": 0
+}

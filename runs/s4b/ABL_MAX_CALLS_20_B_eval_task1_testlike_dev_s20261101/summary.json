@@ -1,0 +1,36 @@
+{
+  "run_id": "ABL_MAX_CALLS_20_B_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "0752e6a455cc11dd0fa37b98f111c1f7ada15431c6ee71cf380c8cefe3ac0734",
+  "config_id": "ABL_MAX_CALLS_20",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 22.06,
+  "llm_calls_total": 203,
+  "llm_calls_mean": 4.511,
+  "tool_calls_total": 229,
+  "prompt_tokens": 394645,
+  "completion_tokens": 25895,
+  "cached_tokens": 377472,
+  "cost_usd": 0.141821,
+  "latency_ms_p50": 9749.0,
+  "latency_ms_p95": 15905.0,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 45
+  },
+  "degraded_items": 0,
+  "errors": [],
+  "compliance": "副轨：闭源 DeepSeek，不作为竞赛提交"
+}
