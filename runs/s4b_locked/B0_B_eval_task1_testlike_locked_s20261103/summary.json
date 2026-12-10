@@ -1,0 +1,30 @@
+{
+  "run_id": "B0_B_eval_task1_testlike_locked_s20261103",
+  "config_sha256": "f0ba9ff5b45791837f329106f542c99c1065ae714178caa6ad765f3d23e5c277",
+  "config_id": "B0",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "locked",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 104,
+  "wall_seconds": 9.81,
+  "llm_calls_total": 104,
+  "llm_calls_mean": 1.0,
+  "prompt_tokens": 62660,
+  "completion_tokens": 16381,
+  "cached_tokens": 55552,
+  "cost_usd": 0.076696,
+  "latency_ms_p50": 2538.0,
+  "latency_ms_p95": 3200.6,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 104
+  },
+  "compliance": "副轨：闭源 DeepSeek，不作为竞赛提交"
+}

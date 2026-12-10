@@ -1,0 +1,4 @@
+comparison,eval_set,split,track,unit,n_items,a_mean,b_mean,abs_diff,ci95_diff,significant,verdict
+A2 vs B0,eval_task1_testlike,locked,B,poem,104,0.554536,0.555664,-0.001127,"[-0.023032, 0.02314]",False,未观察到显著差异
+A2 vs B0N,eval_task1_testlike,locked,B,poem,104,0.554536,0.556232,-0.001695,"[-0.023509, 0.02258]",False,未观察到显著差异
+A2 vs LG2,eval_task1_testlike,locked,B,poem,104,0.554536,0.54705,0.007486,"[-0.015045, 0.02976]",False,未观察到显著差异
