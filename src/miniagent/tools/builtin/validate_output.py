@@ -29,7 +29,6 @@ import importlib
 import json
 import re
 import sys
-import tempfile
 from pathlib import Path
 from types import ModuleType
 from typing import Any, Iterator

@@ -40,7 +40,6 @@ from miniagent.agents.loop import SUBMIT_TOOL_CHOICE
 from miniagent.agents.supervisor import section_item
 from miniagent.segments import ROLE_SECTIONS
 from miniagent.tools.builtin import register_builtin_tools
-from miniagent.tools.context import ToolContext
 from miniagent.tools.registry import ToolRegistry
 from miniagent.types import Budget
 

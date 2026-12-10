@@ -23,7 +23,7 @@ import json
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 #: 评测集 JSON 的 ``version`` 字段。
 EVAL_FORMAT_VERSION = "1.0"
@@ -106,16 +106,6 @@ def write_json_with_sidecar(path: Path, obj: Any, force: bool = False) -> Path:
 
 def read_json(path: Path) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def verify_sidecar(path: Path) -> bool:
-    """校验 ``.sha256`` 旁车与文件内容一致。"""
-    path = Path(path)
-    sidecar = path.with_suffix(path.suffix + ".sha256")
-    if not sidecar.exists():
-        return False
-    obj = json.loads(path.read_text(encoding="utf-8"))
-    return sidecar.read_text(encoding="utf-8").strip() == canonical_sha256(obj)
 
 
 # ---------------------------------------------------------------- record
@@ -360,8 +350,3 @@ def quantile_bucket(values: Sequence[float], q: int, buckets: int = 4) -> list[i
 def counter_to_dict(counter: Mapping[Any, int]) -> dict[str, int]:
     """Counter → 字符串键字典（键按字符串排序，保证输出稳定）。"""
     return {str(k): int(v) for k, v in sorted(counter.items(), key=lambda kv: str(kv[0]))}
-
-
-def iter_records(payload: Mapping[str, Any]) -> Iterable[dict[str, Any]]:
-    """迭代一个评测集 payload 的记录。"""
-    return iter(payload.get("records") or [])

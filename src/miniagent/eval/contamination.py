@@ -38,10 +38,6 @@ EXPECTED_CONTAMINATED: dict[str, tuple[int, ...]] = {
 }
 
 
-def _eval_files() -> list[Path]:
-    return sorted(p for p in EVAL_DIR.glob("*.json") if p.name not in {"MANIFEST.json", "FROZEN_CONFIGS.schema.json"})
-
-
 def _fewshot_blob() -> str:
     if not FEWSHOT_PATH.exists():
         return ""

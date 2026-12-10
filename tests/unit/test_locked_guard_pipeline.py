@@ -23,7 +23,7 @@ import pytest
 
 from miniagent.eval import gold
 from miniagent.runners._evalset import load_eval_set_meta
-from miniagent.runners.resolved_config import build_resolved_config, canonical_json, sha256_text
+from miniagent.runners.resolved_config import canonical_json, sha256_text
 from miniagent.runners.run_agent import (
     agent_long_term,
     agent_resolved_config,

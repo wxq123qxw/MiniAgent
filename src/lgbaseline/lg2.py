@@ -214,17 +214,6 @@ def _prepare_turn(turn: Sequence[BaseMessage]) -> list[BaseMessage]:
     return prepared
 
 
-def _kept_history(history: Sequence[BaseMessage]) -> list[BaseMessage]:
-    """按 ContextManager 的裁剪规则挑出「保留在上下文里的那几轮」的**原始**消息。
-
-    与 :func:`build_role_context` 的裁剪口径一致，但返回**未被截断**的原对象
-    （MiniAgent 的 ``Memory.record`` 存的是原始消息，截断只发生在发送时）。
-    """
-    turns = _group_turns(list(history))
-    keep = turns[-DEFAULT_MAX_TURNS:] if DEFAULT_MAX_TURNS > 0 else []
-    return [message for turn in keep for message in turn]
-
-
 def build_role_context(
     *,
     system: str,

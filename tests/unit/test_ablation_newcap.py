@@ -26,7 +26,6 @@ from typing import Any
 import pytest
 
 from miniagent.agents.loop import AgentLoop
-from miniagent.agents.roles import load_role_prompt
 from miniagent.runners.ablations import (
     NEW_CAPABILITY_ABLATION_IDS,
     TOOLSET_OVERRIDES,

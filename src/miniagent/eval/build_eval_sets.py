@@ -96,12 +96,6 @@ def load_p1() -> tuple[Any, Any]:
     return common, build_dev_sets
 
 
-def p1_module_globals() -> dict[str, Any]:
-    """P1 的 ``build_dev_sets`` 模块全局（用于临时替换 ``load_short_labels``）。"""
-    _, bds = load_p1()
-    return bds.__dict__
-
-
 class _ShortPoolOverride:
     """临时把 P1 ``build_dev_sets.load_short_labels`` 换成受限短标签池。
 

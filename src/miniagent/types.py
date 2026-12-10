@@ -13,18 +13,9 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from enum import Enum
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
-
-
-# ------------------------------------------------------------------ 基础枚举
-class Role(str, Enum):
-    system = "system"
-    user = "user"
-    assistant = "assistant"
-    tool = "tool"
 
 
 #: 工具错误分类（方案 §7.4）。`NONE` 表示成功。

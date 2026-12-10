@@ -19,9 +19,7 @@ strict 形态下「问句→释义」映射是 ``[{key,value}]`` 数组，由两
 from __future__ import annotations
 
 import json
-import re
-from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 

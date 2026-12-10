@@ -42,9 +42,7 @@ import asyncio
 import contextlib
 import importlib
 import json
-import re
 import sys
-import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 __all__ = [
     "UNSUPPORTED_STRICT_KEYWORDS",

@@ -11,11 +11,10 @@
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from langchain_core.messages import AIMessage, ToolMessage
-from langchain_core.outputs import ChatGeneration, ChatResult
+from langchain_core.outputs import ChatGeneration
 
 from lgbaseline.observability import LGTraceCallbackHandler
 from miniagent.trace import TraceWriter, read_spans

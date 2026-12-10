@@ -157,11 +157,6 @@ def utc_now() -> str:
     return _utc_now()
 
 
-def canonical_json_str(obj: Any) -> str:
-    """规范化 JSON 字符串（``sort_keys`` + 紧凑分隔符 + 不转义中文）。"""
-    return canonical_json(obj)
-
-
 # ------------------------------------------------------------------ 计划
 def protected(eval_set: str, split: str | None) -> bool:
     """该 (eval_set, split) 是否**受保护**（locked 口径，与 gold 守卫一致）。"""
