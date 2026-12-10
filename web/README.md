@@ -5,8 +5,10 @@ FastAPI 后端 + React 18 / TS / Vite / Tailwind v3 前端。
 
 ## 启动（单行）
 
+> 以下命令均在**仓库根目录**执行（PowerShell 5.1）。
+
 ```powershell
-E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m uvicorn trace_app:app --app-dir E:\B\P2_MiniAgent\web\backend --host 127.0.0.1 --port 8765
+.\.venv\Scripts\python.exe -m uvicorn trace_app:app --app-dir web\backend --host 127.0.0.1 --port 8765
 ```
 
 然后浏览器打开 <http://127.0.0.1:8765/>（后端直接托管 `web/dist`）。
@@ -14,25 +16,25 @@ E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m uvicorn trace_app:app --app-dir E:
 前端首次构建（`web/dist` 被 `.gitignore` 忽略，不入库）：
 
 ```powershell
-npm --prefix E:\B\P2_MiniAgent\web install; npm --prefix E:\B\P2_MiniAgent\web run build
+npm --prefix web install; npm --prefix web run build
 ```
 
 开发模式（vite 5173，`/api` 代理到 8765）：
 
 ```powershell
-npm --prefix E:\B\P2_MiniAgent\web run dev
+npm --prefix web run dev
 ```
 
 自检（真实 HTTP 打后端，退出码非 0 = 有 FAIL）：
 
 ```powershell
-E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\web\selfcheck.py http://127.0.0.1:8765
+.\.venv\Scripts\python.exe web\selfcheck.py http://127.0.0.1:8765
 ```
 
 面板测试：
 
 ```powershell
-$env:PYTHONPATH='E:\B\P2_MiniAgent\src'; E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m pytest E:\B\P2_MiniAgent\tests\unit\test_panel_api.py -q
+$env:PYTHONPATH='src'; .\.venv\Scripts\python.exe -m pytest tests\unit\test_panel_api.py -q
 ```
 
 ## 三个视图的数据来源（如实标注）
@@ -54,7 +56,7 @@ $env:PYTHONPATH='E:\B\P2_MiniAgent\src'; E:\B\P2_MiniAgent\.venv\Scripts\python.
 ## 实跑证据（headless，审计 P1-1）
 
 ```powershell
-node E:\B\P2_MiniAgent\web\shots.mjs
+node web\shots.mjs
 ```
 
 脚本自己起后端 → 用 playwright-core + 本机 Edge（headless，不下载浏览器二进制）→ 在 **1440×900** 与 **375×812**

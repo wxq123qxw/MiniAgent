@@ -2,8 +2,8 @@
 // 启动后端 → 打开页面 → 在 1440×900 与 375×812 两个视口截图（run 列表首屏 + 执行树 / 甘特 / 成本瀑布）
 // → 捕获 console error/warning 与 pageerror → 写 web/screenshots/console.json。
 //
-// 用法（单行）：
-//   node E:\B\P2_MiniAgent\web\shots.mjs
+// 用法（单行，在仓库根目录执行）：
+//   node web\shots.mjs
 //
 // 浏览器：用 playwright-core + 本机已装的 Edge/Chrome（不下载浏览器二进制）。
 // 退出码：0 = 两个视口都跑完且没有 error / pageerror；非 0 = 有错误或浏览器不可用。

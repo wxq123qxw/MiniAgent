@@ -1,7 +1,7 @@
 """run_matrix 的输出路径处理回归（S4 实跑踩坑）。
 
 背景：首次正式跑矩阵时 `--out runs/s4`（相对路径）会让 manifest 写入抛
-`ValueError: 'runs\\s4\\...' is not in the subpath of 'E:\\B\\P2_MiniAgent'`，
+`ValueError: 'runs\\s4\\...' is not in the subpath of '<仓库根目录>'`，
 整轮在第 1 条跑完后崩掉。现在 `out_root` 先解析成绝对路径，且 run_dir 用
 `_manifest_run_dir` 兜底（根内写 POSIX 相对路径，根外写绝对路径）。
 """

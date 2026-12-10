@@ -165,32 +165,32 @@ printf '[reproduce][DONE] 产物：runs/repro/ 与 results/repro/s4_repro_*.{csv
 # Windows / PowerShell 5.1 的等价做法（用户实际环境是 Windows；bash 脚本需要 Git Bash）
 #
 #   1) 用 Git Bash 跑本脚本（推荐）：
-#        cd E:\B\P2_MiniAgent
+#        cd <仓库根目录>
 #        bash scripts/reproduce.sh
 #
 #   2) 不装 Git Bash 时，用 PowerShell 5.1 逐条执行等价命令（每条一行，直接粘贴）：
-#        cd E:\B\P2_MiniAgent
-#        $env:PYTHONPATH="E:\B\P2_MiniAgent\src"
+#        cd <仓库根目录>
+#        $env:PYTHONPATH="src"
 #        $env:PYTHONDONTWRITEBYTECODE="1"
 #        $env:HF_HUB_OFFLINE="1"
 #        $env:TRANSFORMERS_OFFLINE="1"
 #        $env:HF_ENDPOINT="https://hf-mirror.com"
 #        $env:P2_VLLM_BASE_URL="http://127.0.0.1:8000/v1"
 #        $env:P2_VLLM_MODEL="<服务端模型名>"
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\scripts\verify_vendor.py
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\scripts\freeze_contract.py --check
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\scripts\freeze_configs.py --check
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B0 --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/B0_A_eval_task1_p1dev_all_s20261101
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B0 --eval-set eval_task1_p1dev --seed 20261102 --concurrency 16 --out runs/repro/B0_A_eval_task1_p1dev_all_s20261102
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B1 --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/B1_A_eval_task1_p1dev_all_s20261101
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m miniagent.runners.run_agent --config A2 --track A --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/A2_A_eval_task1_p1dev_all_s20261101
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -m miniagent.runners.run_agent --config A1 --track A --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/A1_A_eval_task1_p1dev_all_s20261101
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe -c "import json,pathlib; root=pathlib.Path.cwd(); E=[('B0','runs/repro/B0_A_eval_task1_p1dev_all_s20261101',20261101),('B0','runs/repro/B0_A_eval_task1_p1dev_all_s20261102',20261102),('B1','runs/repro/B1_A_eval_task1_p1dev_all_s20261101',20261101),('A2','runs/repro/A2_A_eval_task1_p1dev_all_s20261101',20261101),('A1','runs/repro/A1_A_eval_task1_p1dev_all_s20261101',20261101)]; ents=[{'config_id':c,'track':'A','eval_set':'eval_task1_p1dev','split':'all','seed':s,'variant':'','role':'main','framework':'none','order_index':i,'run_dir':d} for i,(c,d,s) in enumerate(E)]; p=root/'runs/repro/manifest.json'; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps({'matrix_version':'repro-subset-v1','created_at':'repro','tracks':['A'],'entries':ents,'skipped':[]},ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')"
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\scripts\s4_report.py --manifest runs/repro/manifest.json --results-dir results/repro --out-prefix results/repro/s4_repro
+#        .\.venv\Scripts\python.exe scripts\verify_vendor.py
+#        .\.venv\Scripts\python.exe scripts\freeze_contract.py --check
+#        .\.venv\Scripts\python.exe scripts\freeze_configs.py --check
+#        .\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B0 --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/B0_A_eval_task1_p1dev_all_s20261101
+#        .\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B0 --eval-set eval_task1_p1dev --seed 20261102 --concurrency 16 --out runs/repro/B0_A_eval_task1_p1dev_all_s20261102
+#        .\.venv\Scripts\python.exe -m miniagent.runners.run_baseline --track A --config B1 --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/B1_A_eval_task1_p1dev_all_s20261101
+#        .\.venv\Scripts\python.exe -m miniagent.runners.run_agent --config A2 --track A --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/A2_A_eval_task1_p1dev_all_s20261101
+#        .\.venv\Scripts\python.exe -m miniagent.runners.run_agent --config A1 --track A --eval-set eval_task1_p1dev --seed 20261101 --concurrency 16 --out runs/repro/A1_A_eval_task1_p1dev_all_s20261101
+#        .\.venv\Scripts\python.exe -c "import json,pathlib; root=pathlib.Path.cwd(); E=[('B0','runs/repro/B0_A_eval_task1_p1dev_all_s20261101',20261101),('B0','runs/repro/B0_A_eval_task1_p1dev_all_s20261102',20261102),('B1','runs/repro/B1_A_eval_task1_p1dev_all_s20261101',20261101),('A2','runs/repro/A2_A_eval_task1_p1dev_all_s20261101',20261101),('A1','runs/repro/A1_A_eval_task1_p1dev_all_s20261101',20261101)]; ents=[{'config_id':c,'track':'A','eval_set':'eval_task1_p1dev','split':'all','seed':s,'variant':'','role':'main','framework':'none','order_index':i,'run_dir':d} for i,(c,d,s) in enumerate(E)]; p=root/'runs/repro/manifest.json'; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps({'matrix_version':'repro-subset-v1','created_at':'repro','tracks':['A'],'entries':ents,'skipped':[]},ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')"
+#        .\.venv\Scripts\python.exe scripts\s4_report.py --manifest runs/repro/manifest.json --results-dir results/repro --out-prefix results/repro/s4_repro
 #      （PowerShell 5.1 不支持 && / ||；本脚本用 set -euo pipefail，PowerShell 下请逐步检查 $LASTEXITCODE）
 #
 #   3) 隧道（密码由环境变量注入，脚本里不出现凭证值）：
 #        $env:P2_SSH_PASSWORD="..."   # 值由你的密码管理器注入，**不要**写进脚本或版本库
-#        E:\B\P2_MiniAgent\.venv\Scripts\python.exe E:\B\P2_MiniAgent\scripts\tunnel.py --local-port 8000 --remote-port 8000
+#        .\.venv\Scripts\python.exe scripts\tunnel.py --local-port 8000 --remote-port 8000
 #      GPU 端由人执行 scripts/setup_gpu.sh 与 scripts/serve_vllm.sh（本脚本不代劳）。
 # =============================================================================

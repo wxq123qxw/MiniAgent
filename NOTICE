@@ -1,0 +1,68 @@
+# NOTICE
+
+本仓库包含两类内容，其许可条款**不同**，请分别阅读。
+
+---
+
+## 1. 本仓库的代码（`src/**`、`scripts/**`、`tests/**`、`web/**`、`configs/**`、文档）
+
+MIT License —— 完整条款见同目录 [`LICENSE`](LICENSE)。
+
+Copyright (c) 2026 Weng Xiaoqin
+
+---
+
+## 2. 本仓库的数据与评测资产
+
+### 2.1 来源
+
+评测数据与提交文件源自 **CCL 2026-Eval 任务九「第二届古诗词赏析」**（古诗词理解 task1 + 典故识别 task2）公开提供的任务数据包：
+
+- `data/train_task1.json`、`data/train_task2.json`（训练集）
+- `data/test_task1.json`、`data/test_task2.json`（测试集）
+- `artifacts/eval/**`（本项目自建的评测集、冻结清单与访问审计日志）
+- `vendor/p1/**`（P1 交付包的 vendored 副本，内含同类数据资产）
+
+### 2.2 许可
+
+> 数据集遵循 **CC BY-NC 4.0**，**仅限非盈利性科学研究用途**。
+> **作品集展示需注明来源与许可，不得用于商业用途。**
+
+来源依据：P1 技术报告 §一「数据许可」与 §九「合规声明」，以及交付包 `00_先读我.md` 抬头。
+
+### 2.3 本项目自行构建的评测资产
+
+以下内容为本项目**自行构建或自行标注**、不来自主办方的资产，一并以 CC BY-NC 4.0 释出：
+
+| 资产 | 说明 |
+|---|---|
+| `artifacts/eval/eval_task1_testlike.json` 等 | 由公开训练集重建的 test-like 评测集，含机械守卫与污染检查 |
+| `artifacts/eval/task2_official_125.json` | 对官方 task2 测试集的 **125 条人工标注**（flag + 逐条判定理由），含 7 条边界样本单列 `uncertain` |
+| `artifacts/eval/FROZEN_CONFIGS.json`、`LOCKED.sha256`、`MANIFEST.json` | 实验冻结件与访问审计轨迹 |
+| `runs/**`、`results/**` | 本项目的实验产物（逐 run summary / items / records、指标与统计） |
+
+**说明**：主办方私有持有的官方参考答案（`ans_qa_words` / `ans_qa_sents` / `choose_id` / task2 `answer`）**从未被包含在本仓库中**。`artifacts/eval/task2_official_125.json` 中的 125 条金标是本项目依据公开判据人工标注的产物，用于本地评测，不作为竞赛提交。
+
+### 2.4 合规声明
+
+- 本项目**未使用 RAG**：不构建向量库、不做查询时语料检索、不引入外部知识库。
+- 主轨仅使用开放权重模型 `Qwen2.5-7B-Instruct`（≤10B），符合官方约束。
+- 副轨 B（闭源 DeepSeek）的全部产物一律标注「**不作为竞赛提交**」，且**不得与主轨 A 轨数字混比**；详见 `results/s4b_NOTICE.md` 与 `results/s4b_locked_NOTICE.md`。
+- 仓库内的 `sk-abcdefghijklmnop1234567890`、`abc12345` 等字符串是**脱敏功能测试用的假串**，不是真实凭证。真实凭证只从环境变量读取，**从不入库**。
+
+---
+
+## 3. 第三方组件
+
+本仓库使用了以下开源组件，其版权归各自作者所有：
+
+| 组件 | 用途 | 许可 |
+|---|---|---|
+| `langgraph` / `langchain` | LangGraph 对照基线（`src/lgbaseline/**`） | MIT |
+| `openai` | LLM 客户端 | Apache-2.0 |
+| `pydantic` | 数据模型与校验 | MIT |
+| `sacrebleu` | BLEU 指标 | MIT |
+| `bert-score` | BERTScore 指标 | Apache-2.0 |
+| `jieba` | 中文分词 | MIT |
+| `fastapi` / `uvicorn` | 面板只读后端 | MIT / BSD |
+| `react` / `vite` / `tailwindcss` | 面板前端 | MIT |

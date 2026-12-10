@@ -10,8 +10,8 @@
 2. `GET /api/eval/{set}/gold` 固定 403：面板**完全不读** `artifacts/eval/`
    （既避免绕过 locked 守卫/访问日志，也满足方案「默认关闭」的要求）。
 
-启动（单行，PowerShell 5.1）：
-    E:\\B\\P2_MiniAgent\\.venv\\Scripts\\python.exe -m uvicorn trace_app:app --app-dir E:\\B\\P2_MiniAgent\\web\\backend --host 127.0.0.1 --port 8765
+启动（单行，PowerShell 5.1，在仓库根目录执行）：
+    .\\.venv\\Scripts\\python.exe -m uvicorn trace_app:app --app-dir web\\backend --host 127.0.0.1 --port 8765
 """
 from __future__ import annotations
 

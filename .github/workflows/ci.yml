@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# 并发：同一分支的新推送会取消上一次未完成的运行
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── 门禁：unit 纯逻辑测试，必须全绿 ──────────────────────────────
+  unit:
+    name: unit tests (py3.10, ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # torch 必须先单独装 CPU 版：默认 PyPI 的 torch 会拉 ~2GB CUDA wheel，
+      # 在 Actions 上既慢又常因磁盘配额失败。
+      - name: Install CPU-only torch
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      # 钉死版本：bert-score 0.3.12 + transformers v5 会抛
+      # AttributeError: BertTokenizer has no attribute build_inputs_with_special_tokens
+      # （P1 踩坑 #6，已由 patch_bertscore_compat() 兜住；新版本行为未经验证）
+      - name: Install project dependencies
+        run: |
+          pip install "bert-score==0.3.12" "sacrebleu==2.6.0"
+          pip install -e ".[dev,langgraph]"
+
+      # miniagent 未以包形式发布，必须用 -e 装；langgraph extra 缺失会导致 test_lg*.py 全挂
+      - name: Verify install
+        run: |
+          python -c "import miniagent, langgraph; print('miniagent OK'); print('langgraph', langgraph.__version__ if hasattr(langgraph,'__version__') else 'installed')"
+
+      # 不设置 OMP_NUM_THREADS 等变量：tests/conftest.py 在 torch 初始化前已把线程数钉为 1。
+      # 多线程下 BERTScore 数值会漂移超出 1e-9 容差，或直接原生崩溃 0xC0000005。
+      - name: Run unit tests
+        run: python -m pytest tests/unit -q -p no:cacheprovider
+
+  # ── P1 口径回归：依赖 torch 前向与 bert-base-chinese，单独成 job ──
+  regression:
+    name: P1 parity regression (py3.10, ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install CPU-only torch
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install project dependencies
+        run: |
+          pip install "bert-score==0.3.12" "sacrebleu==2.6.0"
+          pip install -e ".[dev,langgraph]"
+
+      # bert_score 按**仓库名**找模型，必须进 HF 缓存，不能下到 local_dir
+      - name: Pre-fetch bert-base-chinese into HF cache
+        env:
+          HF_HOME: /tmp/hf_cache
+        run: |
+          python -c "from transformers import AutoTokenizer, AutoModel; AutoTokenizer.from_pretrained('bert-base-chinese'); AutoModel.from_pretrained('bert-base-chinese'); print('bert-base-chinese cached')"
+
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/hf_cache
+          key: hf-bert-base-chinese-${{ hashFiles('pyproject.toml') }}
+          restore-keys: hf-bert-base-chinese-
+
+      - name: Run P1 parity regression
+        env:
+          HF_HOME: /tmp/hf_cache
+        run: python -m pytest tests/regression -q -p no:cacheprovider
+
+  # ── 面板前端构建：确认 web/ 能构建出产物 ────────────────────────
+  panel-build:
+    name: panel build (node20, ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install and build panel
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload built panel
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-dist
+          path: web/dist
+          retention-days: 7

@@ -1,7 +1,7 @@
 """面板自检：真实 HTTP 打后端，验证「三视图 + 已知限制 + 只读 + 前端可达」。
 
-用法（单行）：
-    E:\\B\\P2_MiniAgent\\.venv\\Scripts\\python.exe E:\\B\\P2_MiniAgent\\web\\selfcheck.py http://127.0.0.1:8765
+用法（单行，在仓库根目录执行）：
+    .\\.venv\\Scripts\\python.exe web\\selfcheck.py http://127.0.0.1:8765
 
 退出码非 0 = 有 FAIL。仅用标准库，不依赖 GPU / 外网。
 """

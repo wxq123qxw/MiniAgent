@@ -53,7 +53,7 @@
 ```
 P2_MiniAgent/
 ├── src/
-│   ├── miniagent/            # 自研运行时 + 评测 + runner（15,659 行）
+│   ├── miniagent/            # 自研运行时 + 评测 + runner（17,093 行）
 │   │   ├── agents/           #   AgentLoop / Supervisor / Budget / roles
 │   │   ├── graph/            #   图与错误处理
 │   │   ├── llm/              #   LLMClient（读 usage）/ message
@@ -62,7 +62,7 @@ P2_MiniAgent/
 │   │   ├── trace/            #   span 模型 / writer / 脱敏 / replay
 │   │   ├── eval/             #   评测集构建 / 评测器 / 统计 / 报告
 │   │   └── runners/          #   run_agent / run_baseline / run_b0n / run_matrix ...
-│   └── lgbaseline/           # LangGraph 对照实现（2,380 行）
+│   └── lgbaseline/           # LangGraph 对照实现（2,420 行）
 │       ├── lg1.py            #   create_agent
 │       ├── lg2.py            #   自建 StateGraph（同 A2 拓扑）
 │       ├── observability.py  #   callback 观测对齐
@@ -79,7 +79,8 @@ P2_MiniAgent/
 ├── results/                  # scores / metrics / s4_comparisons / s4_summary / s4_process / s4_drift / s4_contract
 │                             #   + s4a_*（A 轨消融）/ s4b_*（副轨 dev）/ s4b_locked_*（副轨 locked）+ NOTICE
 ├── scripts/                  # 冻结、校验、远程、复现脚本
-├── tests/                    # 34 个测试文件（10,083 行），含 P1 口径回归
+├── tests/                    # 40 个测试文件（12,298 行），含 P1 口径回归
+│                             #   共 591 项测试（unit + P1 口径回归），全部通过
 ├── web/                      # FastAPI 只读后端 + React 18 面板 + 截图证据
 ├── docs/                     # 方案相关记录、预注册、门禁记录、复盘、对照实验报告
 └── vendor/p1/                # P1 交付包 vendored 副本（逐字节未改）
@@ -179,8 +180,6 @@ P2_MiniAgent/
 
 ---
 
----
-
 ## 7. 复现入口
 
 > Windows + PowerShell 5.1。所有命令为**单行**；`&&` / `||` 不可用（请分条执行）。
@@ -197,7 +196,7 @@ $env:PYTHONPATH='src'
 | 起 vLLM 服务 | `scripts/serve_vllm.sh` | 主轨 7B 服务（端口 8000） |
 | 远程操作 / 隧道 | `scripts/remote.py`、`scripts/tunnel.py` | SSH 与端口转发（凭证只经环境变量注入，不入库） |
 | 冻结与校验 | `scripts/freeze_contract.py --check`、`scripts/freeze_configs.py --check`、`scripts/verify_vendor.py` | 契约 / 配置 / vendor 逐字节校验 |
-| 跑测试 | `scripts/run_tests.py` | **分进程**跑 `tests/regression` 与 `tests/unit`（单进程全量会偶发 torch/BERTScore 原生崩溃 0xC0000005） |
+| 跑测试 | `scripts/run_tests.py` | **分进程**跑 `tests/regression` 与 `tests/unit`（单进程全量会偶发 torch/BERTScore 原生崩溃 0xC0000005）；共 **591 项**（unit + P1 口径回归），全部通过 |
 | 生成 S4 统计 | `scripts/s4_report.py` | 产出 `results/s4_comparisons.md|csv`、`s4_summary.json`、`s4_process.csv`、`s4_drift.json`、`s4_contract.json` |
 | 启动面板 | `.venv\Scripts\python.exe -m uvicorn trace_app:app --app-dir web\backend --host 127.0.0.1 --port 8765` | 只读后端；前端 `cd web` 后 `npm run dev`（详见 `web/README.md`） |
 

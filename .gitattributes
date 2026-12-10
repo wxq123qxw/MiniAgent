@@ -1,0 +1,36 @@
+# 跨平台行尾规则
+#
+# 背景：本项目在 Windows + PowerShell 5.1 上开发，系统级 git 配置 core.autocrlf=true。
+# 若不加此文件，Windows 上的 clone 会把 .sh 脚本检出成 CRLF，
+# 导致 bash 执行时报 `$'\r': command not found`（Windows 上同样受影响，因为 Git Bash 也不容忍 CRLF）。
+#
+# 规则：文本文件入库统一存 LF（仓库内容与平台无关）；shell / python / yaml 等必须用 LF 的文件，
+# 即使在 Windows 上检出也强制保持 LF。
+
+* text=auto eol=lf
+
+# 必须在任何平台上都保持 LF —— 这些文件被 bash / POSIX 工具直接消费
+*.sh text eol=lf
+*.bash text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+
+# 二进制：禁止行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.gz binary
