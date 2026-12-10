@@ -28,7 +28,7 @@
    └────┬─────┘  │  +回灌     │                                  │(非拓扑受控)│ (同A2拓扑)│
         │        └──────────┘                                   └──────────┘  └──────────┘
    ┌────▼─────┐  ┌──────────┐  ┌──────────┐
-   │  Tools   │  │  Memory  │  │  Trace   │  span / writer（已接线，demo run 带真实 span）
+   │  Tools   │  │  Memory  │  │  Trace   │  span / writer（已接线，6 个 run 带真实 span / 7477 span）
    │ 终端工具  │  │ A3 经验表 │  └──────────┘
    │submit_.. │  └──────────┘
    └──────────┘
@@ -75,6 +75,7 @@ P2_MiniAgent/
 ├── runs/s4b/                 # 副轨 B dev 25 个 run（45 条 dev，含 14 个消融臂）
 ├── runs/s4b_locked/          # 副轨 B locked 12 个 run（104 条 locked × 3 次重复）
 ├── runs/s5_demo/             # span demo run（带真实 spans.jsonl + content sidecar）
+│                             #   另有 5 个 run 带真实 span：runs/repro/ A1 与 A2、runs/s4b_locked/ A2_B 三个 seed（合计 7477 span）
 ├── results/                  # scores / metrics / s4_comparisons / s4_summary / s4_process / s4_drift / s4_contract
 │                             #   + s4a_*（A 轨消融）/ s4b_*（副轨 dev）/ s4b_locked_*（副轨 locked）+ NOTICE
 ├── scripts/                  # 冻结、校验、远程、复现脚本
@@ -209,7 +210,7 @@ $env:PYTHONPATH='src'
 1. **契约门禁不可裁定**：§8.2 在 3 个 seed 上未通过，token 判据受 LG2 记账缺陷污染（代码已修、**未重跑**）→ LG2 的 token / 成本数字不可用；`tool_calls` 两侧口径不可比；`calls_equal=false` 是真实差异（逐 item 轨迹分叉，总量 537 vs 547）。→ **`A2 vs LG2` 的分数只作参考**。
 2. **口径差异**：S4 的 item 分 ≠ P1 语料级聚合，**不能**与 P1 锚点（0.5668 / 0.6175）直接比。
 3. **p1dev 缺 clean-29**（方案 §3 要求）→ p1dev 结论不可作主结论；dev / p1dev 一律非主结论。
-4. **可观测性：多数 run 仍「有模型无数据」**：`run_agent` 现已接真实 `TraceWriter`，但 S4 / s4a / s4b 的绝大多数 run 是**在接线之前跑的**，磁盘上没有 `spans.jsonl` → 这些 run 的面板**仍只能到 item 级**；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**。只有 `runs/s5_demo/` 的 demo run 带真实 span 树（115 span / 树深 4 / content 54 文件），**span 通道已在真实 run 上验证**，但覆盖仅此一条。
+4. **可观测性：多数 run 仍「有模型无数据」**：`run_agent` 现已接真实 `TraceWriter`，但 S4 / s4a / s4b 的绝大多数 run 是**在接线之前跑的**，磁盘上没有 `spans.jsonl` → 这些 run 的面板**仍只能到 item 级**；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**。接线后带真实 span 的共 **6 个 run / 7477 span**（`runs/s5_demo/` demo 115 span / 树深 4 / content 54 文件；`runs/repro/` A1 279 与 A2 650；`runs/s4b_locked/` A2_B 三个 seed 2148 / 2128 / 2157），**span 通道已在真实 run 上验证**；其余 run 覆盖仍缺。
 5. **LangGraph 侧延迟未记录**（`latency_ms=0`）→ 延迟维度**不可比**，面板在任一侧未记录时不做差。
 6. **副轨（闭源 DeepSeek）已跑但不作竞赛提交**：副轨 B dev **25 run** + locked **12 run** 已实跑，`ABL_THINKING_HIGH` / `ABL_FLASH` 与 16 个原未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑，其中 `TEMP_0` / `SEED_FIXED_OFF` 因 B 轨是空操作只跑在 A 轨）；但副轨为**闭源商业模型**，其数字**不作为竞赛提交、不得与 A 轨数字混比**；副轨 locked 无 seed 噪声底（改用 B0 三次重复的重复方差 0.041 判定），B 轨 LG2 的 token / 成本**可用**（记账修复后的干净口径），但契约门禁**未通过**（`token_ratio` 0.248 / 0.286 / 0.238 远超容差 0.02，且 `calls_equal=false`）→ `A2 vs LG2` **不构成拓扑受控的框架对照结论**。逐项状态见 `docs/门禁记录.md` 的「未跑项现状」清单。
 7. **未打分 run**：8 个（消融配置不在预注册比较清单内；TRIV 的 dev/p1dev 变体无对照方），清单见 `results/s4_summary.json` 的 `unscored_runs` 与 `results/s4_comparisons.md` D2。
