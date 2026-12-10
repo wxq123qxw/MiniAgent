@@ -59,6 +59,7 @@ from miniagent.interfaces import (
     TraceWriterProtocol,
 )
 from miniagent.segments import validate_segment
+from miniagent.tools.schema import normalize_key_value_pairs
 from miniagent.vendor_guard import vendor_import_guard
 from miniagent.types import (
     AgentResult,
@@ -966,13 +967,28 @@ class AgentLoop:
 
     @staticmethod
     def _record_from_call(call: ToolCall) -> dict[str, Any] | None:
+        record: dict[str, Any] | None = None
         if isinstance(call.arguments, dict):
-            return call.arguments
-        try:
-            parsed = json.loads(call.arguments_raw)
-        except (TypeError, ValueError):
+            record = dict(call.arguments)
+        else:
+            try:
+                parsed = json.loads(call.arguments_raw)
+            except (TypeError, ValueError):
+                return None
+            record = parsed if isinstance(parsed, dict) else None
+        if record is None:
             return None
-        return parsed if isinstance(parsed, dict) else None
+        # 消融 ``ABL_STRICT_TOOLS``：strict 形态下「问句→释义」映射是
+        # ``[{key,value}]`` 数组（§20.4），必须归一化回 dict，否则整条记录
+        # 会被 Verifier 判成「不是对象」并一路重试到预算耗尽。
+        #
+        # **只处理 list**：LLM-facing 形态（既有全部 run）本来就是 dict，
+        # 原样保留 → 既有 run 的记录逐字节不变。
+        for key in ("ans_qa_words", "ans_qa_sents"):
+            value = record.get(key)
+            if isinstance(value, list):
+                record[key] = normalize_key_value_pairs(value)
+        return record
 
     @staticmethod
     def _validation_feedback(violations: Sequence[str], *, unparsable: bool) -> str:

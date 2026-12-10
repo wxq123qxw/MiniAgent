@@ -164,10 +164,15 @@ COMPLIANCE_NOTES: dict[str, str] = {
         "属边界情形，**不作为竞赛提交**。"
     ),
     "ABL_STRICT_TOOLS": (
-        "副轨消融：tools 数组改用 strict schema 形态（DeepSeek beta base_url）。"
+        "副轨消融：tools 数组改用 strict schema 形态（DeepSeek beta base_url）；"
+        "副轨闭源模型，**不作为竞赛提交**。"
     ),
-    "ABL_LLM_ROUTER": "副轨消融：规划/路由角色改用 LLM（deepseek-flash）。",
-    "ABL_LLM_VERIFIER": "副轨消融：校验角色追加 LLM 自检（deepseek-flash）。",
+    "ABL_LLM_ROUTER": (
+        "副轨消融：规划/路由角色改用 LLM（deepseek-flash）；副轨闭源模型，**不作为竞赛提交**。"
+    ),
+    "ABL_LLM_VERIFIER": (
+        "副轨消融：校验角色追加 LLM 自检（deepseek-flash）；副轨闭源模型，**不作为竞赛提交**。"
+    ),
 }
 
 #: 漂移对照在矩阵里必须存在（否则「末尾补跑 B0」无从谈起）。
