@@ -262,7 +262,13 @@ def build_role_context(
 
 @dataclass
 class LG2Config:
-    """LG2 的运行配置（全部来自 ``configs/harness_contract.json``）。"""
+    """LG2 的运行配置（全部来自 ``configs/harness_contract.json``）。
+
+    **模型端点**：LG2 自身不发请求，chat model 由运行器用
+    :func:`lgbaseline.lg1.build_chat_model` 造，而那份配置的端点来自
+    :func:`lgbaseline.lg1.resolve_track_endpoint`——**副轨 B 不需要**
+    ``DEEPSEEK_BASE_URL``（base_url / model / api_key_env 与 MiniAgent 同源）。
+    """
 
     task_kind: str = "task1"
     toolset_id: str = "task1_trackA"

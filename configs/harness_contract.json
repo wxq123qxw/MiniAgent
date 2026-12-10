@@ -47,7 +47,8 @@
     "task1_trackB": {
       "solver_words": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
       "solver_sents": "c2159a0c0ec75c9ed7b9cf8d650ec35ce577ffc9584a9392cf7fe4544b26bcfd",
-      "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f"
+      "solver_emotion": "6a86bdc33669f91a91c4a7bf3c180ac8ef3e099075e76173699f453cd1bbfb0f",
+      "solver_all": "36af25f4447c338bc36dd6a976ac1400e25a8423251eb0494c4d5aa57dd29312"
     },
     "task2_trackB": {
       "solver_task2": "87d96db9982f454bb1c33ff1a1f3a93b19649d07c708dd537c44bb45642c0178"
@@ -56,7 +57,7 @@
   "toolset_sha256": {
     "task1_trackA": "7c952920c57e2a91a96a4961486a96d7584a1a90aaf99d7f2f8fa518135f35c8",
     "task2_trackA": "e888dde24a63046a7786ffb8c4f2ab1081d30090c463a5c8ec1305acea754b4d",
-    "task1_trackB": "087271b7caebcc18be352c9c6368e0309858ac232cf3e6cfc4b5659102c4e79c",
+    "task1_trackB": "0f976b14d897e28121fc5ef652719505e0591e479efe1e37f9db68028dd6226d",
     "task2_trackB": "abdf72bdba2bc953043f79cabff54f28772436f5d5039bd434622194aa1d370b"
   },
   "tools_sha256_note": "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希（权限过滤后每个角色一份），不是对 toolsets 配置文件求哈希；toolset_sha256 只标识配置版本，不用于公平性断言。",

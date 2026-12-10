@@ -75,6 +75,7 @@ __all__ = [
     "config_from_contract",
     "derived_tools_fingerprint",
     "load_contract",
+    "resolve_track_endpoint",
     "run_lg1",
 ]
 
@@ -126,6 +127,44 @@ class LG1Config:
         return 4 * int(self.max_llm_calls)
 
 
+def resolve_track_endpoint(
+    *,
+    track: str,
+    model: str | None = None,
+    base_url: str | None = None,
+    api_key_env: str | None = None,
+) -> tuple[str, str, str | None]:
+    """解出 ``(base_url, model, api_key_env)``——**凭证只给环境变量名**（§1.4）。
+
+    **副轨 B 不再需要 ``DEEPSEEK_BASE_URL``**：base_url / model / api_key_env 全部
+    取自 :func:`miniagent.llm.client.backend_from_tracks`（``configs/tracks.yaml`` 的
+    语义），与 MiniAgent 自己的 B 轨后端**同源**——此前 LG1/LG2 只认
+    ``DEEPSEEK_BASE_URL``，缺该变量时 ``base_url`` 为空 → ``ChatOpenAI`` 落到
+    OpenAI 官方端点 → 每次调用 ``llm_error``（45/45 全灭）。
+
+    轨 A 的行为**完全不变**：仍读 ``P2_VLLM_BASE_URL`` / ``P2_VLLM_MODEL`` /
+    ``P2_VLLM_API_KEY``（缺省留空 → 由 vLLM 侧的约定补齐）。
+
+    优先级：显式入参 > 环境变量 > ``tracks.yaml`` 语义（仅 B 轨有默认值）。
+    """
+    if track == "trackA":
+        return (
+            base_url or os.environ.get("P2_VLLM_BASE_URL", ""),
+            model or os.environ.get("P2_VLLM_MODEL", "qwen2.5-7b"),
+            api_key_env or "P2_VLLM_API_KEY",
+        )
+
+    from miniagent.llm.client import backend_from_tracks
+
+    resolved_model = model or "deepseek-v4-pro"
+    backend = backend_from_tracks("B", model=resolved_model)
+    return (
+        base_url or os.environ.get("DEEPSEEK_BASE_URL", "") or backend.base_url,
+        resolved_model,
+        api_key_env or backend.api_key_env,
+    )
+
+
 def config_from_contract(
     *,
     role: str,
@@ -141,21 +180,27 @@ def config_from_contract(
 
     **凭证只从环境变量读**（§1.4）：这里只记录**环境变量名**，不读值、更不落盘。
     轨 A 的环境变量名与 :mod:`miniagent.llm.client` 一致（``P2_VLLM_*``），
-    轨 B 用 ``DEEPSEEK_API_KEY``。
+    轨 B 用 ``DEEPSEEK_API_KEY``；B 轨的 ``base_url`` / ``model`` 也与 MiniAgent
+    **同源**（见 :func:`resolve_track_endpoint`），**不再要求** ``DEEPSEEK_BASE_URL``。
     """
     data = contract if contract is not None else load_contract()
     sampling = (data.get("sampling") or {}).get(track) or {}
     limits = data.get("max_llm_calls") or {}
     budget = data.get("budget") or {}
     is_track_a = track == "trackA"
+    resolved_base_url, resolved_model, resolved_key_env = resolve_track_endpoint(
+        track=track,
+        model=model or (data.get("model") or {}).get(track, None),
+        base_url=base_url,
+        api_key_env=api_key_env,
+    )
     return LG1Config(
         role=role,
         task_kind=task_kind,
-        model=model or (data.get("model") or {}).get(track, "unknown"),
+        model=resolved_model,
         provider="vllm" if is_track_a else "deepseek",
-        base_url=base_url
-        or os.environ.get("P2_VLLM_BASE_URL" if is_track_a else "DEEPSEEK_BASE_URL", ""),
-        api_key_env=api_key_env or ("P2_VLLM_API_KEY" if is_track_a else "DEEPSEEK_API_KEY"),
+        base_url=resolved_base_url,
+        api_key_env=resolved_key_env,
         temperature=float(sampling.get("temperature", 0.2)),
         max_tokens=int(sampling.get("max_tokens", 512)),
         seed=seed,

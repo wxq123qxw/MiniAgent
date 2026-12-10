@@ -119,6 +119,12 @@
     "solver_words": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与主轨同构。"},
     "solver_sents": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "notes_write", "selfcheck", "submit_answer"], "note": "与主轨同构。"},
     "solver_emotion": {"role_kind": "solver", "llm_role": true, "tools": ["poem_structure", "emotion_check", "submit_answer"], "note": "与主轨同构。"},
+    "solver_all": {
+      "role_kind": "solver",
+      "llm_role": true,
+      "tools": ["poem_structure", "notes_write", "selfcheck", "emotion_check", "submit_answer"],
+      "note": "与主轨同构（A1：单 Agent ReAct，全工具集，一次 agent 解决三问）。矩阵对 A1 的定义就是「全工具集」，因此这里有 5 个工具，偏离 §4.2 的「每角色 ≤4」；三个分段 solver 仍保持 ≤4。本角色一次提交整条记录（segments 里没有专属段 → 三段全部强校验）。"
+    },
     "assembler": {"role_kind": "pure_code", "llm_role": false, "tools": [], "reason": "纯代码合并。"},
     "verifier": {"role_kind": "verifier", "llm_role": false, "tools": ["validate_task1_output"], "note": "与主轨同构；ABL_LLM_VERIFIER 才追加 LLM 自检。"},
     "finalizer": {"role_kind": "harness", "llm_role": false, "tools": ["write_submission"], "note": "由 runner 执行。"}
@@ -156,6 +162,7 @@
   },
   "notes": [
     "副轨与主轨角色→工具映射同构；差异只来自模型/采样/thinking 配置。",
+    "A1 用的 solver_all 角色与主轨同构（5 个工具，偏离「每角色 ≤4」，理由同主轨）。",
     "默认角色清单零检索工具；kb_search / experience_search 只出现在 flagged 变体里。",
     "tools_sha256_by_role 必须对「实际发给模型的那份 tools 数组」求哈希。"
   ]
