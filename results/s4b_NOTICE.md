@@ -11,6 +11,9 @@
   副轨 B 的任何数字**不得**用于竞赛提交、不得进入主轨合规结论、不得与开源主轨 Qwen2.5-7B
   的可提交产物混列。
 - 主轨合规结论**只取 A 轨**（开源 Qwen2.5-7B-Instruct，≤10B，无查询时检索，无向量库）。
+- **run 级 `summary.json.compliance` 只是最小标注**（各臂写法不一：多数只写「副轨：闭源 DeepSeek，
+  不作为竞赛提交」，个别带消融说明；仅 3 个 run 额外写了「不得与 A 轨数字混比」）。
+  **完整口径以本 NOTICE 为准**：副轨 B 产物一律不作为竞赛提交，且**不得与 A 轨数字混比**。
 
 ## 2. 口径声明
 
@@ -46,6 +49,9 @@
   **对副轨 B 已过期**：B 轨 LG2 的 prompt / completion / cached token 是记账修复后的**干净口径、
   可用**，其费用按下述价目复算。**正确表述以本 NOTICE 为准**，
   报告脚本中该段 A 轨文案在 B 轨产物里属**已知过期披露**，不得据此认为 B 轨 LG2 token 不可用。
+- **同样地，报告 `results/s4b_comparisons.md`（以及 `results/s4b_locked_comparisons.md`）的
+  D7 小节「LG2 的成本口径不可用（§8.2 契约门禁不可裁定）」是 A 轨口径的静态文案，
+  对 B 轨已过期**；B 轨以本 NOTICE（dev）与 `results/s4b_locked_NOTICE.md`（locked）为准。**
 
 ## 5. 契约门禁
 
@@ -54,8 +60,12 @@
   但 `calls_equal=false` 属真实轨迹分叉，而框架等价性前提须由该门禁自身证实，
   不得直接推出框架层面的结论。
 - 本轮实跑值：`passed=false`、`calls_equal=false`（A2 216 次 vs LG2 215 次 LLM 调用）、
-  `token_ratio=0.156586`（容差 0.02）→ **门禁未通过**，B 轨的 `A2 vs LG2` 分数比较
-  （-0.023901，CI95 [-0.060554, 0.006670]）因此**只作参考，不构成拓扑受控的框架对照结论**。
+  `token_ratio=0.156586`（容差 0.02）→ **门禁未通过**。原因有二：**`token_ratio` 远超容差 0.02**
+  **且 `calls_equal=false`**。
+- 口径统一（与 `results/s4b_locked_NOTICE.md` §5 一致）：**B 轨 LG2 的 token / 成本可用**
+  （记账修复后的干净口径）；**门禁未通过 ≠ token 不可用**，而是上述两项判据真的不满足 →
+  B 轨的 `A2 vs LG2` 分数比较（-0.023901，CI95 [-0.060554, 0.006670]）因此**不构成拓扑受控的
+  框架对照结论**（只作参考）。
 
 ## 6. 费用口径
 
@@ -72,10 +82,12 @@
 
 ## 7. 冻结协议
 
-- 本副轨 B 子集**不涉及** `eval_task1_testlike:locked` 与 `task2_official_125`，
-  `artifacts/eval/FROZEN_CONFIGS.json` 白名单**不含任何 B 轨条目**，
-  `artifacts/eval/locked_access.log` 中**不得**出现 B 轨 allow 行。
-- 本轮实跑后复核：`artifacts/eval/locked_access.log` 中**无** `"track": "B"` 的行。
+- **本节仅适用于本文件所述的 dev 子集**（`eval_task1_testlike` 的 dev split，45 条）。
+- dev 子集**不涉及** `eval_task1_testlike:locked` 与 `task2_official_125`。
+- **dev 子集不涉及 locked**：副轨 B 的 locked 补跑（白名单扩了 12 条 B 轨 locked 条目、
+  `artifacts/eval/locked_access.log` 中有 24 行 `track="B"` 的 allow 行）的口径见
+  `results/s4b_locked_NOTICE.md` 与 `docs/门禁记录.md` 的「补跑阶段 · 阶段 5」。
+- 因此**本文件不对白名单内容与 locked 日志的全局状态作任何断言**。
 
 ## 8. 本轮实跑清单（25 个 run，均 exit 0、45 条 dev）
 

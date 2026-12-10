@@ -249,7 +249,8 @@
                         "run_dir":  "runs/s4b/ABL_NO_TOOL_ERROR_FEEDBACK_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  18,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_NO_CONTEXT_COMPRESSION",
@@ -260,7 +261,8 @@
                         "run_dir":  "runs/s4b/ABL_NO_CONTEXT_COMPRESSION_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  19,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_NO_NOTES",
@@ -271,7 +273,8 @@
                         "run_dir":  "runs/s4b/ABL_NO_NOTES_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  20,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_TOOL_CHOICE_REQUIRED",
@@ -282,7 +285,8 @@
                         "run_dir":  "runs/s4b/ABL_TOOL_CHOICE_REQUIRED_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  21,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_MAX_CALLS_20",
@@ -293,7 +297,8 @@
                         "run_dir":  "runs/s4b/ABL_MAX_CALLS_20_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  22,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_THINKING_LOW",
@@ -304,7 +309,8 @@
                         "run_dir":  "runs/s4b/ABL_THINKING_LOW_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  23,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     },
                     {
                         "config_id":  "ABL_THINKING_MAX",
@@ -315,7 +321,8 @@
                         "run_dir":  "runs/s4b/ABL_THINKING_MAX_B_eval_task1_testlike_dev_s20261101",
                         "role":  "main",
                         "order_index":  24,
-                        "variant":  ""
+                        "variant":  "",
+                        "exit_code":  0
                     }
                 ]
 }

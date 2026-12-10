@@ -68,8 +68,12 @@ KNOWN_LIMITATIONS: list[dict[str, Any]] = [
         "id": "locked_access_log_actor_test",
         "severity": "info",
         "title": "locked_access.log 里有 actor=test 的守卫自测行",
-        "detail": "共 28 行（allow 99 / deny 47，总 146 行），是守卫自测夹具，不是真实评测访问。",
-        "source": "docs/门禁记录.md §S4 advisor 收尾 4；artifacts/eval/locked_access.log",
+        "detail": (
+            "日志里 `actor=test` 的行是守卫自测夹具，不是真实评测访问。"
+            "该日志会被各阶段的测试与运行持续追加，**行数会变**，因此此处不写死具体数字；"
+            "以 `artifacts/eval/locked_access.log` 的当前内容为准。"
+        ),
+        "source": "artifacts/eval/locked_access.log（面板不读该文件，此处只做定性披露）",
         "applies_to": ["view:summary"],
     },
     {

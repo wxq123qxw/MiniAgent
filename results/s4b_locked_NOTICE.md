@@ -65,9 +65,12 @@
 
 - 三条门禁**均未通过**。`calls_equal=false` 是**真实差异**（调用轨迹分叉，总量接近），
   不是记账缺陷造成。
-- `token_ratio` 与 LG2 的 token / 成本数字按脚本的既定披露**不可用**
-  （LG2 侧 token 与 tool_calls 口径不可比）；**因此该门禁对本次 LG2 运行不可裁定**，
-  不得据此给出「等价性」结论。
+- **口径统一（与 `results/s4b_NOTICE.md` §5 一致）**：**B 轨 LG2 的 token / 成本可用**
+  （记账修复后的干净口径，见 §6）→ **门禁未通过的原因不是「token 不可用」，而是两项判据真的不满足**：
+  **`token_ratio`（0.248 / 0.286 / 0.238）远超容差 0.02**，**且 `calls_equal=false`**。
+- 因此**不得**据本门禁给出「等价性」结论；反过来也**不得**把门禁未通过解释成「LG2 token 不可用」。
+  `A2 vs LG2` 的分数比较（+0.007486，CI95 [-0.015045, 0.02976]）**不构成拓扑受控的框架对照结论**，
+  只作参考。
 
 ## 6. 费用与耗时口径
 
@@ -112,5 +115,9 @@
   `results/s4b_locked_drift.json` 为空数组。
 - 副轨 B 的采样口径（temperature=0.0 / max_tokens=1024 / thinking=disabled）与 A 轨不同，
   **两轨分数、成本、token 只能各自内部横比，不得跨轨比较绝对值**。
+- **报告 `results/s4b_locked_comparisons.md`（以及 `results/s4b_comparisons.md`）的 D7 小节
+  「LG2 的成本口径不可用（§8.2 契约门禁不可裁定）」是 A 轨口径的静态文案，对 B 轨已过期；
+  B 轨以本 NOTICE 与 `results/s4b_NOTICE.md` 为准**（B 轨 LG2 的 token / 成本可用，
+  门禁未通过的原因是 `token_ratio` 超容差 + `calls_equal=false`，不是 token 不可用）**。
 - 产物目录：`runs/s4b_locked/`（12 个 run + `manifest.json`）、`results/s4b_locked/`（打分产物）、
   `results/s4b_locked_{comparisons,process,contract,drift,summary}.*`、本文件。

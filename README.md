@@ -211,9 +211,9 @@ $env:PYTHONPATH='src'
 3. **p1dev 缺 clean-29**（方案 §3 要求）→ p1dev 结论不可作主结论；dev / p1dev 一律非主结论。
 4. **可观测性：多数 run 仍「有模型无数据」**：`run_agent` 现已接真实 `TraceWriter`，但 S4 / s4a / s4b 的绝大多数 run 是**在接线之前跑的**，磁盘上没有 `spans.jsonl` → 这些 run 的面板**仍只能到 item 级**；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**。只有 `runs/s5_demo/` 的 demo run 带真实 span 树（115 span / 树深 4 / content 54 文件），**span 通道已在真实 run 上验证**，但覆盖仅此一条。
 5. **LangGraph 侧延迟未记录**（`latency_ms=0`）→ 延迟维度**不可比**，面板在任一侧未记录时不做差。
-6. **副轨（闭源 DeepSeek）已跑但不作竞赛提交**：副轨 B dev **25 run** + locked **12 run** 已实跑，`ABL_THINKING_HIGH` / `ABL_FLASH` 与 16 个原未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑，其中 `TEMP_0` / `SEED_FIXED_OFF` 因 B 轨是空操作只跑在 A 轨）；但副轨为**闭源商业模型**，其数字**不作为竞赛提交、不得与 A 轨数字混比**；副轨 locked 无 seed 噪声底（改用 B0 三次重复的重复方差 0.041 判定），契约门禁**不可裁定**。逐项状态见 `docs/门禁记录.md` 的「未跑项现状」清单。
+6. **副轨（闭源 DeepSeek）已跑但不作竞赛提交**：副轨 B dev **25 run** + locked **12 run** 已实跑，`ABL_THINKING_HIGH` / `ABL_FLASH` 与 16 个原未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑，其中 `TEMP_0` / `SEED_FIXED_OFF` 因 B 轨是空操作只跑在 A 轨）；但副轨为**闭源商业模型**，其数字**不作为竞赛提交、不得与 A 轨数字混比**；副轨 locked 无 seed 噪声底（改用 B0 三次重复的重复方差 0.041 判定），B 轨 LG2 的 token / 成本**可用**（记账修复后的干净口径），但契约门禁**未通过**（`token_ratio` 0.248 / 0.286 / 0.238 远超容差 0.02，且 `calls_equal=false`）→ `A2 vs LG2` **不构成拓扑受控的框架对照结论**。逐项状态见 `docs/门禁记录.md` 的「未跑项现状」清单。
 7. **未打分 run**：8 个（消融配置不在预注册比较清单内；TRIV 的 dev/p1dev 变体无对照方），清单见 `results/s4_summary.json` 的 `unscored_runs` 与 `results/s4_comparisons.md` D2。
-8. **其他**：LG1 未实现基于 token 使用率的降级级别；LG2 未实现每角色调用上限与 token 预检裁剪；manifest 里 `cached` 条目 `wall_seconds=0`；B0N 的 N=6 由 dev 先导估计；单进程全量测试偶发原生崩溃未证伪；`results/metrics_LG2_*.json` 仍是记账修复前的旧口径；`runs/s4b/` 下 dev 的 `B0N_B` / `B2_B` / `B3_B` 三个 run 的 `compliance` 字段仍是主轨文案（副轨 locked 的 12 个 run 已全部改正）。
+8. **其他**：LG1 未实现基于 token 使用率的降级级别；LG2 未实现每角色调用上限与 token 预检裁剪；manifest 里 `cached` 条目 `wall_seconds=0`；B0N 的 N=6 由 dev 先导估计；单进程全量测试偶发原生崩溃未证伪；`results/metrics_LG2_*.json` 仍是记账修复前的旧口径。
 
 ---
 
