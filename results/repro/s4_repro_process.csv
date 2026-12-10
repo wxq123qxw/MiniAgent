@@ -1,0 +1,6 @@
+config_id,track,eval_set,split,seed,n_items,mean_llm_calls,mean_tool_calls,mean_prompt_tokens,mean_completion_tokens,mean_cached_tokens,mean_cost_usd,latency_p50_ms,latency_p95_ms,degraded_rate,termination_counts
+B0,A,eval_task1_p1dev,all,20261101,31,1.0323,0.0,630.97,106.03,0.0,0.0,8358.0,10258.0,0.0,{'ok': 31}
+B0,A,eval_task1_p1dev,all,20261102,31,1.0323,0.0,630.97,105.81,0.0,0.0,8171.0,9702.0,0.0,{'ok': 31}
+B1,A,eval_task1_p1dev,all,20261101,31,1.0,0.0,4196.1,103.87,0.0,0.0,8078.0,10108.5,0.0,{'ok': 31}
+A2,A,eval_task1_p1dev,all,20261101,31,4.5161,5.0645,8665.32,368.32,0.0,0.0,25123.0,44597.0,0.0323,"{'ok': 30, 'max_llm_calls': 1}"
+A1,A,eval_task1_p1dev,all,20261101,31,1.2903,5.7097,2856.71,410.58,0.0,0.0,28530.0,52101.0,0.0645,"{'ok': 29, 'max_tool_calls': 2}"

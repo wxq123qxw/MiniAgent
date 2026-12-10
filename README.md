@@ -191,7 +191,7 @@ $env:PYTHONPATH='src'
 
 | 用途 | 脚本 / 命令 | 说明 |
 |---|---|---|
-| 重跑 S4 最小子集 | `scripts/reproduce.sh` | **只跑 `eval_task1_p1dev`（B0×2 seed / B1 / A2 / A1）→ 自写最小 manifest → `s4_report.py`**；**不触碰 locked / 官方 125**，因此产出的是 dev/p1dev 口径，**不是 S4 主结论**。⚠️ 真实推理链路尚未验证（GPU 隧道与 vLLM 不可达），目前只验证到 manifest → 报告链路 |
+| 重跑 S4 最小子集 | `scripts/reproduce.sh` | **只跑 `eval_task1_p1dev`（B0×2 seed / B1 / A2 / A1）→ 自写最小 manifest → `s4_report.py`**；**不触碰 locked / 官方 125**，因此产出的是 dev/p1dev 口径，**不是 S4 主结论**。✅ 真实推理链路已于 2026-12-10 端到端验证通过（`REPRO_EXIT=0`，产出 `runs/repro/` 5 个 run 与 `results/repro/s4_repro_*`；`B1`/`A1` 的 `config_sha256` 与 S4 记录一致） |
 | GPU 实例准备 | `scripts/setup_gpu.sh` | 装依赖 / 挂数据盘 / 建 venv（`env_serve` 与 `env_agent` 分离） |
 | 起 vLLM 服务 | `scripts/serve_vllm.sh` | 主轨 7B 服务（端口 8000） |
 | 远程操作 / 隧道 | `scripts/remote.py`、`scripts/tunnel.py` | SSH 与端口转发（凭证只经环境变量注入，不入库） |

@@ -1,0 +1,4 @@
+comparison,eval_set,split,track,unit,n_items,a_mean,b_mean,abs_diff,ci95_diff,significant,verdict
+A2 vs B0,eval_task1_p1dev,all,A,poem,31,0.495117,0.58082,-0.085704,"[-0.161132, -0.006105]",True,观察到显著差异
+B1 vs B0,eval_task1_p1dev,all,A,poem,31,0.59159,0.58082,0.010769,"[-0.033212, 0.057384]",False,未观察到显著差异
+A1 vs B0,eval_task1_p1dev,all,A,poem,31,0.529406,0.58082,-0.051414,"[-0.129692, 0.023404]",False,未观察到显著差异

@@ -1,0 +1,70 @@
+{
+  "matrix_version": "repro-subset-v1",
+  "created_at": "repro",
+  "tracks": [
+    "A"
+  ],
+  "entries": [
+    {
+      "config_id": "B0",
+      "track": "A",
+      "eval_set": "eval_task1_p1dev",
+      "split": "all",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 0,
+      "run_dir": "runs/repro/B0_A_eval_task1_p1dev_all_s20261101"
+    },
+    {
+      "config_id": "B0",
+      "track": "A",
+      "eval_set": "eval_task1_p1dev",
+      "split": "all",
+      "seed": 20261102,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 1,
+      "run_dir": "runs/repro/B0_A_eval_task1_p1dev_all_s20261102"
+    },
+    {
+      "config_id": "B1",
+      "track": "A",
+      "eval_set": "eval_task1_p1dev",
+      "split": "all",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 2,
+      "run_dir": "runs/repro/B1_A_eval_task1_p1dev_all_s20261101"
+    },
+    {
+      "config_id": "A2",
+      "track": "A",
+      "eval_set": "eval_task1_p1dev",
+      "split": "all",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 3,
+      "run_dir": "runs/repro/A2_A_eval_task1_p1dev_all_s20261101"
+    },
+    {
+      "config_id": "A1",
+      "track": "A",
+      "eval_set": "eval_task1_p1dev",
+      "split": "all",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 4,
+      "run_dir": "runs/repro/A1_A_eval_task1_p1dev_all_s20261101"
+    }
+  ],
+  "skipped": []
+}
