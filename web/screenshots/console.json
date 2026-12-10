@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-10T00:05:14.611Z",
+  "base_url": "http://127.0.0.1:8765",
+  "browser": "channel:msedge",
+  "backend": {
+    "status": "ok",
+    "root": "E:\\B\\P2_MiniAgent",
+    "read_only": true,
+    "gold_endpoint": "disabled",
+    "frontend_built": true,
+    "n_runs": 64
+  },
+  "viewports": [
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 900,
+      "screenshots": [
+        "runlist-1440.png",
+        "tree-1440.png",
+        "gantt-1440.png",
+        "cost-1440.png"
+      ],
+      "console": {
+        "errors": 0,
+        "warnings": 0,
+        "pageerrors": 0,
+        "messages": []
+      }
+    },
+    {
+      "name": "375",
+      "width": 375,
+      "height": 812,
+      "screenshots": [
+        "runlist-375.png",
+        "tree-375.png",
+        "gantt-375.png",
+        "cost-375.png"
+      ],
+      "console": {
+        "errors": 0,
+        "warnings": 0,
+        "pageerrors": 0,
+        "messages": []
+      }
+    }
+  ],
+  "total_errors": 0,
+  "total_warnings": 0,
+  "status": "ok"
+}
