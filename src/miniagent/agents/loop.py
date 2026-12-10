@@ -60,6 +60,7 @@ from miniagent.interfaces import (
 )
 from miniagent.segments import validate_segment
 from miniagent.tools.schema import normalize_key_value_pairs
+from miniagent.trace.context import current_span
 from miniagent.vendor_guard import vendor_import_guard
 from miniagent.types import (
     AgentResult,
@@ -486,6 +487,7 @@ class AgentLoop:
         ctx: ContextManagerProtocol | None = None,
         trace: TraceWriterProtocol | None = None,
         budget: Budget,
+        parent_span_id: str | None = None,
     ) -> None:
         self._llm = llm
         self._tools = tools
@@ -494,6 +496,11 @@ class AgentLoop:
         self._ctx: Any = ctx if ctx is not None else NullContextManager()
         self._trace: Any = trace if trace is not None else NullTraceWriter()
         self._budget = budget
+        #: ``invoke_agent {role}`` span 的**兜底** parent（通常是 item 级根 span）。
+        #:
+        #: 若当前 task 里正好在跑某个 Supervisor 图节点（``invoke_workflow {node}``），
+        #: 那条节点 span 更精确，会**优先**于本值（见 ``miniagent.trace.context``）。
+        self._parent_span_id = parent_span_id
         #: 最近一次 ``run()`` 的完整消息序列（调试与 §8.4 的 LG2 对照用）。
         #: 实例可并发跑多条 item，因此这只是「最近一次」的快照，不是并发安全的容器。
         self.last_messages: list[dict[str, Any]] = []
@@ -529,7 +536,12 @@ class AgentLoop:
         state = _LoopState()
 
         agent_span = self._trace.start_span(
-            type="agent", name=f"invoke_agent {role.name}", tags=("miniagent",)
+            type="agent",
+            name=f"invoke_agent {role.name}",
+            # parent 优先取「当前正在跑的 Supervisor 节点 span」，否则退回调用方给的
+            # 兜底 parent（item 级根 span）。两者都没有 → 顶层 span（不报错）。
+            parent_span_id=current_span() or self._parent_span_id,
+            tags=("miniagent",),
         )
         agent_span.set_attributes(
             **{
@@ -579,6 +591,30 @@ class AgentLoop:
                 # ---- 调 LLM
                 state.steps += 1
                 llm_span = self._start_llm_span(agent_span, state.steps)
+                # prompt / response 全文外置到 content sidecar（§7.10）。
+                #
+                # **llm span 去重的取舍（重要）**：``LLMClient`` 内部也有一份
+                # 「``chat {model}``」span 的代码路径，但运行器**不**把真实
+                # ``TraceWriter`` 交给客户端（客户端拿的是 ``NullTraceWriter``），
+                # 因此**只有本类这一条 llm span 落盘**。若将来把真实 writer 传给
+                # 客户端，一次 LLM 调用会出现**两条** llm span（重复计数）。
+                # 本类这条 span 额外负责写 content sidecar：``input_ref`` = 实际
+                # 发出去的 messages + tools + tool_choice + max_tokens，
+                # ``output_ref`` = 模型返回的 assistant 消息。
+                llm_span.set_refs(
+                    input_ref=self._write_content(
+                        json.dumps(
+                            {
+                                "messages": messages,
+                                "tools": tool_specs,
+                                "tool_choice": tool_choice,
+                                "max_tokens": self.max_tokens,
+                            },
+                            ensure_ascii=False,
+                            default=str,
+                        )
+                    )
+                )
                 budget.llm_calls += 1
                 try:
                     response = await self._llm.complete(
@@ -760,6 +796,20 @@ class AgentLoop:
         )
 
     # ------------------------------------------------------------------ span
+    def _write_content(self, text: str) -> str:
+        """把全文写进 content sidecar，返回引用（trace 不支持时返回空串）。
+
+        ``NullTraceWriter`` 与单测里的假 trace 都实现了 ``write_content``，
+        这里再兜一层 ``getattr``：没有该方法的 trace 不得让整轮跑挂。
+        """
+        writer = getattr(self._trace, "write_content", None)
+        if writer is None:
+            return ""
+        try:
+            return str(writer(text))
+        except Exception:  # noqa: BLE001 - 落盘失败不得影响推理结果
+            return ""
+
     def _start_llm_span(self, agent_span: SpanProtocol, step: int) -> SpanProtocol:
         model = str(getattr(self._llm, "model", "") or "unknown")
         span = self._trace.start_span(
@@ -801,6 +851,12 @@ class AgentLoop:
             cached=response.usage.cached_tokens,
         )
         span.set_cost(response.usage.cost_usd)
+        # response 全文外置（与 input_ref 配对；面板的「查看 prompt/输出」用它）。
+        span.set_refs(
+            output_ref=self._write_content(
+                json.dumps(response.message, ensure_ascii=False, default=str)
+            )
+        )
         self._trace.end_span(span, status="ok")
 
     # ------------------------------------------------------------------ 工具执行

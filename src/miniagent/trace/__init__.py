@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+from miniagent.trace.context import CURRENT_SPAN, current_span, use_span
 from miniagent.trace.redact import contains_secret, redact
 from miniagent.trace.replay import (
     CASSETTE_ENV,
@@ -36,6 +37,7 @@ from miniagent.trace.writer import NullTraceWriter, TraceWriter
 
 __all__ = [
     "CASSETTE_ENV",
+    "CURRENT_SPAN",
     "PREVIEW_LIMIT",
     "SPAN_TYPES",
     "Cassette",
@@ -45,6 +47,7 @@ __all__ = [
     "build_tree",
     "contains_secret",
     "content_ref",
+    "current_span",
     "find_span",
     "make_span",
     "new_span_id",
@@ -55,4 +58,5 @@ __all__ = [
     "redact",
     "replay",
     "request_hash",
+    "use_span",
 ]

@@ -32,6 +32,25 @@ prompt + 全工具集，本次未实现）——报告里必须如实标注这�
 
 **凭证**：只来自环境变量（``P2_VLLM_BASE_URL`` / ``P2_VLLM_MODEL`` / ``DEEPSEEK_API_KEY`` 等），
 代码与产物里都不出现凭证或片段。
+
+**trace（真实 TraceWriter）**：本运行器会把**真实** :class:`miniagent.trace.TraceWriter`
+接到运行链路上，于是每个 run 目录里多出两个**纯附加**产物：
+
+- ``spans.jsonl``：span 树（OTel GenAI 命名，见 :mod:`miniagent.trace`）；
+- ``content/``：prompt / response 全文的 sidecar（``content/<sha1>.txt``，落盘前脱敏）。
+
+**开关**：环境变量 ``MINIAGENT_TRACE=0`` 关闭（默认开启）。关闭时**行为与开启前完全一致**：
+不产生 ``spans.jsonl``、不产生 ``content/`` 目录、其余产物逐字节不变。
+
+**item 级根 span**：每条 item 一个 ``invoke_workflow item-{idx}`` 根 span，
+它下面挂 Supervisor 的 ``invoke_workflow {node}`` → ``invoke_agent {role}`` →
+``chat {model}`` / ``execute_tool {tool}``，因此面板能按 item 重建「item → 角色 → 调用」树。
+
+**llm span 去重（踩坑记录）**：`AgentLoop` 与 `LLMClient` **各自都有一份**
+「``chat {model}``」span 的代码路径。本运行器**只让 AgentLoop 那条落盘**——
+:class:`miniagent.llm.client.LLMClient` 拿的是 ``NullTraceWriter``（见 :meth:`MiniAgentBackend._client`）。
+若把真实 writer 传给客户端，一次 LLM 调用会出现两条 llm span（重复计数、树变脏）。
+prompt / response 的 sidecar 也由 AgentLoop 那条 span 负责写（``input_ref`` / ``output_ref``）。
 """
 from __future__ import annotations
 
@@ -78,6 +97,7 @@ from miniagent.runners.resolved_config import (
 )
 from miniagent.tools.builtin import register_builtin_tools
 from miniagent.tools.registry import ToolRegistry
+from miniagent.trace import NullTraceWriter, TraceWriter
 
 __all__ = [
     "CONFIG_IDS",
@@ -177,6 +197,22 @@ COMPLIANCE_NOTES: dict[str, str] = {
 
 #: 漂移对照在矩阵里必须存在（否则「末尾补跑 B0」无从谈起）。
 _MATRIX_REQUIRED_IDS = (DRIFT_CONTROL_CONFIG,)
+
+#: trace 开关的环境变量名；``MINIAGENT_TRACE=0`` 关闭（默认开启）。
+TRACE_ENV = "MINIAGENT_TRACE"
+
+#: 视为「关闭」的取值（大小写不敏感）。
+_TRACE_OFF = ("0", "false", "no", "off")
+
+
+def trace_enabled() -> bool:
+    """本 run 是否落 trace（默认开启；``MINIAGENT_TRACE=0`` 关闭）。
+
+    关闭时**完全**退回改动前的行为：不建 ``spans.jsonl``、不建 ``content/`` 目录，
+    其余产物逐字节不变。
+    """
+    raw = os.environ.get(TRACE_ENV, "")
+    return str(raw).strip().lower() not in _TRACE_OFF
 
 
 # ------------------------------------------------------------------ 配置清单（唯一真源）
@@ -666,6 +702,7 @@ class MiniAgentBackend:
         model: Any | None = None,
         long_term: str = "",
         config_id: str = "A2",
+        trace: Any | None = None,
     ) -> None:
         self._config_id = str(config_id)
         self._task = task
@@ -673,6 +710,9 @@ class MiniAgentBackend:
         self._registry = registry
         self._contract = contract
         self._long_term = long_term
+        #: 本 run 的 trace 写入器（真实 TraceWriter 或 NullTraceWriter）。
+        #: ``MINIAGENT_TRACE=0`` 时是后者：不产生任何 span / content 文件。
+        self._trace = trace if trace is not None else NullTraceWriter("null")
         self._toolset_id = toolset_id_for(task, track, config_id)
         if self._config_id == "A1":
             if task != "task1":
@@ -743,6 +783,9 @@ class MiniAgentBackend:
         # 副轨（DeepSeek）按契约不传 seed（API 无该参数）；
         # ``ABL_SEED_FIXED_OFF`` 在主轨上也不传。
         effective_seed = self._effective_seed(seed)
+        # **不给客户端传 trace**（llm span 去重）：``LLMClient`` 里也有一份
+        # 「``chat {model}``」span 的代码路径，真实 writer 只交给 AgentLoop，
+        # 因此一次 LLM 调用只落**一条** llm span。
         return LLMClient(backend, budget=_client_budget(), seed=effective_seed)
 
     def _effective_seed(self, seed: int | None) -> int | None:
@@ -777,6 +820,14 @@ class MiniAgentBackend:
             reasoning_effort=THINKING_EFFORT_HIGH,
         )
 
+    def attach_trace(self, writer: Any) -> None:
+        """把 trace 写入器接到本后端（运行器在 run 目录就绪后调用）。
+
+        **为什么后建**：``--fresh`` 会先 ``rmtree`` 产物目录，trace 文件必须在
+        清目录**之后**创建，否则刚开的句柄指向的文件被删掉。
+        """
+        self._trace = writer
+
     async def run_item(self, item: dict[str, Any], *, seed: int | None, concurrency: int) -> ItemOutcome:
         from miniagent.types import Budget
 
@@ -788,8 +839,40 @@ class MiniAgentBackend:
             thinking=self._thinking,
             reasoning_effort=self._reasoning_effort,
         )
-        if self._config_id == "A1":
-            return await self._run_a1(item, counter)
+        # ---- item 级根 span（``invoke_workflow item-{idx}``）
+        # 它是这条 item 所有 span 的根：Supervisor 的节点 span、AgentLoop 的角色
+        # span 及其下的 llm / tool span 都挂在它下面 → 面板能按 item 重建树。
+        idx = int(item.get("idx") or 0)
+        root = self._trace.start_span(
+            type="node", name=f"invoke_workflow item-{idx}", tags=("miniagent",)
+        )
+        root.set_attributes(**{"miniagent.node": f"item-{idx}", "miniagent.item_idx": idx})
+        try:
+            if self._config_id == "A1":
+                outcome = await self._run_a1(
+                    item, counter, trace=self._trace, parent_span_id=root.span_id
+                )
+            else:
+                outcome = await self._run_supervisor(
+                    item, counter, root, concurrency=concurrency
+                )
+        except Exception as exc:  # noqa: BLE001 - 失败也要把 item 根 span 收尾
+            root.set_error(type(exc).__name__, str(exc)[:400])
+            self._trace.end_span(root, status="error")
+            raise
+        # item 根 span 收尾（子 span 都已结束）。
+        self._trace.end_span(root, status="ok")
+        return outcome
+
+    async def _run_supervisor(
+        self, item: dict[str, Any], counter: Any, root: Any, *, concurrency: int
+    ) -> ItemOutcome:
+        """Supervisor 路径（A2 / A3 / 消融臂）：产出 item 级指标。
+
+        item 根 span（``root``）的**收尾**在 :meth:`run_item` 里统一做（两条路径
+        只 end 一次，避免同一条 span 落两行）。
+        """
+        from miniagent.types import Budget
 
         # 阶段 3b：规划/校验角色的小模型客户端（各自计数，结束后并进 item 指标）。
         router_llm = self._role_llm("planner", concurrency) if self._use_llm_router else None
@@ -801,6 +884,8 @@ class MiniAgentBackend:
             toolset_id=self._toolset_id,
             task_kind=self._task,
             role_specs=self._role_specs,
+            trace=self._trace,
+            parent_span_id=root.span_id,
             budget_factory=lambda: Budget(**self._budget_kwargs),
             long_term=self._long_term or None,
             max_section_retries=self._max_section_retries,
@@ -845,7 +930,7 @@ class MiniAgentBackend:
                 extra_latency += client.latency_ms
                 extra_retries += client.retries
                 extra_truncated += client.truncated_calls
-        return ItemOutcome(
+        outcome = ItemOutcome(
             idx=int(item.get("idx") or 0),
             record=record,
             termination=str(result.termination or "ok"),
@@ -863,13 +948,26 @@ class MiniAgentBackend:
             degraded=bool(result.degraded),
             failures=failures,
         )
+        # item 根 span 由 :meth:`run_item` 统一收尾（两条路径只在这里 end 一次，
+        # 避免同一条 span 落两行）。
+        return outcome
 
-    async def _run_a1(self, item: dict[str, Any], counter: Any) -> ItemOutcome:
-        """A1：单 Agent ReAct——一个 ``solver_all`` 角色一次提交整条记录（无编排、无回灌）。"""
+    async def _run_a1(
+        self,
+        item: dict[str, Any],
+        counter: Any,
+        *,
+        trace: Any = None,
+        parent_span_id: str | None = None,
+    ) -> ItemOutcome:
+        """A1：单 Agent ReAct——一个 ``solver_all`` 角色一次提交整条记录（无编排、无回灌）。
+
+        **trace**：A1 这条路径**同样**要落 span（历史上只接了 Supervisor 路径，
+        差点又漏掉 A1）——``trace`` 传真实 writer，``parent_span_id`` 传 item 根 span。
+        """
         from miniagent.agents.loop import AgentLoop
         from miniagent.agents.roles import TaskSpec
         from miniagent.memory import ContextManager, Memory
-        from miniagent.trace import NullTraceWriter
         from miniagent.types import Budget
 
         loop = AgentLoop(
@@ -878,8 +976,9 @@ class MiniAgentBackend:
             role=self._role_specs["solver_all"],
             memory=Memory(roles=("solver_all",)),
             ctx=ContextManager(),
-            trace=NullTraceWriter("null"),
+            trace=trace if trace is not None else NullTraceWriter("null"),
             budget=Budget(**self._budget_kwargs),
+            parent_span_id=parent_span_id,
         )
         task = TaskSpec(
             task_id=f"item-{item.get('idx')}",
@@ -1262,6 +1361,15 @@ async def run_experiment(
     (out_dir / "records").mkdir(parents=True, exist_ok=True)
     (out_dir / "items").mkdir(parents=True, exist_ok=True)
 
+    # ---- trace 写入器（**纯附加产物**：`spans.jsonl` + `content/`）
+    # 放在 ``--fresh`` 清目录**之后**：否则刚开的文件会被 rmtree 删掉。
+    # 关闭开关（``MINIAGENT_TRACE=0``）时用 NullTraceWriter：不产生任何文件。
+    # LangGraph 路径（LG1 / LG2）不接 trace（``src/lgbaseline/**`` 不在本次改动范围）。
+    trace: Any = NullTraceWriter("null")
+    if framework == "miniagent" and trace_enabled():
+        trace = TraceWriter(out_dir, run_id=out_dir.name, tags=("miniagent",))
+        backend.attach_trace(trace)
+
     resolved["n_items"] = len(items)
     resolved["limit"] = int(limit or 0)
     (out_dir / "config.json").write_text(
@@ -1308,7 +1416,12 @@ async def run_experiment(
             print(f"[run_agent] 进度 {done}/{len(todo)}")
 
     started = time.monotonic()
-    await asyncio.gather(*(one(it) for it in todo))
+    try:
+        await asyncio.gather(*(one(it) for it in todo))
+    finally:
+        # span 全部落盘 → 关掉文件句柄（``TraceWriter.close`` 只 flush + close，
+        # **不写** summary.json：run 的 summary.json 仍由本模块按原样产出）。
+        trace.close()
     wall = time.monotonic() - started
 
     records: list[dict[str, Any]] = []

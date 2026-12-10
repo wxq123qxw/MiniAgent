@@ -46,6 +46,7 @@ from miniagent.memory import ContextManager, Memory
 from miniagent.segments import ROLE_SECTIONS
 from miniagent.tools.builtin.validate_output import validate_task1_output, validate_task2_output
 from miniagent.trace import NullTraceWriter
+from miniagent.trace.context import use_span
 from miniagent.types import Budget, Termination
 
 #: task1 / task2 的 solver 角色顺序（**确定性**：路由、合并、回灌都按这个顺序）。
@@ -267,6 +268,7 @@ class Supervisor:
         toolset_id: str,
         task_kind: str = "task1",
         trace: Any | None = None,
+        parent_span_id: str | None = None,
         prompts_dir: Any | None = None,
         configs_dir: Any | None = None,
         max_section_retries: int = DEFAULT_MAX_SECTION_RETRIES,
@@ -293,6 +295,8 @@ class Supervisor:
         self._toolset_id = toolset_id
         self._task_kind = task_kind
         self._trace = trace or NullTraceWriter("null")
+        #: ``invoke_workflow {node}`` span 的 parent（通常是 item 级根 span）。
+        self._parent_span_id = parent_span_id
         self._prompts_dir = prompts_dir
         self._configs_dir = configs_dir
         self._max_section_retries = int(max_section_retries)
@@ -472,11 +476,16 @@ class Supervisor:
         """
 
         async def wrapped(state: dict[str, Any]) -> dict[str, Any]:
-            span = self._trace.node_span(node=node, parent_span_id=None)
+            span = self._trace.node_span(node=node, parent_span_id=self._parent_span_id)
             try:
-                out = fn(state)
-                if hasattr(out, "__await__"):
-                    out = await out
+                # 把「当前节点 span」写进 ContextVar：节点内部跑的 AgentLoop 会用它
+                # 做 ``invoke_agent {role}`` span 的 parent（LangGraph 的节点签名
+                # 固定，没法直接传 span id）。每条 item 在自己的 asyncio task 里跑，
+                # 因此并发 item 之间不会串 parent。
+                with use_span(getattr(span, "span_id", None)):
+                    out = fn(state)
+                    if hasattr(out, "__await__"):
+                        out = await out
             except Exception as exc:  # noqa: BLE001
                 span.set_error(type(exc).__name__, str(exc)[:400])
                 self._trace.end_span(span, status="error")
