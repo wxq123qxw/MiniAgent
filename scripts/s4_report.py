@@ -49,6 +49,13 @@ PLANNED_TASK2: tuple[tuple[str, str, str], ...] = (
     ("A2", "TRIV", "all1"),
     ("A2", "TRIV", "all0"),
 )
+#: 消融配置 id 前缀（`ABL_*`）。消融统一与 `configs/experiment_matrix.yaml` 的
+#: `ablations.base` 对照，不新增任何**计划比较**清单之外的统计口径。
+ABLATION_PREFIX = "ABL_"
+#: `configs/experiment_matrix.yaml` → `ablations.base` 读不到时的兜底值。
+ABLATION_BASE_FALLBACK = "A2"
+#: 消融 base 配置的来源文件（冻结矩阵，只读）。
+MATRIX_YAML = ROOT / "configs" / "experiment_matrix.yaml"
 
 
 @dataclass
@@ -202,6 +209,41 @@ def _pick(
         and e.role == role
         and e.variant == variant
     ]
+
+
+def load_ablation_base(matrix_path: Path | None = None) -> str:
+    """读冻结矩阵里的消融底座配置 id（`ablations.base`）。
+
+    矩阵文件缺失 / 解析失败时回落到 :data:`ABLATION_BASE_FALLBACK`（= ``A2``），
+    保证脚本在矩阵不可用时仍能跑（只是底座不再跟随矩阵变化）。
+    """
+    path = Path(matrix_path or MATRIX_YAML)
+    try:
+        import yaml
+
+        blob = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001 —— 矩阵不可读时用兜底值，不让报告脚本直接崩掉
+        return ABLATION_BASE_FALLBACK
+    base = ((blob.get("ablations") or {}).get("base")) or ABLATION_BASE_FALLBACK
+    return str(base)
+
+
+def _ablation_pairs(entries: Sequence[Entry], base_id: str) -> list[tuple[str, str]]:
+    """entries 里出现的**每一个消融配置**（`config_id` 以 ``ABL_`` 开头）与其 base 的配对。
+
+    顺序按 entries 的出现顺序（manifest 的 order_index），保证多次重跑逐字节一致。
+    base 本身不会出现在这里（base 不是消融）。
+    """
+    out: list[tuple[str, str]] = []
+    for e in entries:
+        if e.role != "main":
+            continue
+        if not e.config_id.startswith(ABLATION_PREFIX):
+            continue
+        pair = (e.config_id, base_id)
+        if pair not in out:
+            out.append(pair)
+    return out
 
 
 def _process_metrics(run_dir: Path) -> dict[str, Any]:
@@ -478,6 +520,8 @@ def _fmt_scopes(scopes: Sequence[tuple[str, str]]) -> str:
 def _uncomputable_comparisons(
     entries: Sequence[Entry],
     comparisons: Sequence[dict[str, Any]],
+    *,
+    ablation_base: str | None = None,
 ) -> list[dict[str, Any]]:
     """列出**预注册了、但一条都没算出来**的次比较（`compare()` 返回 None 被静默丢弃的那些）。"""
     produced: set[str] = {str(r.get("comparison")) for r in comparisons}
@@ -485,6 +529,9 @@ def _uncomputable_comparisons(
     planned: list[tuple[str, str, str]] = [
         (a_id, b_id, "") for a_id, b_id in (*PLANNED_MAIN, *PLANNED_SECONDARY)
     ] + list(PLANNED_TASK2)
+    # 消融 vs base 也走同一条披露路径：base 侧缺失时**不静默丢弃**。
+    base_id = ablation_base if ablation_base is not None else load_ablation_base()
+    planned += [(abl_id, base_id, "") for abl_id, base_id in _ablation_pairs(entries, base_id)]
     for a_id, b_id, b_variant in planned:
         label = f"{a_id} vs {b_id}" + (f"({b_variant})" if b_variant else "")
         if label in produced:
@@ -503,14 +550,22 @@ def _uncomputable_comparisons(
                 if e.role == "main" and e.config_id == b_id and e.variant == b_variant
             }
         )
+        if a_id.startswith(ABLATION_PREFIX):
+            reason = (
+                f"消融 {a_id} 跑在 {_fmt_scopes(a_scopes)}；其 base（{b_id}）"
+                f"只跑在 {_fmt_scopes(b_scopes)}；两侧无共同 (eval_set, split, track)，"
+                "compare() 返回 None。"
+            )
+        else:
+            reason = UNCOMPUTABLE_KNOWN.get(
+                label,
+                f"{a_id} 只跑在 {_fmt_scopes(a_scopes)}；{b_id} 只跑在 {_fmt_scopes(b_scopes)}；"
+                "两侧无共同 (eval_set, split)，compare() 返回 None。",
+            )
         out.append(
             {
                 "comparison": label,
-                "reason": UNCOMPUTABLE_KNOWN.get(
-                    label,
-                    f"{a_id} 只跑在 {_fmt_scopes(a_scopes)}；{b_id} 只跑在 {_fmt_scopes(b_scopes)}；"
-                    "两侧无共同 (eval_set, split)，compare() 返回 None。",
-                ),
+                "reason": reason,
                 "a_scopes": [f"{ev}:{sp}" for ev, sp in a_scopes],
                 "b_scopes": [f"{ev}:{sp}" for ev, sp in b_scopes],
             }
@@ -529,10 +584,11 @@ def _unscored_runs(entries: Sequence[Entry], results_dir: Path) -> list[dict[str
         has_metrics = (results_dir / f"metrics_{run_id}.json").exists()
         if has_scores and has_metrics:
             continue
-        if e.config_id.startswith("ABL_"):
+        if e.config_id.startswith(ABLATION_PREFIX):
             reason = (
-                "本次未产出分数：消融配置不在预注册 §6 的计划比较清单里，"
-                "因此本轮没有任何配对比较会调用它打分（run 本身已跑完并有 items.jsonl 成本指标）。"
+                "本次未产出分数：消融配置虽已进入「消融 vs base」比较清单，"
+                "但其 base 侧在同一 (eval_set, split, track) 上没有条目，"
+                "未触发打分（run 本身已跑完并有 items.jsonl 成本指标）。"
             )
         elif e.config_id == "B1":
             reason = (
@@ -917,6 +973,37 @@ def main(argv: Sequence[str] | None = None) -> int:
             if row is not None:
                 comparisons.append(row)
 
+    # ---- 消融 vs base（新增比较；base 取自 configs/experiment_matrix.yaml 的 ablations.base）
+    # a = 消融、b = base；沿用 compare() 同一套 unit / 配对 bootstrap / CI / significant 口径。
+    # 放在计划比较之后 → 已有比较行的顺序与内容**逐字节不变**。
+    ablation_base = load_ablation_base()
+    for abl_id, base_id in _ablation_pairs(entries, ablation_base):
+        abl_scopes = sorted(
+            {
+                (e.eval_set, e.split, e.track)
+                for e in entries
+                if e.role == "main" and e.config_id == abl_id
+            }
+        )
+        for eval_set, split, track in abl_scopes:
+            key = (abl_id, base_id, "", eval_set, split, track)
+            if key in seen:
+                continue
+            seen.add(key)
+            row = compare(
+                entries,
+                a_id=abl_id,
+                b_id=base_id,
+                eval_set=eval_set,
+                split=split,
+                track=track,
+                results_dir=results_dir,
+                n_boot=args.n_boot,
+                boot_seed=args.boot_seed,
+            )
+            if row is not None:
+                comparisons.append(row)
+
     # ---- 成本/效率
     process_rows: list[dict[str, Any]] = []
     for e in entries:
@@ -952,7 +1039,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     contracts = contract_gate(entries, results_dir=results_dir)
 
     # ---- 披露（独立审计要求；不改动任何已算出的统计量）
-    uncomputable = _uncomputable_comparisons(entries, comparisons)
+    uncomputable = _uncomputable_comparisons(entries, comparisons, ablation_base=ablation_base)
     unscored = _unscored_runs(entries, results_dir)
     effect_vs_noise = _effect_vs_noise_floor(comparisons, floors)
     disclosures = build_disclosures(
