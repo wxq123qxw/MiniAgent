@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_O8tjM0HPy4YeRLhSIlNE6359", "function": {"arguments": "{\"content\": \"翻译两句：1) 一品高官人道好，多少事，碎心田。2) 一品高官人道好，多少事\", \"section\": \"draft\"}", "name": "notes_write"}, "type": "function", "index": 0}]}

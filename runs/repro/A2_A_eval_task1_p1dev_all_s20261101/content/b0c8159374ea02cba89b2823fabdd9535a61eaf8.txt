@@ -1,0 +1,1 @@
+{"content": "<tool_call>\n{\"name\": \"submit_answer\", \"arguments\": {\"idx\": 17, \"ans_qa_words\": {\"徊徨\": \"犹豫不决的样子\", \"月皎\": \"月光明亮\"}}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}}\n</tool_call>", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": null, "reasoning": null}

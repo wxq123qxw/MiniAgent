@@ -1,0 +1,1 @@
+{"content": "<tool_call>\n{\"name\": \"submit_answer\", \"arguments\": {\"idx\": 12, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"除非问取黄鹂\": \"除非问一问黄鹂鸟\", \"若有人知春去处\": \"如果有知道春天去了哪里\"}}, \"choose_id\": \"\"}}\n</tool_call>", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": null, "reasoning": null}

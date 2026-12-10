@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_fL8oA5UGFnJpvXdaskSX6280", "function": {"arguments": "{\"answer\": \"从北方燕地飞来的大雁，暗含漂泊无定之意。\", \"kind\": \"word\", \"question\": \"燕（yān）雁\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

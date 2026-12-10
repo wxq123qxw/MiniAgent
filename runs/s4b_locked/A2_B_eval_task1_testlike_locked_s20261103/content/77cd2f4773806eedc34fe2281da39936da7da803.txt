@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_BjEd6IYU2GYNTYZkCbZN1585", "function": {"arguments": "{\"answer\": \"词牌名，指本首词所采用的曲调名称。\", \"kind\": \"word\", \"question\": \"采桑子\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

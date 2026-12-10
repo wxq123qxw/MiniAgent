@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_6FUAC8aRdkLKdQ9RVn4o1831", "function": {"arguments": "{\"answer\": \"形容草木生长得十分茂盛的样子。\", \"kind\": \"word\", \"question\": \"萋萋\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

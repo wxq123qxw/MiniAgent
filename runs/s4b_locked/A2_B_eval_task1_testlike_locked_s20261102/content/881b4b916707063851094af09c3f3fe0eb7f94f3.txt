@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_JWZO3wGtyeeye4vCnpJs1663", "function": {"arguments": "{\"content\": \"扫尽浮云风不定，未放扁舟夜渡。风浩荡，欲飞举。\"}", "name": "poem_structure"}, "type": "function", "index": 0}]}

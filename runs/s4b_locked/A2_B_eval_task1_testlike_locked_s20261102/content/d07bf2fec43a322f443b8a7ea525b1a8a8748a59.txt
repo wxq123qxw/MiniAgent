@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_CtNExsI5FNIPh7PnFYpP4659", "function": {"arguments": "{\"answer\": \"指男女之间相思爱慕的情意，常含幽怨。\", \"kind\": \"word\", \"question\": \"春心\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

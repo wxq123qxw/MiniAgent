@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-ae18283e7136ba84", "function": {"arguments": "{\"idx\": 24, \"ans_qa_words\": {\"大白\": \"指酒杯，引用李白诗句‘举大白’之意\", \"耿\": \"明亮的样子，形容夜空中星星稀疏而明亮\"}}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

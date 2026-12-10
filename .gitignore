@@ -2,7 +2,6 @@
 .venv/
 __pycache__/
 *.pyc
-runs/**/content/
 runs/**/states/
 web/node_modules/
 web/dist/

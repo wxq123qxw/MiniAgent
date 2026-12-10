@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_81n8mVp4ncHebDiWfT978138", "function": {"arguments": "{\"answer\": \"告别，离开某地或某人，表示辞别之意。\", \"kind\": \"word\", \"question\": \"辞\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

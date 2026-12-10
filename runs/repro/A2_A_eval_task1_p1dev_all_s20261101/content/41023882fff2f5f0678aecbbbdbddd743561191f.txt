@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-9a22b93d51498ef3", "function": {"arguments": "{\"idx\": 16, \"ans_qa_words\": {\"强乐\": \"勉强寻欢作乐\", \"黯黯\": \"阴沉沉的\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

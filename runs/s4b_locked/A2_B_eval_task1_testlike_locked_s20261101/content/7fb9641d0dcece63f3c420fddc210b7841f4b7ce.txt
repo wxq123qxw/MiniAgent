@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_3BauxX4BQAra3XB1LcSg9212", "function": {"arguments": "{\"content\": \"盈盈微步凌波袜。东风笑倚天涯阔。东风笑倚天涯阔。\"}", "name": "poem_structure"}, "type": "function", "index": 0}]}

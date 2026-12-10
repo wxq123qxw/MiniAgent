@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-be26d07a53ce55c1", "function": {"arguments": "{\"idx\": 10, \"ans_qa_words\": {\"珍丛\": \"珍贵的花丛\", \"桃蹊\": \"桃花树下的小路\", \"楚宫倾国\": \"比喻极美的女子\"}}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

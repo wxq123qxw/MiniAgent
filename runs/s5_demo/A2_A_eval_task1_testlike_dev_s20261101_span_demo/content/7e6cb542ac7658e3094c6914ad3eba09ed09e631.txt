@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-ad9fe0460282ab0c", "function": {"arguments": "{\"idx\": 8, \"ans_qa_words\": {\"江\": \"长江\", \"浮云蔽日\": \"比喻奸臣当道，蒙蔽君王\", \"二水\": \"秦淮河和长江\"}}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

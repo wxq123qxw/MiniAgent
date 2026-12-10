@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-8216e06f1bf45c74", "function": {"arguments": "{\"idx\": 8, \"ans_qa_words\": {\"深林\": \"幽深的森林\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

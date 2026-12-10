@@ -1,0 +1,1 @@
+{"content": "<tool_call>\n{\"name\": \"submit_answer\", \"arguments\": {\"idx\": 2, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"洛阳亲友如相问\": \"如果洛阳的亲友问起我\", \"平明送客楚山孤\": \"清晨送别客人后，楚山显得孤独\"}}, \"choose_id\": \"\"}}\n</tool_call>", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": null, "reasoning": null}

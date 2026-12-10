@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-bf4a404b5a11bb56", "function": {"arguments": "{\"choose_id\": \"A\", \"idx\": 16, \"ans_qa_sents\": {}, \"ans_qa_words\": {}}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

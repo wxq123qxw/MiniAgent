@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_pln0XfDDtB1lBzr87nCq3256", "function": {"arguments": "{\"answer\": \"指深邃的宫门，这里借指郭给事所在的官署。\", \"kind\": \"word\", \"question\": \"洞门\"}", "name": "selfcheck"}, "type": "function", "index": 0}]}

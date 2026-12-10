@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-80ba64d3811bf586", "function": {"arguments": "{\"options\": {\"A\": \"决绝\", \"B\": \"忙碌\", \"C\": \"怀古\", \"D\": \"惜别\"}, \"answer_letter\": \"D\"}", "name": "emotion_check"}, "type": "function"}], "reasoning": null}

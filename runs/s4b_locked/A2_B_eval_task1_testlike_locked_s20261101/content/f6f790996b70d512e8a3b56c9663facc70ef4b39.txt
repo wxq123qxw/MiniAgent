@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_idhNV2IdlJc3r9xrkkQ80391", "function": {"arguments": "{\"options\": {\"A\": \"惆怅\", \"B\": \"怀念\", \"C\": \"苍凉\", \"D\": \"疲惫\"}, \"answer_letter\": \"A\"}", "name": "emotion_check"}, "type": "function", "index": 0}]}

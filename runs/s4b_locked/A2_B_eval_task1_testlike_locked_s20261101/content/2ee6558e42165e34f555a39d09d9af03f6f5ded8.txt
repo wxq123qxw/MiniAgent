@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_gkzsLVNaG45PaiuPA4Eq7249", "function": {"arguments": "{\"idx\": 128, \"ans_qa_words\": {\"社日\": \"古代祭祀土地神的节日，此日妇女停做针线活。\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function", "index": 0}]}

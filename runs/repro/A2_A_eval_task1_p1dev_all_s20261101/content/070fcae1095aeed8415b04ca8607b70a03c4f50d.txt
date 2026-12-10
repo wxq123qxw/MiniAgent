@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-a77ab38bc06bfa4a", "function": {"arguments": "{\"idx\": 19, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"唯只见、旧情衰谢\": \"只剩下往日的情意衰退了\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_OZWS7AHWbtvl9WEQd4gP5357", "function": {"arguments": "{\"idx\": 31, \"ans_qa_words\": {}, \"ans_qa_sents\": {}, \"choose_id\": \"D\"}", "name": "submit_answer"}, "type": "function", "index": 0}]}

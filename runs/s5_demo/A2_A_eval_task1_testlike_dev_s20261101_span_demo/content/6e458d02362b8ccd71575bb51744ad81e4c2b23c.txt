@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-ad6ddc339dec0fec", "function": {"arguments": "{\"idx\": 9, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"海鸥何事更相疑\": \"海鸥为何还要猜疑我呢\", \"漠漠水田飞白鹭\": \"广漠平旷的水田上空白鹭飞翔\"}}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

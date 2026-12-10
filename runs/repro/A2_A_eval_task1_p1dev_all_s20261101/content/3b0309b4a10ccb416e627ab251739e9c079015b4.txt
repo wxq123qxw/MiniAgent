@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-ab289dda3c50e262", "function": {"arguments": "{\"idx\": 3, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"待晓堂前拜舅姑\": \"等到天亮，在堂前拜见公婆\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

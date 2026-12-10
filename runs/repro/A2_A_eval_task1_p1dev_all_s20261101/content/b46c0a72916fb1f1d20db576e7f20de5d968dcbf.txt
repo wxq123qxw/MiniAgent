@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-b2a0bbb4fac3eabd", "function": {"arguments": "{\"idx\": 27, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"风乍起\": \"忽然间风刮起来了\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

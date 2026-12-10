@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_3q3oSyLVb6WEb0PUsfnE2265", "function": {"arguments": "{\"idx\": 45, \"ans_qa_words\": {\"值\": \"遇到，碰上\", \"中岁\": \"中年\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function", "index": 0}]}

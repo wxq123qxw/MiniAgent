@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-8f05063764dd3108", "function": {"arguments": "{\"idx\": 20, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"人生莫放酒杯干\": \"不要让酒杯空着，尽情饮酒\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

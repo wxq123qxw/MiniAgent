@@ -169,6 +169,17 @@ def b0n_resolved_config(
     )
 
 
+def compliance_note(track: str) -> str:
+    """按轨写 ``summary.json`` 的 ``compliance`` 字段。
+
+    B 轨必须自曝「闭源 / 不作为竞赛提交 / 不得与 A 轨混比」——副轨产物一旦被误当主轨，
+    合规结论就错了。文案与已补修的 B0N 副轨 summary **逐字一致**（含模型名）。
+    """
+    if str(track).upper() == "A":
+        return "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库"
+    return "副轨：闭源 DeepSeek（deepseek-v4-pro），不作为竞赛提交；不得与 A 轨数字混比"
+
+
 async def main_async(args: argparse.Namespace) -> int:
     # 先读**只读元信息**（拿 task / eval_set 名），再算 config_sha256，
     # 最后才带 guard 去读记录——locked 守卫靠 config_sha256 放行，顺序不能反。
@@ -317,7 +328,7 @@ async def main_async(args: argparse.Namespace) -> int:
         "cached_tokens": sum(int(m["cached_tokens"]) for m in metas),
         "cost_usd": round(sum(float(m["cost_usd"]) for m in metas), 6),
         "termination_counts": term,
-        "compliance": "主轨合规：开源 Qwen2.5-7B-Instruct（≤10B），无查询时检索，无向量库",
+        "compliance": compliance_note(args.track),
     }
     (out / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

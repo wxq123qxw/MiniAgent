@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-be44e5d1b6500688", "function": {"arguments": "{\"idx\": 4, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"灯下白头人\": \"在昏黄的灯光下，只有我这个满头白发的人\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-a73e883f77081faa", "function": {"arguments": "{\"idx\": 0, \"ans_qa_words\": {\"灵犀\": \"心灵相通\", \"送钩\": \"一种猜物游戏\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

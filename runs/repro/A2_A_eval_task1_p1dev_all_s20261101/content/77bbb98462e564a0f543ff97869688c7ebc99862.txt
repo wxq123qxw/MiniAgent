@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-991f2498528ddbc9", "function": {"arguments": "{\"idx\": 29, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"不教胡马度阴山\": \"不让胡人的骑兵越过阴山\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-a2cca707851bbbb1", "function": {"arguments": "{\"idx\": 17, \"ans_qa_words\": {\"徊徨\": \"犹豫不决的样子\", \"月皎\": \"月光明亮\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

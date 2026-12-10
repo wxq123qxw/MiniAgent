@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-a32a5147ec0d30d4", "function": {"arguments": "{\"idx\": 29, \"ans_qa_words\": {\"教\": \"不让\", \"但使\": \"只要\"}, \"ans_qa_sents\": {}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

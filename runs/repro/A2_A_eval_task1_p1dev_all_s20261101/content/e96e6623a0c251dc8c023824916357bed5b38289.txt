@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-adc45e6371219e81", "function": {"arguments": "{\"idx\": 5, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"离离原上草\": \"茂盛的野草生长在原野上\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

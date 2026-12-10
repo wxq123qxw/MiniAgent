@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_0Roc50ZBXXCPO3KMIURV0999", "function": {"arguments": "{\"content\": \"翻译两句：1) 商略黄昏雨。第四桥边 2) 第四桥边，拟共天随住\", \"section\": \"draft\"}", "name": "notes_write"}, "type": "function", "index": 0}]}

@@ -1,0 +1,1 @@
+{"content": null, "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-9fa36b29f59ede58", "function": {"arguments": "{\"idx\": 24, \"ans_qa_words\": {}, \"ans_qa_sents\": {\"举大白\": \"举起杯盏，听曲歌唱\"}, \"choose_id\": \"\"}", "name": "submit_answer"}, "type": "function"}], "reasoning": null}

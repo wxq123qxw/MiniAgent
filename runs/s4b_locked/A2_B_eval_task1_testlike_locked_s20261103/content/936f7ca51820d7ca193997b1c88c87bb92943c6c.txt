@@ -1,0 +1,1 @@
+{"content": "", "refusal": null, "role": "assistant", "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "call_00_77SHmT0Go8z8ivCl1emk7965", "function": {"arguments": "{\"content\": \"qa_sents 两句都含\\\"(身后意 一作：身后事)\\\"前缀，需逐字保留作为键。翻译时忽略校注括号，只译诗句本身。\", \"section\": \"plan\"}", "name": "notes_write"}, "type": "function", "index": 0}]}
