@@ -66,3 +66,8 @@ Copyright (c) 2026 Weng Xiaoqin
 | `jieba` | 中文分词 | MIT |
 | `fastapi` / `uvicorn` | 面板只读后端 | MIT / BSD |
 | `react` / `vite` / `tailwindcss` | 面板前端 | MIT |
+
+> **已知告警**：`web/` 的 devDependencies 中 `vite`（high）与 `esbuild`（moderate）有公开的安全告警。
+> 二者**仅影响本地开发服务器**（`npm run dev`），不影响 CI 构建产物与面板运行时；
+> 官方修复需升级 `vite` 至 8.x（semver major），本项目评估后**暂不升级**。
+> 详见 `docs/门禁记录.md` 与发布指南的对应章节。
