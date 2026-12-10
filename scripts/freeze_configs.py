@@ -37,6 +37,27 @@
 sha256**（与 ``gold`` 侧的白名单校验口径一致）。
 
 **不读任何凭证**：只读 ``configs/`` / ``artifacts/eval/`` / ``docs/`` 下的只读资产。
+
+**追加模式 ``--append-b-locked``（副轨 B locked 补跑）**
+
+用户于 2026-12-10 授权「副轨 B 也要补跑 locked」。本模式**只生成与校验白名单**，
+**绝不执行任何 locked / ``task2_official_125`` 的 run，也不读任何 locked 记录内容**
+（仍然只经 ``load_eval_set_meta`` 读评测集元信息）。
+
+它追加 12 条条目：``config_id ∈ {A2, LG2, B0, B0N}`` × ``seed ∈ {20261101, 20261102, 20261103}``，
+``track="B"`` / ``eval_set="eval_task1_testlike"`` / ``split="locked"`` / ``role="main"``
+（``B0N`` 的 ``b0n_n=6``）。
+
+**为什么用 seed 作「运行身份」**：副轨 B（DeepSeek）**不向 API 传 seed**
+（``sampling.seed=None``），但 seed 仍然进 ``config_sha256`` 的哈希载荷
+（``seeds=[seed]``）。因此 3 次重复必须取**不同的 seed 值**，否则 12 个 run 的
+``config_sha256`` 会完全相同，按 sha 去重后只剩 4 条，白名单就再也区分不出「哪一次重复」。
+统计口径不变：先对每个 item 取 3 次均值，再**只在 item 维度** bootstrap。
+
+**合并口径**：原有 23 条 A 轨条目**一个字节都不改**（逐字段原样保留），12 条 B 轨条目
+**追加**在其后；按 ``config_sha256`` 去重。``config_sha256`` 仍然**只经
+``resolved_for_entry(entry, meta)`` 算出**（复用各 runner 的构造函数），不另写入参拼装。
+顶层 ``preregistration_ref`` / ``locked_set_sha256`` 仍是有效 sha256（文件内容哈希）。
 """
 from __future__ import annotations
 
@@ -71,7 +92,7 @@ from miniagent.runners.run_matrix import build_plan, load_matrix  # noqa: E402
 from miniagent.runners.run_trivial import trivial_resolved_config  # noqa: E402
 
 #: 本脚本版本（写进白名单，便于追溯口径版本）。
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 
 EVAL_DIR = ROOT / "artifacts" / "eval"
 SCHEMA_PATH = EVAL_DIR / "FROZEN_CONFIGS.schema.json"
@@ -94,6 +115,34 @@ B0N_N = 6
 
 #: 「空工具集」的固定 sha（无工具基线的 ``toolset_sha256`` 口径，见模块文档）。
 EMPTY_TOOLSET_SHA256 = sha256_text(canonical_json({}))
+
+# ------------------------------------------------------------------ 副轨 B locked 补跑
+#: 副轨 B 补跑 locked 的配置（用户 2026-12-10 授权）；**不包含** task2_official_125。
+B_TRACK_CONFIGS: tuple[str, ...] = ("A2", "LG2", "B0", "B0N")
+
+#: 各配置的 framework（与 ``configs/experiment_matrix.yaml`` 一致）。
+B_TRACK_FRAMEWORKS: dict[str, str] = {
+    "A2": "miniagent",
+    "LG2": "langgraph",
+    "B0": "none",
+    "B0N": "none",
+}
+
+#: 3 次重复的**运行身份**（B 轨不向 API 传 seed，所以必须用不同 seed 区分 run）。
+B_TRACK_SEEDS: tuple[int, ...] = (20261101, 20261102, 20261103)
+
+#: 副轨补跑的评测集与切分（**只有** task1 testlike locked，不碰官方 125）。
+B_TRACK_EVAL_SET = "eval_task1_testlike"
+B_TRACK_SPLIT = "locked"
+
+#: 条目内说明字段（schema 的 ``allowed[]`` 项是 ``additionalProperties: true``，可放）。
+B_TRACK_AMENDMENT_NOTE = (
+    "用户 2026-12-10 授权的副轨 B locked 补跑（仅白名单登记；本脚本不执行任何 run）。"
+    "3 次重复用 seed 作运行身份：B 轨（DeepSeek）不向 API 传 seed（sampling.seed=None），"
+    "若 3 次重复共用同一 seed，12 个 run 的 config_sha256 会完全相同、白名单去重后只剩 4 条；"
+    "统计口径不变——先对每个 item 取 3 次均值，再只在 item 维度 bootstrap。"
+    "副轨闭源（DeepSeek），不作为竞赛提交；不得触碰 task2_official_125。"
+)
 
 
 # ------------------------------------------------------------------ 基础工具
@@ -303,6 +352,94 @@ def _compliance_for(resolved: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# ------------------------------------------------------------------ 副轨 B locked 补跑
+def build_b_track_entries() -> list[dict[str, Any]]:
+    """副轨 B locked 补跑的 **12 条**执行条目（形状与 ``build_plan`` 的条目一致）。
+
+    **只登记配置身份**——本函数不接触任何 locked 记录，也不执行 run。
+    """
+    entries: list[dict[str, Any]] = []
+    for cid in B_TRACK_CONFIGS:
+        for seed in B_TRACK_SEEDS:
+            entries.append(
+                {
+                    "config_id": cid,
+                    "track": "B",
+                    "eval_set": B_TRACK_EVAL_SET,
+                    "split": B_TRACK_SPLIT,
+                    "seed": int(seed),
+                    "variant": "",
+                    "role": "main",
+                    "framework": B_TRACK_FRAMEWORKS[cid],
+                    "b0n_n": B0N_N,
+                }
+            )
+    return entries
+
+
+def collect_b_track_items(frozen_at: str) -> list[dict[str, Any]]:
+    """算副轨 B 的 12 条白名单条目（``config_sha256`` **只经** ``resolved_for_entry``）。"""
+    harness_contract_sha256 = sha256_file(LOCK_PATH)
+    locked_set_content = LOCKED_SHA_PATH.read_text(encoding="utf-8").strip()
+    meta: dict[str, Any] | None = None
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for entry in build_b_track_entries():
+        if meta is None:
+            # 只读评测集**元信息**（不物化记录、不碰金标）。
+            meta = load_eval_set_meta(B_TRACK_EVAL_SET)
+        resolved = resolved_for_entry(entry, meta)
+        sha = str(resolved["config_sha256"])
+        if sha in seen:
+            continue
+        seen.add(sha)
+        cid = str(entry["config_id"])
+        items.append(
+            {
+                "config_id": cid,
+                "track": str(resolved["track"]),
+                "framework": str(resolved["framework"]),
+                "task": str(resolved["task"]),
+                "eval_set": str(resolved["eval_set"]),
+                "split": str(resolved["split"]),
+                "config_sha256": sha,
+                "harness_contract_sha256": harness_contract_sha256,
+                "toolset_sha256": toolset_sha256_field(resolved),
+                "tools_sha256_by_role": tools_sha256_by_role_field(resolved),
+                "system_prompt_sha256": system_prompt_sha256_field(resolved),
+                "seeds": [int(s) for s in (resolved.get("seeds") or [])],
+                "frozen_at": frozen_at,
+                "plan_roles": [str(entry.get("role") or "main")],
+                "locked_set_fingerprint": locked_set_content,
+                "preregistered_comparison": _b_comparison_for(cid),
+                "compliance": _b_compliance_for(resolved),
+                "amendment_note": B_TRACK_AMENDMENT_NOTE,
+            }
+        )
+    return items
+
+
+def _b_comparison_for(config_id: str) -> str:
+    return {
+        "A2": "副轨 B 复现主比较（track B）：A2 vs B0 / B0N / LG2",
+        "LG2": "副轨 B 复现拓扑受控对照（track B）：A2 vs LG2",
+        "B0": "副轨 B 复现单次直答基线（track B）：A2 vs B0",
+        "B0N": "副轨 B 复现计算量对齐对照（track B）：A2 vs B0N",
+    }.get(config_id, "")
+
+
+def _b_compliance_for(resolved: dict[str, Any]) -> dict[str, Any]:
+    compliance = _compliance_for(resolved)
+    compliance.update(
+        {
+            "closed_source": True,
+            "not_for_competition": True,
+            "note": "副轨闭源（DeepSeek），不作为竞赛提交",
+        }
+    )
+    return compliance
+
+
 # ------------------------------------------------------------------ 白名单文件
 def build_document(items: list[dict[str, Any]], frozen_at: str) -> dict[str, Any]:
     return {
@@ -370,12 +507,41 @@ def write_document(doc: dict[str, Any]) -> None:
     )
 
 
-def run_check() -> int:
-    """只校验：现有白名单与**当前**重算结果一致（且过 schema）。"""
+def _read_existing() -> dict[str, Any] | None:
+    """读现有白名单（不存在则返回 ``None``）。"""
     if not OUT_PATH.exists():
+        return None
+    return json.loads(OUT_PATH.read_text(encoding="utf-8"))
+
+
+def merge_items(*groups: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """按 ``config_sha256`` 去重合并多组条目（**先出现的优先**，顺序保持）。"""
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for group in groups:
+        for item in group:
+            sha = str(item["config_sha256"])
+            if sha in seen:
+                continue
+            seen.add(sha)
+            merged.append(item)
+    return merged
+
+
+def _diff_fields(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
+    """两个条目里**取值不同**的键（并集口径，缺键也算不同）。"""
+    return [key for key in sorted(set(old) | set(new)) if old.get(key) != new.get(key)]
+
+
+def run_check(require_b: bool = False) -> int:
+    """只校验：现有白名单与**当前**重算结果一致（且过 schema）。
+
+    ``require_b=True`` 时额外要求副轨 B 的 12 条补充条目**全部在册**。
+    """
+    existing = _read_existing()
+    if existing is None:
         print(f"[freeze_configs] 缺少白名单：{OUT_PATH.relative_to(ROOT)}")
         return 1
-    existing = json.loads(OUT_PATH.read_text(encoding="utf-8"))
     problems = validate_document(existing)
     if problems:
         print("[freeze_configs] 现有白名单不合法：")
@@ -384,58 +550,156 @@ def run_check() -> int:
         return 1
 
     frozen_at = str(existing.get("created_at") or utc_now())
-    items, dist = collect_allowed(frozen_at)
-    expected = build_document(items, frozen_at)
+    a_items, dist = collect_allowed(frozen_at)
+    b_items = collect_b_track_items(frozen_at)
+    expected = build_document(merge_items(a_items, b_items), frozen_at)
 
     mismatches: list[str] = []
     for key in ("preregistration_ref", "locked_set_sha256", "hash_algorithm"):
         if existing.get(key) != expected.get(key):
             mismatches.append(f"{key}: 现有 {existing.get(key)} ≠ 重算 {expected.get(key)}")
     existing_by_sha = {a["config_sha256"]: a for a in existing.get("allowed") or []}
-    expected_by_sha = {a["config_sha256"]: a for a in items}
-    for sha, item in expected_by_sha.items():
+    a_by_sha = {a["config_sha256"]: a for a in a_items}
+    b_by_sha = {b["config_sha256"]: b for b in b_items}
+    for sha, item in a_by_sha.items():
         old = existing_by_sha.get(sha)
         if old is None:
             mismatches.append(f"缺少条目 {sha}（{item['config_id']} {item['eval_set']}:{item['split']}）")
             continue
-        for key in (
-            "config_id",
-            "track",
-            "framework",
-            "task",
-            "eval_set",
-            "split",
-            "harness_contract_sha256",
-            "toolset_sha256",
-            "tools_sha256_by_role",
-            "system_prompt_sha256",
-            "seeds",
-        ):
-            if old.get(key) != item.get(key):
-                mismatches.append(f"{sha[:12]}… {key}: 现有 {old.get(key)} ≠ 重算 {item.get(key)}")
-    for sha in existing_by_sha:
-        if sha not in expected_by_sha:
-            mismatches.append(f"多余条目 {sha}（不在当前计划里）")
+        for key in _diff_fields(old, item):
+            mismatches.append(f"{sha[:12]}… {key}: 现有 {old.get(key)} ≠ 重算 {item.get(key)}")
+    for sha, old in existing_by_sha.items():
+        if sha in a_by_sha:
+            continue
+        if sha in b_by_sha:
+            for key in _diff_fields(old, b_by_sha[sha]):
+                mismatches.append(
+                    f"{sha[:12]}… {key}: 现有 {old.get(key)} ≠ 重算 {b_by_sha[sha].get(key)}"
+                )
+            continue
+        mismatches.append(f"多余条目 {sha}（不在当前计划里）")
+    if require_b:
+        for sha, item in b_by_sha.items():
+            if sha not in existing_by_sha:
+                mismatches.append(
+                    f"缺少副轨 B 条目 {sha[:12]}…（{item['config_id']} seeds={item['seeds']}）"
+                )
 
     if mismatches:
         print("[freeze_configs] 校验失败：")
         for problem in mismatches:
             print(f"  - {problem}")
         return 1
+    all_dist: dict[str, int] = dict(dist)
+    for item in b_items:
+        all_dist[item["config_id"]] = all_dist.get(item["config_id"], 0) + 1
     print(
-        f"[freeze_configs] 校验通过：{len(items)} 条白名单，"
-        f"config_id 分布 {dist}。"
+        f"[freeze_configs] 校验通过：现有 {len(existing_by_sha)} 条白名单"
+        f"（在册 A 轨 {len(a_items)} 条 / 副轨 B {len(b_items)} 条），"
+        f"config_id 分布 {all_dist}。"
     )
+    return 0
+
+
+def run_append_b_locked(check: bool = False) -> int:
+    """``--append-b-locked``：把副轨 B locked 补跑的 12 条条目**追加**进白名单。
+
+    **只生成 / 校验白名单**，绝不执行任何 locked / ``task2_official_125`` 的 run，
+    也不读任何 locked 记录内容。原有 A 轨条目**逐字段原样保留**。
+    """
+    existing = _read_existing()
+    if existing is None:
+        print(
+            "[freeze_configs] 缺少既有白名单：请先运行 "
+            "python scripts/freeze_configs.py 生成 A 轨白名单，再追加副轨 B 条目。"
+        )
+        return 1
+    problems = validate_document(existing)
+    if problems:
+        print("[freeze_configs] 现有白名单不合法：")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+
+    frozen_at = str(existing.get("created_at") or utc_now())
+    a_items, _dist = collect_allowed(frozen_at)
+    b_items = collect_b_track_items(frozen_at)
+
+    # fail-closed：现有 A 轨条目必须与重算一致（否则说明配置已漂移，不得静默追加）。
+    existing_by_sha = {a["config_sha256"]: a for a in existing.get("allowed") or []}
+    blockers: list[str] = []
+    for key in ("preregistration_ref", "locked_set_sha256"):
+        want = sha256_file(PREREG_PATH) if key == "preregistration_ref" else sha256_file(LOCKED_SHA_PATH)
+        if existing.get(key) != want:
+            blockers.append(f"{key}: 现有 {existing.get(key)} ≠ 当前文件 {want}")
+    for item in a_items:
+        sha = item["config_sha256"]
+        old = existing_by_sha.get(sha)
+        if old is None:
+            blockers.append(f"现有白名单缺少 A 轨条目 {sha[:12]}…（{item['config_id']}）")
+            continue
+        for key in _diff_fields(old, item):
+            blockers.append(
+                f"{sha[:12]}… {key}: 现有 {old.get(key)} ≠ 重算 {item.get(key)}"
+            )
+    if blockers:
+        print("[freeze_configs] 现有白名单与重算不一致（已中止，未写盘）：")
+        for problem in blockers:
+            print(f"  - {problem}")
+        return 1
+
+    if check:
+        return run_check(require_b=True)
+
+    merged = merge_items(existing.get("allowed") or [], b_items)
+    doc = build_document(merged, frozen_at)
+    problems = validate_document(doc)
+    if problems:
+        print("[freeze_configs] 追加后的白名单不合法（已中止，未写盘）：")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+
+    write_document(doc)
+    print(f"[freeze_configs] 已写 {OUT_PATH.relative_to(ROOT)}（script v{SCRIPT_VERSION}）")
+    print(
+        f"[freeze_configs] 白名单条目数：{len(merged)}"
+        f"（A 轨 {len(a_items)} 条 + 追加副轨 B {len(b_items)} 条）"
+    )
+    print("[freeze_configs] 追加的副轨 B 条目：")
+    for item in b_items:
+        print(
+            f"  - {item['config_id']:<4} track={item['track']} "
+            f"{item['eval_set']}:{item['split']:<7} seed={item['seeds']} "
+            f"sha={item['config_sha256'][:16]}…"
+        )
     return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="生成 / 校验 FROZEN_CONFIGS.json 冻结白名单")
     parser.add_argument("--check", action="store_true", help="只校验，不写盘")
+    parser.add_argument(
+        "--append-b-locked",
+        action="store_true",
+        help="追加副轨 B locked 补跑的 12 条白名单条目（只生成/校验，绝不跑 run）",
+    )
     args = parser.parse_args(list(argv) if argv is not None else None)
 
-    frozen_at = utc_now()
-    items, dist = collect_allowed(frozen_at)
+    if args.append_b_locked:
+        return run_append_b_locked(check=args.check)
+
+    existing = _read_existing()
+    frozen_at = str(existing.get("created_at")) if existing else utc_now()
+    a_items, dist = collect_allowed(frozen_at)
+    b_items = collect_b_track_items(frozen_at)
+    # 默认模式（重建 A 轨白名单）若现有文件已含副轨 B 补充条目，则**原样保留**它们
+    # （否则一次普通重建就会把授权过的补充条目抹掉）。
+    b_shas = {b["config_sha256"] for b in b_items}
+    keep_b = bool(existing) and any(
+        a["config_sha256"] in b_shas for a in existing.get("allowed") or []
+    )
+    items = merge_items(a_items, b_items if keep_b else [])
     doc = build_document(items, frozen_at)
     problems = validate_document(doc)
     if problems:
