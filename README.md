@@ -28,7 +28,7 @@
    └────┬─────┘  │  +回灌     │                                  │(非拓扑受控)│ (同A2拓扑)│
         │        └──────────┘                                   └──────────┘  └──────────┘
    ┌────▼─────┐  ┌──────────┐  ┌──────────┐
-   │  Tools   │  │  Memory  │  │  Trace   │  span / writer（已实现，S4 未接线）
+   │  Tools   │  │  Memory  │  │  Trace   │  span / writer（已接线，demo run 带真实 span）
    │ 终端工具  │  │ A3 经验表 │  └──────────┘
    │submit_.. │  └──────────┘
    └──────────┘
@@ -40,7 +40,7 @@
                                           │
    ┌──────────────────────────────────────▼───────────────────────────┐
    │  Trace 面板 web/**（FastAPI 只读后端 + React 前端）                │
-   │  执行树 / 甘特 / 成本 / 双 run 对比 —— 当前只能到 item 级            │
+   │  执行树 / 甘特 / 成本 / 双 run 对比 —— 无 span 的 run 只到 item 级   │
    └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -71,7 +71,12 @@ P2_MiniAgent/
 ├── artifacts/eval/           # 冻结评测集 + LOCKED.sha256 + MANIFEST + 访问日志
 ├── runs/s4/                  # 47 个 run（41 main + 6 drift），逐 run summary/items/records
 ├── runs/s4_extra/            # 2 个 off-manifest 补充运行（dev/p1dev 的 B0 对照）
+├── runs/s4a/                 # A 轨消融 12 条 manifest（A2 dev 基线 + 7 臂 + 4 条只读引用）
+├── runs/s4b/                 # 副轨 B dev 25 个 run（45 条 dev，含 14 个消融臂）
+├── runs/s4b_locked/          # 副轨 B locked 12 个 run（104 条 locked × 3 次重复）
+├── runs/s5_demo/             # span demo run（带真实 spans.jsonl + content sidecar）
 ├── results/                  # scores / metrics / s4_comparisons / s4_summary / s4_process / s4_drift / s4_contract
+│                             #   + s4a_*（A 轨消融）/ s4b_*（副轨 dev）/ s4b_locked_*（副轨 locked）+ NOTICE
 ├── scripts/                  # 冻结、校验、远程、复现脚本
 ├── tests/                    # 34 个测试文件（10,083 行），含 P1 口径回归
 ├── web/                      # FastAPI 只读后端 + React 18 面板 + 截图证据
@@ -92,6 +97,7 @@ P2_MiniAgent/
 | **S4** 实验矩阵与统计 | 冻结矩阵 47 条全部跑完（失败 0）、配对 bootstrap 17 项比较、噪声底与漂移对照、披露 D1–D9 | `runs/s4/`（47 run）、`results/s4_*`（5 个文件）、`docs/预注册.md` |
 | **S5** Trace 面板 | FastAPI 只读后端 + React 面板（执行树 / 甘特 / 成本 / 双 run 对比）+ 1440/375 两视口截图 | `web/`、`web/screenshots/`、`tests/unit/test_panel_api.py` |
 | **S6** 收尾文档 | 面向评审的 README 与对照实验报告 | `README.md`、`docs/对照实验报告.md` |
+| **补跑**（2026-12-10，用户「都要补」） | ① 副轨 B dev **25 run** + locked **12 run**；② 原先 16 个未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑）；③ `ABL_THINKING_HIGH` / `ABL_FLASH` 已实现并实跑；④ span 接线（真实 `TraceWriter`） | `runs/s4a/` `runs/s4b/` `runs/s4b_locked/` `runs/s5_demo/`、`results/s4a_*` `s4b_*` `s4b_locked_*`、`docs/门禁记录.md`「补跑阶段」 |
 
 ---
 
@@ -198,16 +204,16 @@ $env:PYTHONPATH='src'
 
 ## 8. 已知限制
 
-完整清单见 [`docs/门禁记录.md`](docs/门禁记录.md) 的 S4 / S5 章节，此处只列最影响结论解读的：
+完整清单见 [`docs/门禁记录.md`](docs/门禁记录.md) 的 S4 / S5 / 「补跑阶段」章节，此处只列最影响结论解读的：
 
 1. **契约门禁不可裁定**：§8.2 在 3 个 seed 上未通过，token 判据受 LG2 记账缺陷污染（代码已修、**未重跑**）→ LG2 的 token / 成本数字不可用；`tool_calls` 两侧口径不可比；`calls_equal=false` 是真实差异（逐 item 轨迹分叉，总量 537 vs 547）。→ **`A2 vs LG2` 的分数只作参考**。
 2. **口径差异**：S4 的 item 分 ≠ P1 语料级聚合，**不能**与 P1 锚点（0.5668 / 0.6175）直接比。
 3. **p1dev 缺 clean-29**（方案 §3 要求）→ p1dev 结论不可作主结论；dev / p1dev 一律非主结论。
-4. **可观测性「有模型无数据」**：`run_agent` 用 `NullTraceWriter`，S4 的 47 个 run 全部无 `spans.jsonl`（`/api/runs` 的 `n_with_spans=0`、磁盘文件数 0）→ 面板只能到 item 级；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**；span 通道只在合成夹具上验证过。
+4. **可观测性：多数 run 仍「有模型无数据」**：`run_agent` 现已接真实 `TraceWriter`，但 S4 / s4a / s4b 的绝大多数 run 是**在接线之前跑的**，磁盘上没有 `spans.jsonl` → 这些 run 的面板**仍只能到 item 级**；**甘特不是时间分布证据**（合成轴），**成本瀑布不是按角色/按轮次成本证据**。只有 `runs/s5_demo/` 的 demo run 带真实 span 树（115 span / 树深 4 / content 54 文件），**span 通道已在真实 run 上验证**，但覆盖仅此一条。
 5. **LangGraph 侧延迟未记录**（`latency_ms=0`）→ 延迟维度**不可比**，面板在任一侧未记录时不做差。
-6. **未跑**：副轨 DeepSeek；消融 `ABL_THINKING_HIGH` / `ABL_FLASH`（受额度限制）。报告不以任何措辞暗示已覆盖。
+6. **副轨（闭源 DeepSeek）已跑但不作竞赛提交**：副轨 B dev **25 run** + locked **12 run** 已实跑，`ABL_THINKING_HIGH` / `ABL_FLASH` 与 16 个原未跑消融**全部实现**（14 个在 B 轨实跑、7 个在 A 轨实跑，其中 `TEMP_0` / `SEED_FIXED_OFF` 因 B 轨是空操作只跑在 A 轨）；但副轨为**闭源商业模型**，其数字**不作为竞赛提交、不得与 A 轨数字混比**；副轨 locked 无 seed 噪声底（改用 B0 三次重复的重复方差 0.041 判定），契约门禁**不可裁定**。逐项状态见 `docs/门禁记录.md` 的「未跑项现状」清单。
 7. **未打分 run**：8 个（消融配置不在预注册比较清单内；TRIV 的 dev/p1dev 变体无对照方），清单见 `results/s4_summary.json` 的 `unscored_runs` 与 `results/s4_comparisons.md` D2。
-8. **其他**：LG1 未实现基于 token 使用率的降级级别；LG2 未实现每角色调用上限与 token 预检裁剪；manifest 里 `cached` 条目 `wall_seconds=0`；B0N 的 N=6 由 dev 先导估计；单进程全量测试偶发原生崩溃未证伪；`results/metrics_LG2_*.json` 仍是记账修复前的旧口径。
+8. **其他**：LG1 未实现基于 token 使用率的降级级别；LG2 未实现每角色调用上限与 token 预检裁剪；manifest 里 `cached` 条目 `wall_seconds=0`；B0N 的 N=6 由 dev 先导估计；单进程全量测试偶发原生崩溃未证伪；`results/metrics_LG2_*.json` 仍是记账修复前的旧口径；`runs/s4b/` 下 dev 的 `B0N_B` / `B2_B` / `B3_B` 三个 run 的 `compliance` 字段仍是主轨文案（副轨 locked 的 12 个 run 已全部改正）。
 
 ---
 
@@ -215,9 +221,10 @@ $env:PYTHONPATH='src'
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/对照实验报告.md`](docs/对照实验报告.md) | 6 维对照表、失败模式分布、17 项比较、噪声底与漂移、契约门禁、诚实结论 |
-| [`docs/预注册.md`](docs/预注册.md) | 跑实验**之前**冻结的预注册（比较清单、判定规则、必披露的不对称） |
-| [`docs/门禁记录.md`](docs/门禁记录.md) | S0–S5 的全部决策、偏离、已知限制（唯一事实来源） |
+| [`docs/对照实验报告.md`](docs/对照实验报告.md) | 6 维对照表、失败模式分布、17 项比较、噪声底与漂移、契约门禁、诚实结论、补跑（副轨 B 与消融矩阵） |
+| [`docs/预注册.md`](docs/预注册.md) | 跑实验**之前**冻结的预注册（比较清单、判定规则、必披露的不对称）——**S4 冻结件，本次未改** |
+| [`docs/门禁记录.md`](docs/门禁记录.md) | S0–S5 的全部决策、偏离、已知限制，以及「补跑阶段」阶段 1–5 的完整记录（唯一事实来源） |
 | [`docs/复盘与踩坑.md`](docs/复盘与踩坑.md) | 31 条踩坑（环境 / vLLM / 口径 / 记账 / 门禁 / Agent 协作） |
+| [`results/s4b_NOTICE.md`](results/s4b_NOTICE.md) / [`results/s4b_locked_NOTICE.md`](results/s4b_locked_NOTICE.md) | 副轨 B（闭源 DeepSeek）的合规与口径声明：**不作为竞赛提交**、不得与 A 轨混比、无 seed 噪声底 |
 | `configs/experiment_matrix.yaml` | 冻结的实验矩阵（v1.1） |
 | `configs/harness_contract.json` | 两套框架共用的 harness 契约 |
