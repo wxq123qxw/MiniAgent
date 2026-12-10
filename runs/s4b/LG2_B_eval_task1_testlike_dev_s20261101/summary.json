@@ -1,0 +1,36 @@
+{
+  "run_id": "LG2_B_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "44460595e45122a065ec3c9fe3d16d524713e273e004cbfe27804ea09b023ae8",
+  "config_id": "LG2",
+  "framework": "langgraph",
+  "backend": "langgraph",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 75.89,
+  "llm_calls_total": 215,
+  "llm_calls_mean": 4.778,
+  "tool_calls_total": 592,
+  "prompt_tokens": 490988,
+  "completion_tokens": 112298,
+  "cached_tokens": 387072,
+  "cost_usd": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p95": 0.0,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 45
+  },
+  "degraded_items": 0,
+  "errors": [],
+  "compliance": "副轨：闭源 DeepSeek，不作为竞赛提交"
+}

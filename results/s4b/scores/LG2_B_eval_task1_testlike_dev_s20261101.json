@@ -1,0 +1,903 @@
+{
+  "run_id": "LG2_B_eval_task1_testlike_dev_s20261101",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "task1": [
+    {
+      "idx": 4,
+      "word_item": 0.379002,
+      "sent_item": 0.38888,
+      "emo_item": 0.0,
+      "poem_item": 0.255961,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.405574,
+        0.368745,
+        0.362686
+      ],
+      "sent_scores": [
+        0.33857,
+        0.439191
+      ]
+    },
+    {
+      "idx": 6,
+      "word_item": 0.485642,
+      "sent_item": 0.424084,
+      "emo_item": 1.0,
+      "poem_item": 0.636575,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.544143,
+        0.419658,
+        0.493125
+      ],
+      "sent_scores": [
+        0.3915,
+        0.456668
+      ]
+    },
+    {
+      "idx": 8,
+      "word_item": 0.381291,
+      "sent_item": 0.464595,
+      "emo_item": 1.0,
+      "poem_item": 0.615295,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.337439,
+        0.393404,
+        0.413028
+      ],
+      "sent_scores": [
+        0.429713,
+        0.499478
+      ]
+    },
+    {
+      "idx": 9,
+      "word_item": 0.398961,
+      "sent_item": 0.435202,
+      "emo_item": 1.0,
+      "poem_item": 0.611388,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.414526,
+        0.36542,
+        0.416936
+      ],
+      "sent_scores": [
+        0.415716,
+        0.454688
+      ]
+    },
+    {
+      "idx": 11,
+      "word_item": 0.394755,
+      "sent_item": 0.501579,
+      "emo_item": 1.0,
+      "poem_item": 0.632112,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.390335,
+        0.423323,
+        0.370608
+      ],
+      "sent_scores": [
+        0.520369,
+        0.48279
+      ]
+    },
+    {
+      "idx": 18,
+      "word_item": 0.333746,
+      "sent_item": 0.589272,
+      "emo_item": 1.0,
+      "poem_item": 0.641006,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.351843,
+        0.417355,
+        0.23204
+      ],
+      "sent_scores": [
+        0.614651,
+        0.563893
+      ]
+    },
+    {
+      "idx": 19,
+      "word_item": 0.42029,
+      "sent_item": 0.572246,
+      "emo_item": 1.0,
+      "poem_item": 0.664179,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.469109,
+        0.381785,
+        0.409975
+      ],
+      "sent_scores": [
+        0.714054,
+        0.430438
+      ]
+    },
+    {
+      "idx": 20,
+      "word_item": 0.373027,
+      "sent_item": 0.51428,
+      "emo_item": 1.0,
+      "poem_item": 0.629102,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.459251,
+        0.332006,
+        0.327822
+      ],
+      "sent_scores": [
+        0.510722,
+        0.544438,
+        0.487682
+      ]
+    },
+    {
+      "idx": 21,
+      "word_item": 0.33965,
+      "sent_item": 0.404346,
+      "emo_item": 1.0,
+      "poem_item": 0.581332,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.33965
+      ],
+      "sent_scores": [
+        0.431598,
+        0.377094
+      ]
+    },
+    {
+      "idx": 30,
+      "word_item": 0.444629,
+      "sent_item": 0.422141,
+      "emo_item": 1.0,
+      "poem_item": 0.622256,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.470492,
+        0.397159,
+        0.466235
+      ],
+      "sent_scores": [
+        0.469968,
+        0.431279,
+        0.365175
+      ]
+    },
+    {
+      "idx": 38,
+      "word_item": 0.425094,
+      "sent_item": 0.398187,
+      "emo_item": 0.0,
+      "poem_item": 0.274427,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.300723,
+        0.633245,
+        0.341315
+      ],
+      "sent_scores": [
+        0.33753,
+        0.458843
+      ]
+    },
+    {
+      "idx": 39,
+      "word_item": 0.328243,
+      "sent_item": 0.459318,
+      "emo_item": 1.0,
+      "poem_item": 0.595854,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.45973,
+        0.240074,
+        0.284925
+      ],
+      "sent_scores": [
+        0.494707,
+        0.42393
+      ]
+    },
+    {
+      "idx": 40,
+      "word_item": 0.31057,
+      "sent_item": 0.476821,
+      "emo_item": 0.0,
+      "poem_item": 0.262464,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.265167,
+        0.351368,
+        0.315175
+      ],
+      "sent_scores": [
+        0.412361,
+        0.541282
+      ]
+    },
+    {
+      "idx": 41,
+      "word_item": 0.370954,
+      "sent_item": 0.540606,
+      "emo_item": 1.0,
+      "poem_item": 0.637187,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.296288,
+        0.434162,
+        0.382412
+      ],
+      "sent_scores": [
+        0.722227,
+        0.358984
+      ]
+    },
+    {
+      "idx": 44,
+      "word_item": 0.297778,
+      "sent_item": 0.546875,
+      "emo_item": 1.0,
+      "poem_item": 0.614884,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.24964,
+        0.345915
+      ],
+      "sent_scores": [
+        0.634534,
+        0.459216
+      ]
+    },
+    {
+      "idx": 46,
+      "word_item": 0.33554,
+      "sent_item": 0.359494,
+      "emo_item": 1.0,
+      "poem_item": 0.565011,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.326001,
+        0.309879,
+        0.37074
+      ],
+      "sent_scores": [
+        0.369119,
+        0.349868
+      ]
+    },
+    {
+      "idx": 53,
+      "word_item": 0.34783,
+      "sent_item": 0.394818,
+      "emo_item": 1.0,
+      "poem_item": 0.580883,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.309934,
+        0.405048,
+        0.328507
+      ],
+      "sent_scores": [
+        0.326646,
+        0.46299
+      ]
+    },
+    {
+      "idx": 57,
+      "word_item": 0.441362,
+      "sent_item": 0.395781,
+      "emo_item": 1.0,
+      "poem_item": 0.612381,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.525337,
+        0.370006,
+        0.428743
+      ],
+      "sent_scores": [
+        0.370125,
+        0.421438
+      ]
+    },
+    {
+      "idx": 59,
+      "word_item": 0.395307,
+      "sent_item": 0.473575,
+      "emo_item": 0.0,
+      "poem_item": 0.289627,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.333473,
+        0.386359,
+        0.466089
+      ],
+      "sent_scores": [
+        0.402914,
+        0.544236
+      ]
+    },
+    {
+      "idx": 62,
+      "word_item": 0.339387,
+      "sent_item": 0.416153,
+      "emo_item": 1.0,
+      "poem_item": 0.58518,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.417852,
+        0.260922
+      ],
+      "sent_scores": [
+        0.400205,
+        0.4321
+      ]
+    },
+    {
+      "idx": 68,
+      "word_item": 0.352665,
+      "sent_item": 0.394032,
+      "emo_item": 0.0,
+      "poem_item": 0.248899,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.349987,
+        0.330203,
+        0.377804
+      ],
+      "sent_scores": [
+        0.462968,
+        0.325096
+      ]
+    },
+    {
+      "idx": 69,
+      "word_item": 0.358039,
+      "sent_item": 0.433768,
+      "emo_item": 0.0,
+      "poem_item": 0.263936,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.327882,
+        0.431601,
+        0.314634
+      ],
+      "sent_scores": [
+        0.423026,
+        0.444509
+      ]
+    },
+    {
+      "idx": 71,
+      "word_item": 0.41835,
+      "sent_item": 0.506769,
+      "emo_item": 0.0,
+      "poem_item": 0.308373,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.41668,
+        0.420516,
+        0.417855
+      ],
+      "sent_scores": [
+        0.560867,
+        0.452671
+      ]
+    },
+    {
+      "idx": 78,
+      "word_item": 0.36007,
+      "sent_item": 0.443302,
+      "emo_item": 1.0,
+      "poem_item": 0.601124,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.440584,
+        0.37083,
+        0.268796
+      ],
+      "sent_scores": [
+        0.337903,
+        0.548701
+      ]
+    },
+    {
+      "idx": 79,
+      "word_item": 0.446159,
+      "sent_item": 0.381969,
+      "emo_item": 1.0,
+      "poem_item": 0.609376,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.486796,
+        0.466461,
+        0.385222
+      ],
+      "sent_scores": [
+        0.38807,
+        0.375867
+      ]
+    },
+    {
+      "idx": 80,
+      "word_item": 0.409145,
+      "sent_item": 0.407152,
+      "emo_item": 1.0,
+      "poem_item": 0.605432,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.441994,
+        0.423805,
+        0.361636
+      ],
+      "sent_scores": [
+        0.406516,
+        0.407788
+      ]
+    },
+    {
+      "idx": 81,
+      "word_item": 0.404173,
+      "sent_item": 0.441606,
+      "emo_item": 1.0,
+      "poem_item": 0.61526,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.335054,
+        0.400457,
+        0.477009
+      ],
+      "sent_scores": [
+        0.478175,
+        0.405036
+      ]
+    },
+    {
+      "idx": 83,
+      "word_item": 0.502386,
+      "sent_item": 0.427832,
+      "emo_item": 1.0,
+      "poem_item": 0.643406,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.530367,
+        0.399748,
+        0.577041
+      ],
+      "sent_scores": [
+        0.470169,
+        0.385494
+      ]
+    },
+    {
+      "idx": 84,
+      "word_item": 0.344604,
+      "sent_item": 0.431725,
+      "emo_item": 1.0,
+      "poem_item": 0.59211,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.252773,
+        0.408665,
+        0.372373
+      ],
+      "sent_scores": [
+        0.41283,
+        0.45062
+      ]
+    },
+    {
+      "idx": 85,
+      "word_item": 0.368288,
+      "sent_item": 0.368496,
+      "emo_item": 1.0,
+      "poem_item": 0.578928,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.381109,
+        0.332311,
+        0.391445
+      ],
+      "sent_scores": [
+        0.374288,
+        0.362703
+      ]
+    },
+    {
+      "idx": 90,
+      "word_item": 0.446906,
+      "sent_item": 0.369252,
+      "emo_item": 1.0,
+      "poem_item": 0.605386,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.574593,
+        0.34624,
+        0.419884
+      ],
+      "sent_scores": [
+        0.34395,
+        0.394555
+      ]
+    },
+    {
+      "idx": 93,
+      "word_item": 0.338442,
+      "sent_item": 0.364177,
+      "emo_item": 1.0,
+      "poem_item": 0.567539,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.35714,
+        0.329414,
+        0.328771
+      ],
+      "sent_scores": [
+        0.313532,
+        0.414822
+      ]
+    },
+    {
+      "idx": 94,
+      "word_item": 0.317627,
+      "sent_item": 0.492826,
+      "emo_item": 1.0,
+      "poem_item": 0.603484,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.27827,
+        0.367641,
+        0.30697
+      ],
+      "sent_scores": [
+        0.474228,
+        0.511425
+      ]
+    },
+    {
+      "idx": 97,
+      "word_item": 0.331903,
+      "sent_item": 0.368493,
+      "emo_item": 1.0,
+      "poem_item": 0.566799,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.34401,
+        0.370043,
+        0.281655
+      ],
+      "sent_scores": [
+        0.406823,
+        0.330163
+      ]
+    },
+    {
+      "idx": 98,
+      "word_item": 0.329338,
+      "sent_item": 0.428178,
+      "emo_item": 0.0,
+      "poem_item": 0.252505,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.30446,
+        0.332134,
+        0.35142
+      ],
+      "sent_scores": [
+        0.424352,
+        0.432003
+      ]
+    },
+    {
+      "idx": 100,
+      "word_item": 0.404118,
+      "sent_item": 0.479097,
+      "emo_item": 1.0,
+      "poem_item": 0.627738,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.494074,
+        0.384406,
+        0.333872
+      ],
+      "sent_scores": [
+        0.345882,
+        0.612311
+      ]
+    },
+    {
+      "idx": 101,
+      "word_item": 0.334363,
+      "sent_item": 0.411252,
+      "emo_item": 1.0,
+      "poem_item": 0.581872,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.320769,
+        0.347957
+      ],
+      "sent_scores": [
+        0.368237,
+        0.454266
+      ]
+    },
+    {
+      "idx": 105,
+      "word_item": 0.341825,
+      "sent_item": 0.388578,
+      "emo_item": 0.0,
+      "poem_item": 0.243468,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.299486,
+        0.32007,
+        0.405919
+      ],
+      "sent_scores": [
+        0.418697,
+        0.358459
+      ]
+    },
+    {
+      "idx": 111,
+      "word_item": 0.336402,
+      "sent_item": 0.397868,
+      "emo_item": 1.0,
+      "poem_item": 0.57809,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.376048,
+        0.273386,
+        0.359772
+      ],
+      "sent_scores": [
+        0.349147,
+        0.446588
+      ]
+    },
+    {
+      "idx": 122,
+      "word_item": 0.384225,
+      "sent_item": 0.392621,
+      "emo_item": 0.0,
+      "poem_item": 0.258949,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.393772,
+        0.244525,
+        0.51438
+      ],
+      "sent_scores": [
+        0.393448,
+        0.391794
+      ]
+    },
+    {
+      "idx": 131,
+      "word_item": 0.36053,
+      "sent_item": 0.358173,
+      "emo_item": 0.0,
+      "poem_item": 0.239568,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.287969,
+        0.434161,
+        0.359461
+      ],
+      "sent_scores": [
+        0.333416,
+        0.38293
+      ]
+    },
+    {
+      "idx": 134,
+      "word_item": 0.356022,
+      "sent_item": 0.397871,
+      "emo_item": 1.0,
+      "poem_item": 0.584631,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.35161,
+        0.415661,
+        0.300794
+      ],
+      "sent_scores": [
+        0.464512,
+        0.331231
+      ]
+    },
+    {
+      "idx": 136,
+      "word_item": 0.313187,
+      "sent_item": 0.384713,
+      "emo_item": 1.0,
+      "poem_item": 0.565966,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.30495,
+        0.322049,
+        0.312561
+      ],
+      "sent_scores": [
+        0.417911,
+        0.351514
+      ]
+    },
+    {
+      "idx": 139,
+      "word_item": 0.334628,
+      "sent_item": 0.445326,
+      "emo_item": 1.0,
+      "poem_item": 0.593318,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.271326,
+        0.344353,
+        0.388206
+      ],
+      "sent_scores": [
+        0.39756,
+        0.493092
+      ]
+    },
+    {
+      "idx": 140,
+      "word_item": 0.262636,
+      "sent_item": 0.34211,
+      "emo_item": 1.0,
+      "poem_item": 0.534915,
+      "l1a": true,
+      "l1b": true,
+      "l1a_problems": [],
+      "l1b_problems": [],
+      "word_scores": [
+        0.262636
+      ],
+      "sent_scores": [
+        0.328865,
+        0.355355
+      ]
+    }
+  ],
+  "task2": null
+}

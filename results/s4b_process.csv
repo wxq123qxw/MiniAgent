@@ -1,0 +1,9 @@
+config_id,track,eval_set,split,seed,n_items,mean_llm_calls,mean_tool_calls,mean_prompt_tokens,mean_completion_tokens,mean_cached_tokens,mean_cost_usd,latency_p50_ms,latency_p95_ms,degraded_rate,termination_counts,cost_metrics_note
+A2,B,eval_task1_testlike,dev,20261101,45,4.8,5.6,9433.67,623.49,6846.58,0.00618522,9154.0,15446.8,0.0222,"{'ok': 44, 'max_tool_calls': 1}",
+B0,B,eval_task1_testlike,dev,20261101,45,1.0,0.0,598.11,150.4,22.76,0.00135605,2500.0,3625.2,0.0,{'ok': 45},
+B0N,B,eval_task1_testlike,dev,20261101,45,6.0,0.0,3588.67,903.67,3225.6,0.0041997,13169.0,41166.4,0.0,{'ok': 45},
+LG2,B,eval_task1_testlike,dev,20261101,45,4.7778,13.1556,10910.84,2495.51,8601.6,0.0,0.0,0.0,0.0,{'ok': 45},token/成本不可用（LG2 记账缺陷：角色级累计 usage 被重复累加）；tool_calls 与 MiniAgent 口径不同，不可比
+B1,B,eval_task1_testlike,dev,20261101,45,1.0,0.0,3993.11,142.04,2090.67,0.00316571,2922.0,4133.8,0.0,{'ok': 45},
+B2,B,eval_task1_testlike,dev,20261101,45,3.0,0.0,3181.73,142.56,776.53,0.00377355,8328.0,8792.6,0.0,{'ok': 45},
+B3,B,eval_task1_testlike,dev,20261101,45,3.0,0.0,3181.73,144.07,3035.02,0.0008977,5265.0,5617.6,0.0,{'ok': 45},
+LG1,B,eval_task1_testlike,dev,20261101,45,4.3556,5.9111,9226.98,2663.09,6957.51,0.0,0.0,0.0,0.0,{'ok': 45},

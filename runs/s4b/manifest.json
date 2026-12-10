@@ -1,0 +1,114 @@
+{
+  "matrix_version": "s4b-dev-trackB",
+  "created_at": "2026-12-10T09:30:00+0800",
+  "tracks": [
+    "B"
+  ],
+  "notes": "副轨 B（闭源 DeepSeek）dev 最小子集；非 S4 主结论；不作为竞赛提交。",
+  "entries": [
+    {
+      "config_id": "A2",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "miniagent",
+      "order_index": 0,
+      "run_dir": "runs/s4b/A2_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "B0",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 1,
+      "run_dir": "runs/s4b/B0_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "B0N",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 2,
+      "run_dir": "runs/s4b/B0N_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "LG2",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "langgraph",
+      "order_index": 3,
+      "run_dir": "runs/s4b/LG2_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "B1",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 4,
+      "run_dir": "runs/s4b/B1_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "B2",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 5,
+      "run_dir": "runs/s4b/B2_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "B3",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "none",
+      "order_index": 6,
+      "run_dir": "runs/s4b/B3_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    },
+    {
+      "config_id": "LG1",
+      "track": "B",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "seed": 20261101,
+      "variant": "",
+      "role": "main",
+      "framework": "langgraph",
+      "order_index": 7,
+      "run_dir": "runs/s4b/LG1_B_eval_task1_testlike_dev_s20261101",
+      "exit_code": 0
+    }
+  ]
+}
