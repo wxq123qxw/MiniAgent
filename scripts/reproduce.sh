@@ -51,9 +51,8 @@
 #   因此这份最小 manifest 只会算出 **dev/p1dev 上的 A2 vs B0、B1 vs B0、A1 vs B0**，
 #   其余预注册比较（A2 vs B0N / A2 vs LG2 / A3 vs A2 / task2 TRIV 等）在本子集里
 #   **没有两侧数据 → 不可计算**，会由 s4_report 自行写进披露段（不静默丢弃）。
-#   注：`s4_report.py --extra-run` 在当前代码上**不可用**——它按 `config.json` 的
-#   `seeds` 字段取 `seeds[0]`，而 `run_baseline`/`run_agent` 写的是**整数**而非列表，
-#   会抛 TypeError 并以退出码 3 结束；所以本脚本走「自写 manifest」这条路。
+#   注：本脚本**不使用** `s4_report.py --extra-run`（走「自写 manifest」这条路，
+#   因为最小子集不是 `run_matrix` 产出的，没有现成 manifest 可用）。
 #
 # 产物路径（只允许这两个目录）
 #   runs/repro/**     复现运行的 run 目录与最小 manifest
@@ -89,7 +88,7 @@ if [ -z "$PY" ]; then
     if command -v python3 >/dev/null 2>&1; then PY="$(command -v python3)"; fi
 fi
 if [ -z "$PY" ]; then
-    die "找不到 Python 解释器（.venv 或 PATH 上的 python3 都没有）" "先建虚拟环境：python -m venv .venv && .venv/Scripts/python.exe -m pip install -r requirements.txt"
+    die "找不到 Python 解释器（.venv 或 PATH 上的 python3 都没有）" "先建虚拟环境：python -m venv .venv && .venv/Scripts/python.exe -m pip install -e .（依赖声明在 pyproject.toml；仓库根没有 requirements.txt）"
 fi
 if [ ! -d "$ROOT/src/miniagent" ]; then
     die "项目结构不完整：$ROOT/src/miniagent 不存在" "请在项目根目录（应含 src/、scripts/、configs/）下运行本脚本"

@@ -143,7 +143,7 @@ P2_MiniAgent/
 |---|---|---|---|---|---|
 | 1 | `A1_A_eval_task1_testlike_dev_s20261101` | 18 | `loop_detected` | 单 Agent 连续 3 次重复同一 `submit_answer` 调用，被循环检测终止；输出为**空记录**（词/句/情感全空），该条完全无产出。llm 5 次 / tool 4 次 / 84.4 s | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/18.json`；`items.jsonl` 同 idx 行（`failures`: 「连续 2 次相同调用」+「循环检测」） |
 | 2 | `A1_A_eval_task1_testlike_dev_s20261101` | 85 | `max_llm_calls` | 12 次 LLM 调用仍未收敛到合法提交，被预算强制收敛（切 `tool_choice=submit_answer`）后仍超限；空记录。**同一 idx 在多个消融里复现**：`ABL_NO_RETRY` → `validator_exhausted`、`ABL_MAX_CALLS_6` → `max_llm_calls`、`ABL_TOOL_CHOICE_AUTO_FINAL` → `max_llm_calls`（不同终止名，同一条难例） | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/85.json`；`runs/s4/ABL_*_A_eval_task1_testlike_dev_s20261101/records/85.json` |
-| 3 | `A1_A_eval_task1_testlike_dev_s20261101` | 131 | `loop_detected` | 13 次工具调用 / 6 次 LLM 调用后仍重复同一动作被终止，耗时 197.2 s（本 run 最慢）；空记录 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/131.json` |
+| 3 | `A1_A_eval_task1_testlike_dev_s20261101` | 131 | `loop_detected` | 13 次工具调用 / 6 次 LLM 调用后仍重复同一动作被终止，耗时 197.2 s（本 run 最慢）。**注意：这条不是空记录** —— 终止前已产出完整词/句/情感答案（`choose_id=C`），但 `parse_ok=false`、`truncated_calls=1`、`degraded=true`（循环检测终止 + 「连续 2 次相同调用」失败），属「降级但仍产出」，与第 7 条同类 | `runs/s4/A1_A_eval_task1_testlike_dev_s20261101/records/131.json`；`items.jsonl` 同 idx 行（`failures`: 「工具 submit_answer 连续 2 次相同调用」+「循环检测：连续 3 次相同工具调用，终止」） |
 | 4 | `A1_A_eval_task1_p1dev_all_s20261101` | 8 | `max_tool_calls` | 只用 2 次 LLM 调用就产生 **15 次工具调用**，撞上工具调用上限被终止；空记录。这是「工具调用远多于 LLM 调用」的典型形态（注意 idx 8 也是 p1dev 中与 P1 few-shot 同题、被标为 contaminated 的条目） | `runs/s4/A1_A_eval_task1_p1dev_all_s20261101/records/8.json` |
 | 5 | `LG1_A_eval_task1_testlike_dev_s20261101` | 6 | `validator_exhausted` | LangGraph `create_agent` 侧 4 次 LLM / 4 次工具后校验器耗尽，**句级答案缺失**（`ans_qa_sents` 为空），`degraded=true`。每次失败都带**已知不对称**标注：模型侧 tools 数组由 LangChain 派生，与 MiniAgent 的 `tools_sha256` 不同 → LG1 不是拓扑受控对照 | `runs/s4/LG1_A_eval_task1_testlike_dev_s20261101/records/6.json`；`items.jsonl` 同 idx 行的 `failures[].level = solver_words / solver_sents / solver_emotion` |
 | 6 | `LG1_A_eval_task1_p1dev_all_s20261101` | 0 | `validator_exhausted` | 同类：3 次 LLM / 6 次工具后校验器耗尽，答案字段缺失。LG1 在 p1dev 上共 9/31 条非 ok（`validator_exhausted` 6 + `max_llm_calls` 3），成功率仅 70.97% | `runs/s4/LG1_A_eval_task1_p1dev_all_s20261101/records/0.json` |
@@ -185,7 +185,7 @@ $env:PYTHONPATH='src'
 
 | 用途 | 脚本 / 命令 | 说明 |
 |---|---|---|
-| 一键复现主实验 | `scripts/reproduce.sh` | 端到端复现 S4 主实验（矩阵 → 统计 → 报告）。该脚本由另一条工作流维护，本仓库只引用其路径 |
+| 重跑 S4 最小子集 | `scripts/reproduce.sh` | **只跑 `eval_task1_p1dev`（B0×2 seed / B1 / A2 / A1）→ 自写最小 manifest → `s4_report.py`**；**不触碰 locked / 官方 125**，因此产出的是 dev/p1dev 口径，**不是 S4 主结论**。⚠️ 真实推理链路尚未验证（GPU 隧道与 vLLM 不可达），目前只验证到 manifest → 报告链路 |
 | GPU 实例准备 | `scripts/setup_gpu.sh` | 装依赖 / 挂数据盘 / 建 venv（`env_serve` 与 `env_agent` 分离） |
 | 起 vLLM 服务 | `scripts/serve_vllm.sh` | 主轨 7B 服务（端口 8000） |
 | 远程操作 / 隧道 | `scripts/remote.py`、`scripts/tunnel.py` | SSH 与端口转发（凭证只经环境变量注入，不入库） |
