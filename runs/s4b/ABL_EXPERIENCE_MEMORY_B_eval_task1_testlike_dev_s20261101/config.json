@@ -1,0 +1,50 @@
+{
+  "config_id": "ABL_EXPERIENCE_MEMORY",
+  "track": "B",
+  "framework": "miniagent",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "seeds": [
+    20261101
+  ],
+  "toolset_sha256": "54838c1a1d3949a8b686fa488d4cbd9add06c10a14a9ef1e6db1240562d5e1d1",
+  "tools_sha256_by_role": {
+    "solver_words": "9ca5101038518e9bcbd50205609663bb84acefec9c7ceaf3392f7a96f6d01128",
+    "solver_sents": "9ca5101038518e9bcbd50205609663bb84acefec9c7ceaf3392f7a96f6d01128",
+    "solver_emotion": "4ec94683927619f44eeb2328940f4ecac060cd7e555f1d50ddc288258059e04f"
+  },
+  "system_prompt_sha256": {
+    "solver_words": "b7da4f8dde584d035724312e22e0d90b4a4c4e31e87fbd8215ed6291b539f4a5",
+    "solver_sents": "0efbc975165d33d1abf099ef512e01cea642393451b528b1815e66ca613c9e44",
+    "solver_emotion": "4493d65f9f35d336d0f4b92aeec3504d285fc5c62e9e618967b5245ef143b2c9"
+  },
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "seed": null,
+    "thinking": "disabled"
+  },
+  "max_llm_calls": 12,
+  "tool_choice": {
+    "default": "auto",
+    "final_step": {
+      "type": "function",
+      "function": {
+        "name": "submit_answer"
+      }
+    }
+  },
+  "extra": {
+    "runner": "run_agent",
+    "toolset_id": "task1_trackB_abl_memory",
+    "long_term_rules": false,
+    "prefix_cache_protocol": "seed_derived_order+drift_control",
+    "ablation": {
+      "toolset_id": "task1_trackB_abl_memory"
+    }
+  },
+  "config_sha256": "65a0e3412a09cb0b45c2dc21747844a3ad21934f820eddb8daa1d421d11b1adf",
+  "n_items": 45,
+  "limit": 0
+}

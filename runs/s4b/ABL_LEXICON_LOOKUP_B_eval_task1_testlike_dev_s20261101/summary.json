@@ -1,0 +1,39 @@
+{
+  "run_id": "ABL_LEXICON_LOOKUP_B_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "00c8e98c53a6319000fd74814aa4b23d61b93fea73c8205ef6f777d121e46207",
+  "config_id": "ABL_LEXICON_LOOKUP",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "toolset_id": "task1_trackB_abl_lexicon",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 28.19,
+  "llm_calls_total": 304,
+  "llm_calls_mean": 6.756,
+  "tool_calls_total": 485,
+  "prompt_tokens": 666915,
+  "completion_tokens": 42061,
+  "cached_tokens": 622848,
+  "cost_usd": 0.252135,
+  "latency_ms_p50": 13905.0,
+  "latency_ms_p95": 16609.8,
+  "retries_total": 0,
+  "truncated_calls": 1,
+  "parse_ok_rate": 0.9778,
+  "termination_counts": {
+    "ok": 44,
+    "max_tool_calls": 1
+  },
+  "degraded_items": 1,
+  "errors": [],
+  "compliance": "副轨 flagged 消融：接入通用公开词表，**不作为竞赛提交**；词表不含训练集/评测集派生内容，不含情感标签池。",
+  "flagged_ablation": true
+}

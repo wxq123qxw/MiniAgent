@@ -12,6 +12,20 @@
 | LG1 vs A1 | eval_task1_testlike | dev | B | poem | 45 | 0.528095 | 0.407464 | 0.120631 | [0.04202, 0.201336] | True | 观察到显著差异 |
 | ABL_THINKING_HIGH vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.534906 | 0.495614 | 0.039292 | [0.004575, 0.079077] | True | 观察到显著差异 |
 | ABL_FLASH vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.510889 | 0.495614 | 0.015276 | [-0.019823, 0.053875] | False | 未观察到显著差异 |
+| ABL_STRICT_TOOLS vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.515267 | 0.495614 | 0.019653 | [-0.005081, 0.052287] | False | 未观察到显著差异 |
+| ABL_LLM_ROUTER vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.503908 | 0.495614 | 0.008295 | [-0.004341, 0.030207] | False | 未观察到显著差异 |
+| ABL_LLM_VERIFIER vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.514725 | 0.495614 | 0.019111 | [0.000975, 0.046916] | True | 观察到显著差异 |
+| ABL_RETRIEVAL_ON vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.513593 | 0.495614 | 0.01798 | [-0.011489, 0.051693] | False | 未观察到显著差异 |
+| ABL_LEXICON_LOOKUP vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.504761 | 0.495614 | 0.009147 | [-0.025075, 0.047652] | False | 未观察到显著差异 |
+| ABL_ALLUSION_HINTS_TOOL vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.497894 | 0.495614 | 0.002281 | [-0.022159, 0.030491] | False | 未观察到显著差异 |
+| ABL_EXPERIENCE_MEMORY vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.511187 | 0.495614 | 0.015574 | [-0.005197, 0.045936] | False | 未观察到显著差异 |
+| ABL_NO_TOOL_ERROR_FEEDBACK vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.522413 | 0.495614 | 0.026799 | [0.002801, 0.057951] | True | 观察到显著差异 |
+| ABL_NO_CONTEXT_COMPRESSION vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.508448 | 0.495614 | 0.012834 | [-0.007492, 0.042208] | False | 未观察到显著差异 |
+| ABL_NO_NOTES vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.51268 | 0.495614 | 0.017067 | [-0.001712, 0.04608] | False | 未观察到显著差异 |
+| ABL_TOOL_CHOICE_REQUIRED vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.504568 | 0.495614 | 0.008955 | [-0.015296, 0.037838] | False | 未观察到显著差异 |
+| ABL_MAX_CALLS_20 vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.529531 | 0.495614 | 0.033917 | [0.006991, 0.067496] | True | 观察到显著差异 |
+| ABL_THINKING_LOW vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.533411 | 0.495614 | 0.037797 | [-0.001844, 0.080874] | False | 未观察到显著差异 |
+| ABL_THINKING_MAX vs A2 | eval_task1_testlike | dev | B | poem | 45 | 0.474562 | 0.495614 | -0.021051 | [-0.071197, 0.02908] | False | 未观察到显著差异 |
 
 ## 披露与限制（独立审计要求）
 
@@ -47,6 +61,12 @@
 
 - **ABL_THINKING_HIGH vs A2** @ eval_task1_testlike:dev — |abs_diff|=0.039292，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
 
+- **ABL_LLM_VERIFIER vs A2** @ eval_task1_testlike:dev — |abs_diff|=0.019111，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
+- **ABL_NO_TOOL_ERROR_FEEDBACK vs A2** @ eval_task1_testlike:dev — |abs_diff|=0.026799，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
+- **ABL_MAX_CALLS_20 vs A2** @ eval_task1_testlike:dev — |abs_diff|=0.033917，噪声底 mean_item_spread=（无） → **无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定**
+
 ### D5 噪声底标注
 
 - 本次无 max_item_spread ≥ 1.0 的评测集。
@@ -64,6 +84,12 @@
 - 最大漂移 None vs 主效应 LG1 vs A1（eval_task1_testlike，abs_diff=0.120631）→ 比值 None
 
 - 最大漂移 None vs 主效应 ABL_THINKING_HIGH vs A2（eval_task1_testlike，abs_diff=0.039292）→ 比值 None
+
+- 最大漂移 None vs 主效应 ABL_LLM_VERIFIER vs A2（eval_task1_testlike，abs_diff=0.019111）→ 比值 None
+
+- 最大漂移 None vs 主效应 ABL_NO_TOOL_ERROR_FEEDBACK vs A2（eval_task1_testlike，abs_diff=0.026799）→ 比值 None
+
+- 最大漂移 None vs 主效应 ABL_MAX_CALLS_20 vs A2（eval_task1_testlike，abs_diff=0.033917）→ 比值 None
 
 ### D7 LG2 的成本口径不可用（§8.2 契约门禁不可裁定）
 

@@ -1,7 +1,7 @@
 {
-  "n_entries": 11,
-  "n_comparisons": 10,
-  "n_significant": 5,
+  "n_entries": 25,
+  "n_comparisons": 24,
+  "n_significant": 8,
   "contract_all_passed": false,
   "noise_floors": [],
   "drift_max_abs_diff": null,
@@ -72,6 +72,30 @@
       "abs_diff": 0.039292,
       "noise_floor_mean_item_spread": null,
       "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "ABL_LLM_VERIFIER vs A2",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": 0.019111,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "ABL_NO_TOOL_ERROR_FEEDBACK vs A2",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": 0.026799,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+    },
+    {
+      "comparison": "ABL_MAX_CALLS_20 vs A2",
+      "eval_set": "eval_task1_testlike",
+      "split": "dev",
+      "abs_diff": 0.033917,
+      "noise_floor_mean_item_spread": null,
+      "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
     }
   ],
   "noise_floor_flags": [],
@@ -113,6 +137,27 @@
         "comparison": "ABL_THINKING_HIGH vs A2",
         "eval_set": "eval_task1_testlike",
         "main_abs_diff": 0.039292,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "ABL_LLM_VERIFIER vs A2",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": 0.019111,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "ABL_NO_TOOL_ERROR_FEEDBACK vs A2",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": 0.026799,
+        "drift_max_abs_diff": null,
+        "drift_over_main_ratio": null
+      },
+      {
+        "comparison": "ABL_MAX_CALLS_20 vs A2",
+        "eval_set": "eval_task1_testlike",
+        "main_abs_diff": 0.033917,
         "drift_max_abs_diff": null,
         "drift_over_main_ratio": null
       }
@@ -214,6 +259,30 @@
         "abs_diff": 0.039292,
         "noise_floor_mean_item_spread": null,
         "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "ABL_LLM_VERIFIER vs A2",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": 0.019111,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "ABL_NO_TOOL_ERROR_FEEDBACK vs A2",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": 0.026799,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
+      },
+      {
+        "comparison": "ABL_MAX_CALLS_20 vs A2",
+        "eval_set": "eval_task1_testlike",
+        "split": "dev",
+        "abs_diff": 0.033917,
+        "noise_floor_mean_item_spread": null,
+        "verdict": "无噪声底可比：该 (eval_set, split) 上没有 B0 的多 seed 记录，未作判定"
       }
     ],
     "noise_floor_flags": [],
@@ -255,6 +324,27 @@
           "comparison": "ABL_THINKING_HIGH vs A2",
           "eval_set": "eval_task1_testlike",
           "main_abs_diff": 0.039292,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "ABL_LLM_VERIFIER vs A2",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": 0.019111,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "ABL_NO_TOOL_ERROR_FEEDBACK vs A2",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": 0.026799,
+          "drift_max_abs_diff": null,
+          "drift_over_main_ratio": null
+        },
+        {
+          "comparison": "ABL_MAX_CALLS_20 vs A2",
+          "eval_set": "eval_task1_testlike",
+          "main_abs_diff": 0.033917,
           "drift_max_abs_diff": null,
           "drift_over_main_ratio": null
         }

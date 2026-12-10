@@ -1,0 +1,38 @@
+{
+  "run_id": "ABL_STRICT_TOOLS_B_eval_task1_testlike_dev_s20261101",
+  "config_sha256": "e294e535679f2df15a450786f2da00f9f34e97a6ac429f5e121134deeafebf77",
+  "config_id": "ABL_STRICT_TOOLS",
+  "framework": "miniagent",
+  "backend": "miniagent",
+  "toolset_id": "task1_trackB_abl_strict",
+  "track": "B",
+  "task": "task1",
+  "eval_set": "eval_task1_testlike",
+  "split": "dev",
+  "split_sizes": {
+    "dev": 45,
+    "locked": 104
+  },
+  "n_items": 45,
+  "n_failed_items": 0,
+  "wall_seconds": 24.42,
+  "llm_calls_total": 242,
+  "llm_calls_mean": 5.378,
+  "tool_calls_total": 311,
+  "prompt_tokens": 515040,
+  "completion_tokens": 34704,
+  "cached_tokens": 495488,
+  "cost_usd": 0.185038,
+  "latency_ms_p50": 12201.0,
+  "latency_ms_p95": 15881.8,
+  "retries_total": 0,
+  "truncated_calls": 0,
+  "parse_ok_rate": 1.0,
+  "termination_counts": {
+    "ok": 45
+  },
+  "degraded_items": 0,
+  "errors": [],
+  "compliance": "副轨消融：tools 数组改用 strict schema 形态（DeepSeek beta base_url）；副轨闭源模型，**不作为竞赛提交**。",
+  "flagged_ablation": true
+}

@@ -1,6 +1,6 @@
 # 副轨 B（DeepSeek）dev 子集 — 产物声明 / NOTICE
 
-> **状态（2026-12-10 更新）：本轮 dev 子集已实跑完成**（**11 个 run**，exit 0），
+> **状态（2026-12-10 更新）：本轮 dev 子集已实跑完成**（**25 个 run**，exit 0），
 > 产物见 `runs/s4b/` 与本目录 `results/s4b_*`；`A1` 已在阶段 2a 补跑成功（见 §8）。
 > 下述声明适用于本目录及 `runs/s4b/` 下的**全部副轨 B 产物**。
 
@@ -67,8 +67,8 @@
   （逐 run 完全相等）。
 - LangGraph 侧 run（LG1/LG2）的 harness `cost_usd` **恒为 0**（`lgbaseline` 不做计价），
   其费用**只能**按上式由 token 复算得到：`LG1` ≈ 0.6231 USD、`LG2` ≈ 0.5989 USD。
-- 本轮 11 个 run 的**总 API 费用 ≈ 3.02 USD**（阶段 1 的 8 个 run ≈ 2.1031；A1 ≈ 0.3078；
-  `ABL_THINKING_HIGH` ≈ 0.5207；`ABL_FLASH` ≈ 0.0878；含 LG1/LG2 的复算费用）。
+- 本轮 **25 个 run** 的**总 API 费用 ≈ 6.12 USD**：harness 记账合计 **4.9015 USD**（25 个 run 的 `summary.json.cost_usd` 求和）
+  + LG1/LG2 需按 token 复算的 ≈ **1.2220 USD**（harness 侧恒为 0）。
 
 ## 7. 冻结协议
 
@@ -77,12 +77,14 @@
   `artifacts/eval/locked_access.log` 中**不得**出现 B 轨 allow 行。
 - 本轮实跑后复核：`artifacts/eval/locked_access.log` 中**无** `"track": "B"` 的行。
 
-## 8. 本轮实跑清单（11 个 run，均 exit 0、45 条 dev）
+## 8. 本轮实跑清单（25 个 run，均 exit 0、45 条 dev）
 
 - 主比较集：`A2`、`B0`、`B0N`（`--n 6`）、`LG2`
 - 次比较集：`B1`、`B2`、`B3`、`A1`、`LG1`
-- 副轨专属消融：`ABL_THINKING_HIGH`、`ABL_FLASH`（见 §9）
-- run_id 形如 `<CONFIG>_B_eval_task1_testlike_dev_s20261101`，清单见 `runs/s4b/manifest.json`（11 条）。
+- 副轨专属消融（阶段 2b）：`ABL_THINKING_HIGH`、`ABL_FLASH`（见 §9）
+- 开关型消融（阶段 3a，7 个）：见 §10
+- 新能力型消融（阶段 3b，7 个）：见 §11
+- run_id 形如 `<CONFIG>_B_eval_task1_testlike_dev_s20261101`，清单见 `runs/s4b/manifest.json`（**25 条**）。
 
 **历史阻塞已解除（阶段 2a）**：
 
@@ -104,3 +106,28 @@
 - **固有副作用（必须随数字一起引用）**：`ABL_THINKING_HIGH` 的 `truncated_calls=117`
   —— thinking 吃满 `max_tokens=1024`；未改契约的 max_tokens。
 - 副轨 B 无 seed 方差 → 这两条比较**无噪声底可判**（报告已标「无噪声底可比」）。
+
+## 10. 开关型消融（阶段 3a，7 个，B 轨 dev）
+
+- 臂：`ABL_NO_TOOL_ERROR_FEEDBACK`、`ABL_NO_CONTEXT_COMPRESSION`、`ABL_NO_NOTES`、
+  `ABL_TOOL_CHOICE_REQUIRED`、`ABL_MAX_CALLS_20`、`ABL_THINKING_LOW`、`ABL_THINKING_MAX`。
+- 与 base（A2_B = 0.495614）比较：**`ABL_NO_TOOL_ERROR_FEEDBACK` +0.026799 显著**、
+  **`ABL_MAX_CALLS_20` +0.033917 显著**；`NO_CONTEXT_COMPRESSION` +0.012834、`NO_NOTES` +0.017067、
+  `TOOL_CHOICE_REQUIRED` +0.008955、`THINKING_LOW` +0.037797、`THINKING_MAX` −0.021051 均不显著。
+- **固有副作用**：`ABL_THINKING_MAX` 的 `truncated_calls=154` / `degraded=7`（thinking 吃满 `max_tokens=1024`）；
+  `reasoning_effort="max"` 的**服务端档位差异不可观测**（三档探测均 200）。
+- 另有两个臂**只实现不跑**（B 轨是空操作）：`ABL_TEMP_0`（B 轨温度已 0.0）、`ABL_SEED_FIXED_OFF`（B 轨不传 seed）。
+
+## 11. 新能力型消融（阶段 3b，7 个，B 轨 dev，**全部限 B 轨**）
+
+- 臂与比较（vs A2_B = 0.495614）：**`ABL_LLM_VERIFIER` +0.019111，CI95 [0.000975, 0.046916]，显著**；
+  `ABL_STRICT_TOOLS` +0.019653、`ABL_LLM_ROUTER` +0.008295、`ABL_RETRIEVAL_ON` +0.017980、
+  `ABL_LEXICON_LOOKUP` +0.009147、`ABL_ALLUSION_HINTS_TOOL` +0.002281、`ABL_EXPERIENCE_MEMORY` +0.015574 均不显著。
+- **合规标注（必须随数字一起引用）**：7 个臂的 `summary.json.compliance` 均含「副轨」+「不作为竞赛提交」且 `flagged_ablation=true`；
+  `ABL_RETRIEVAL_ON` 额外标注「**违反禁止 RAG（查询时语料检索）**」、`ABL_EXPERIENCE_MEMORY` 标注「**接入向量记忆（主轨禁止向量库）**」。
+- **防泄漏口径**：检索语料只取 `data/{train,test}_task1.json` 的 `title/author/content`（丢弃 `keywords/trans/emotion/qa_*/choose`）；
+  词表不含金标且**不提供候选情感标签池工具**；向量记忆只读 `configs/experience_rules.json`，**不读 `artifacts/eval`**；
+  `ABL_EXPERIENCE_MEMORY` 用**不依赖模型的 hashing 向量近似**（非语义向量）。
+- **真跑暴露并已修的 bug**：`loop.py::_record_from_call` 原先未把 strict 形态的 `[{key,value}]` 归一化回 dict，
+  导致 `ABL_STRICT_TOOLS` 的 `parse_ok=0.0`、45 条全部 `max_tool_calls` 终止；修复后 `parse_ok=1.0`（只处理 list，LLM-facing 形态逐键不变）。
+- B 轨单 seed → 这 7 条比较**无噪声底可判**。
